@@ -316,6 +316,28 @@ test("Draft reports use a separate category and stay out of the default total", 
   assert.match(html, /id="archiveResultCount">총 1개의 글</);
 });
 
+test("keeps AI 실습 · 교육 as its own archive category", () => {
+  const base = {
+    path: "reports/sample/",
+    subtitle: "",
+    summary: "요약",
+    tags: ["AI지능증폭기"],
+    displayDate: "261129",
+    sourceCount: 1,
+    createdAt: "2026-11-29T09:30:00+09:00",
+    updatedAt: "2026-11-29T09:30:00+09:00",
+    status: "published" as const,
+  };
+  const html = renderHomeHtml([
+    { ...base, id: "261126-bookclub-ai-intelligence-amplifier-presentation", title: "발표 자료", category: "AI 실습 · 교육" },
+    { ...base, id: "261129-ai-intelligence-amplifier-non-major-lecture", title: "특강", category: "AI 실습 · 교육" },
+    { ...base, id: "other-ai", title: "다른 AI 글", category: "AI" },
+  ] as any);
+  assert.match(html, /data-category-filter="AI 실습 · 교육"><span>AI 실습 · 교육<\/span><b>2<\/b>/);
+  assert.match(html, /data-report-id="261129-ai-intelligence-amplifier-non-major-lecture"[^>]*data-category="AI 실습 · 교육"/);
+  assert.match(html, /data-category-filter="all"><span>전체<\/span><b>3<\/b>/);
+});
+
 test("keeps the management ID while attaching the path-based public ID", () => {
   const html = renderHomeHtml([
     {

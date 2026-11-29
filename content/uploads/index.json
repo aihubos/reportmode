@@ -1,7 +1,28 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T10:30:00+09:00",
+  "updatedAt": "2026-11-29T09:30:00+09:00",
   "reports": [
+    {
+      "schemaVersion": "1",
+      "id": "261129-ai-intelligence-amplifier-non-major-lecture",
+      "slug": "ai-intelligence-amplifier-non-major-lecture",
+      "title": "AI는 나를 대신하지 않는다, 나를 증폭한다: 비전공자를 위한 AI 지능 증폭기 특강",
+      "category": "AI 실습 · 교육",
+      "tags": [
+        "AI지능증폭기",
+        "AI빌더스랩",
+        "그록봇",
+        "STIC기법",
+        "유튜브요약"
+      ],
+      "summary": "AI 빌더스랩 제레미의 22분 특강 정리. AI를 '내 실력을 곱해 주는 도구'로 보는 관점(계왕권·0×10=0), 그록봇이 GPT·Claude·Gemini·Grok에 일을 나누는 구조, 신입사원처럼 시키는 법(역할·목표·상황·형식)과 'STIC 기법으로 질문해줘', 홈페이지·Report Hub·뉴스 브리핑 화면 시연을 슬라이드 원문과 타임스탬프로 정리하고 영상 속 프롬프트 7개를 원문·바로 쓰는 버전으로 모았습니다. 요금·STIC 정의·최태원 발언·듀얼 브레인 인용은 따로 확인하고 미검증 주장은 표시했습니다.",
+      "createdAt": "2026-11-29T09:30:00+09:00",
+      "updatedAt": "2026-11-29T09:30:00+09:00",
+      "status": "published",
+      "sourceName": "AI는 나를 대신하지 않는다, 나를 증폭한다 | 비전공자를 위한 AI 지능 증폭기 특강",
+      "sourceCount": 18,
+      "entry": "index.html"
+    },
     {
       "schemaVersion": "1",
       "id": "261128-korea-ai-cheating-value-points-lines-planes",
