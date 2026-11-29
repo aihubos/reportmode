@@ -344,9 +344,8 @@ export function renderHomeHtml(
   fallbackViewCountsById: Record<string, number> = {},
 ): string {
   const archiveItems = items.map((item) => ({ ...item, tags: sanitizeTags(item.tags) }));
-  const categoryOrder = ["AI", "게임", "자동차", "IT 기기", "비즈니스", "라이프", "기타", "Draft"];
+  const categoryOrder = ["AI", "게임", "자동차", "IT 기기", "비즈니스", "라이프", "기타", "AI 실습 · 교육", "Draft"];
   const categoryFor = (item: ManifestItem) => {
-    if (item.id === "261126-bookclub-ai-intelligence-amplifier-presentation") return "AI 실습 · 교육";
     const selectedCategory = String(item.category || "").trim();
     if (categoryOrder.includes(selectedCategory)) return selectedCategory;
     const text = [item.title, item.subtitle, item.category, ...(item.tags || [])]
