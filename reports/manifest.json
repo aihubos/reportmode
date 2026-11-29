@@ -1,7 +1,30 @@
 {
-  "generatedAt": "2026-11-29T00:19:38.818Z",
+  "generatedAt": "2026-11-29T10:00:32.989Z",
   "siteBase": "https://aihubos.github.io/reportmode",
   "reports": [
+    {
+      "id": "261129-lazy-perfectionist-messy-start-second-brain",
+      "slug": "lazy-perfectionist-messy-start-second-brain",
+      "title": "스탠퍼드·도쿄대 실험으로 밝혀진 '게으른 완벽주의' 해결법: 계획 세우는 법과 세컨드브레인",
+      "category": "라이프",
+      "summary": "평균밖성원의 30분 영상 정리. '엉망으로 시작하고 고친다'는 한 문장을 마시멜로 챌린지·인스타그램·에어비앤비 사례로 설명하고, 인생은 포커라는 관점과 럼즈펠드의 지식 세 종류, 맥킨지의 MECE·So What·Why So와 구글 OKR을 더한 계획 네 단계, 위클리 컴퍼스와 세컨드브레인·슬립박스를 화면 원문과 타임스탬프로 정리했습니다. 마시멜로 수치·애니 듀크 우승·유튜브 10억 시간 등은 따로 확인하고, 제목의 '스탠퍼드·도쿄대 실험'과 일부 인용은 미검증으로 표시했습니다.",
+      "createdAt": "2026-11-29T18:50:00+09:00",
+      "updatedAt": "2026-11-29T18:50:00+09:00",
+      "status": "published",
+      "path": "reports/261129-lazy-perfectionist-messy-start-second-brain/",
+      "url": "https://aihubos.github.io/reportmode/reports/261129-lazy-perfectionist-messy-start-second-brain/",
+      "displayDate": "261129",
+      "sourceCount": 23,
+      "tags": [
+        "게으른완벽주의",
+        "세컨드브레인",
+        "OKR",
+        "계획세우는법",
+        "유튜브요약"
+      ],
+      "coverImage": "reports/261129-lazy-perfectionist-messy-start-second-brain/assets/youtube-thumbnail.jpg",
+      "coverAlt": "평균밖성원 유튜브 영상 원본 썸네일 — '스탠퍼드 · 도쿄대 실험으로 밝혀진 게으른 완벽주의 해결법 | 계획 세우는 법 · 세컨드브레인'"
+    },
     {
       "id": "261129-ai-intelligence-amplifier-non-major-lecture",
       "slug": "ai-intelligence-amplifier-non-major-lecture",
