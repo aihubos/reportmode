@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1",
+  "id": "261207-openbot-hermes-grokbot-ai-agent-comparison",
+  "slug": "openbot-hermes-grokbot-ai-agent-comparison",
+  "title": "오픈봇 vs Hermes vs OpenClaw vs Grok Bot: AI 에이전트 비교 — 써야 하는 이유·비용·장단점·보안",
+  "category": "AI",
+  "tags": [
+    "오픈봇",
+    "OpenBot",
+    "Hermes",
+    "OpenClaw",
+    "GrokBot",
+    "AI에이전트",
+    "비교표",
+    "비용비교"
+  ],
+  "summary": "'오픈봇'을 openbot.run(Synthetify Labs의 로컬 우선 에이전트 오케스트레이터)로 해석해(확신도 높음~중간, 대안은 OpenClaw·open.bot) Hermes Agent, OpenClaw, Grok Bot, Claude Code(참고)와 비교했습니다. 정체·채널·기억·설치 난이도·보안을 표로 비교하고, 소프트웨어·호스팅·모델 비용을 원문 통화와 확인일, 계산식으로 정리했습니다. OpenBot은 개인 비상업 무료·업무용 €10/월부터(PolyForm Noncommercial), Hermes·OpenClaw는 MIT 무료에 모델·서버비 별도, Grok Bot은 X 구독 Premium $30/월부터에 포함됩니다. 공식 자료로 확인 못 한 VPS 비용·제3자 가격은 확인 불가·제3자로 표시했습니다.",
+  "createdAt": "2026-12-07T09:00:39+09:00",
+  "updatedAt": "2026-12-07T09:00:39+09:00",
+  "status": "published",
+  "sourceName": "웹 조사 비교 — OpenBot·Hermes·OpenClaw·Grok Bot 공식 페이지 (2026-12-07 KST)",
+  "sourceCount": 28,
+  "entry": "index.html"
+}
