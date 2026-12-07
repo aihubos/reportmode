@@ -1,7 +1,31 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-07T09:00:40+09:00",
+  "updatedAt": "2026-12-07T10:12:28+09:00",
   "reports": [
+    {
+      "schemaVersion": "1",
+      "id": "261207-qwen4-max-35b-a3b-release-analysis",
+      "slug": "qwen4-max-35b-a3b-release-analysis",
+      "title": "Qwen4 실제 공개 내용 분석: Qwen4-Max와 오픈웨이트 Qwen4-35B-A3B — 성능·비용·장단점·활용",
+      "category": "AI",
+      "tags": [
+        "Qwen4",
+        "Qwen4-Max",
+        "Qwen4-35B-A3B",
+        "알리바바",
+        "오픈웨이트",
+        "LLM",
+        "벤치마크",
+        "API가격"
+      ],
+      "summary": "'Qwen 4.0'이라는 공식 이름은 없고 공식 명칭은 Qwen4입니다. 2026-11-16 클라우드 전용 플래그십 Qwen4-Max(2.4T MoE, 활성 71B, 1M 컨텍스트, 가중치 비공개)와 2026-12-03~04 오픈웨이트 Qwen4-35B-A3B(Apache-2.0, 활성 약 3.8B, 1M 컨텍스트)가 공개됐습니다. 알리바바 자체 차트에서 Max는 DeepSWE·Agents' Last Exam 등에서 강하고 Terminal-Bench 4.0(48.5)·ProgramBench(31.5)에서는 비교 모델보다 낮으며, 독립 평가 Artificial Analysis 종합 지수는 43입니다. API는 입력 $1.5 / 출력 $4.5(100만 토큰), 35B-A3B 호스팅은 $0.06 / $0.36입니다. 공식 수치·제3자 정리·추정을 구분했고, 한국어 성능·Grok·DeepSeek 직접 비교는 공식 자료에서 확인 불가로 표시했습니다.",
+      "createdAt": "2026-12-07T10:12:28+09:00",
+      "updatedAt": "2026-12-07T10:12:28+09:00",
+      "status": "published",
+      "sourceName": "웹 조사 분석 — Qwen4-Max·Qwen4-35B-A3B 공식 페이지·모델 카드 (2026-12-07 KST)",
+      "sourceCount": 24,
+      "entry": "index.html"
+    },
     {
       "schemaVersion": "1",
       "id": "261207-openbot-hermes-grokbot-ai-agent-comparison",
