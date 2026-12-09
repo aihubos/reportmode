@@ -1,7 +1,30 @@
 {
-  "generatedAt": "2026-12-07T01:12:29.874Z",
+  "generatedAt": "2026-12-09T07:00:54.410Z",
   "siteBase": "https://aihubos.github.io/reportmode",
   "reports": [
+    {
+      "id": "261209-agi-5-years-ai-death-digital-afterlife",
+      "slug": "agi-5-years-ai-death-digital-afterlife",
+      "title": "AGI 이후 5년, AI가 바꾸는 죽음: 떠난 사람과 이어지는 AI 가족과 의식 업로드",
+      "category": "AI",
+      "summary": "네모탈출 〈AGI 이후 5년〉 4편(25분) 정리. 2020년 MBC 〈너를 만났다〉 VR 재회에서 출발해 HereAfter·StoryFile 같은 고인 재현 서비스, 생성형 AI가 새 답을 만드는 단계, 30년 함께 자라는 AI 할아버지(가상 시나리오), 서비스 종료·동의·책임 문제, 살아 있을 때 만드는 디지털 복제본, 커넥톰·BCI와 의식 업로드까지의 흐름을 화면 원문 45컷과 타임스탬프로 정리했습니다. 카디프·KCL 2025 연구, 케임브리지 2024 연구, 초파리 커넥톰 수치, 뉴럴링크는 대조해 사실로 확인했고, AGI 이후 장면과 의식 업로드는 가상·미검증으로 표시했습니다.",
+      "createdAt": "2026-12-09T15:50:00+09:00",
+      "updatedAt": "2026-12-09T15:50:00+09:00",
+      "status": "published",
+      "path": "reports/261209-agi-5-years-ai-death-digital-afterlife/",
+      "url": "https://aihubos.github.io/reportmode/reports/261209-agi-5-years-ai-death-digital-afterlife/",
+      "displayDate": "261209",
+      "sourceCount": 16,
+      "tags": [
+        "AI죽음",
+        "디지털불멸",
+        "의식업로드",
+        "AI가족",
+        "유튜브요약"
+      ],
+      "coverImage": "reports/261209-agi-5-years-ai-death-digital-afterlife/assets/youtube-thumbnail.jpg",
+      "coverAlt": "네모탈출 유튜브 영상 &#x27;AGI 이후 5년, 엄마 어디 있었어? 떠난 딸이 돌아왔다&#x27; 원본 썸네일 — VR 헤드셋을 쓴 사람이 빛나는 어린 소녀 형상에 손을 뻗는 이미지, 문구 &#x27;AGI 이후 5년 / 닿지 않는 손&#x27;"
+    },
     {
       "id": "261207-qwen4-max-35b-a3b-release-analysis",
       "slug": "qwen4-max-35b-a3b-release-analysis",
