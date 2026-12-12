@@ -1,7 +1,28 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T15:50:00+09:00",
+  "updatedAt": "2026-12-12T13:11:00+09:00",
   "reports": [
+    {
+      "schemaVersion": "1",
+      "id": "261212-adhd-dropout-fire-investor-happiness-first-investing",
+      "slug": "adhd-dropout-fire-investor-happiness-first-investing",
+      "title": "ADHD와 우울증을 가진 자퇴생이 31살에 파이어족이 될 수 있었던 이유: 행복이 먼저, 수익률은 나중",
+      "category": "라이프",
+      "tags": [
+        "ADHD",
+        "파이어족",
+        "투자철학",
+        "배당투자",
+        "유튜브요약"
+      ],
+      "summary": "윤석종 채널 영상(23분)을 정리했습니다. 이스탄불 페리 위에서 ADHD·우울증·자퇴 경험과 '왜 주식 투자를 하는가?'라는 질문을 던지고, 답은 '행복해지기 위해서'라고 말합니다. 배당·인덱스 중심으로 사서 기다리며 거래를 줄였고, 그 만족감이 결과도 좋게 했다는 주장을 화면 자막 29컷과 타임스탬프로 옮겼습니다. 자산·배당 수치는 모두 본인 발언이며 미검증이고, 양도세 22%·KODEX 상장 등 확인 가능한 항목은 공식 자료와 대조했습니다. 투자 권유가 아닙니다.",
+      "createdAt": "2026-12-12T13:11:00+09:00",
+      "updatedAt": "2026-12-12T13:11:00+09:00",
+      "status": "published",
+      "sourceName": "ADHD와 우울증을 가진 자퇴생이 31살에 파이어족이 될 수 있었던 이유 — 윤석종",
+      "sourceCount": 14,
+      "entry": "index.html"
+    },
     {
       "schemaVersion": "1",
       "id": "261209-agi-5-years-ai-death-digital-afterlife",
