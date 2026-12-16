@@ -1,7 +1,28 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T13:11:00+09:00",
+  "updatedAt": "2026-12-16T09:30:00+09:00",
   "reports": [
+    {
+      "schemaVersion": "1",
+      "id": "261216-google-workspace-ai-agent-memory-30-day-limit",
+      "slug": "google-workspace-ai-agent-memory-30-day-limit",
+      "title": "구글이 Workspace AI 에이전트의 '기억'에 30일 유통기한을 건다: 무엇이 30일이고, 무엇은 아닌가",
+      "category": "AI",
+      "tags": [
+        "구글워크스페이스",
+        "AI에이전트",
+        "MCP",
+        "데이터보존",
+        "약관"
+      ],
+      "summary": "TMC Insight 기사(2026-12-14)와 구글 공식 자료를 대조했습니다. 구글 Workspace AI Tools Addendum는 외부 AI 에이전트·도구가 Workspace 접근으로 얻거나 파생한 정보(벡터 임베딩·메모리 인덱스·사용자 프로필·조직 그래프·분석 결과)를 30일 넘게 저장하지 못하게 하고, 시행일은 2027-02-01입니다. 메일·문서·일정 같은 사용자 데이터 원본은 30일 규정 대상이 아닙니다. 외부 에이전트의 MCP/CLI 필수화(2027-02-01), Standard Tier 하루 5,000건과 Scaled Tier 과금(2027-04-01)도 함께 정리했고, 기사와 공식 자료가 일치·차이·미검증인 항목을 표로 나눴습니다.",
+      "createdAt": "2026-12-16T09:30:00+09:00",
+      "updatedAt": "2026-12-16T09:30:00+09:00",
+      "status": "published",
+      "sourceName": "Google Sets 30-Day Limit on Workspace AI Agent Memory — TMC Insight, Rich Tehrani",
+      "sourceCount": 10,
+      "entry": "index.html"
+    },
     {
       "schemaVersion": "1",
       "id": "261212-adhd-dropout-fire-investor-happiness-first-investing",
