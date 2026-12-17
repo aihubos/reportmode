@@ -1,7 +1,28 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T09:30:00+09:00",
+  "updatedAt": "2026-12-17T18:58:00+09:00",
   "reports": [
+    {
+      "schemaVersion": "1",
+      "id": "261217-youtube-steal-like-artist-essence-thumbnail-remix",
+      "slug": "youtube-steal-like-artist-essence-thumbnail-remix",
+      "title": "위험할 정도로 채널을 빠르게 키우는 방법: 예술가처럼 '액기스'를 뺏어 레고처럼 조립하기",
+      "category": "비즈니스",
+      "tags": [
+        "유튜브",
+        "썸네일",
+        "벤치마킹",
+        "채널성장",
+        "유튜브요약"
+      ],
+      "summary": "애드(ED) 채널 영상(7분 19초)을 정리했습니다. 진행자는 채널이 빠르게 큰 비결을 '잘 뺏겼기 때문'이라고 말하며, 잘된 영상의 겉모습만 따라 하지 말고 왜 떴는지라는 '액기스'를 가져와 저장해 둔 잘된 표현과 레고처럼 새로 조합하라고 설명합니다. 무료 크롬 익스텐션으로 평균 대비 배수가 높은 영상을 찾고, 「오프라인이 미래다」→「유튜버가 미래다」, 평등의 시대 + '지금이 기회예요' 조합 사례를 화면 자료 19컷과 타임스탬프로 옮겼습니다. 구독자·참여자·배수 수치는 본인 발언·화면 표시이며 미검증입니다.",
+      "createdAt": "2026-12-17T18:58:00+09:00",
+      "updatedAt": "2026-12-17T18:58:00+09:00",
+      "status": "published",
+      "sourceName": "위험할 정도로 채널을 빠르게 키우는 방법 — 애드(ED)",
+      "sourceCount": 7,
+      "entry": "index.html"
+    },
     {
       "schemaVersion": "1",
       "id": "261216-google-workspace-ai-agent-memory-30-day-limit",
