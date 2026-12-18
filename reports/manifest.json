@@ -1,7 +1,30 @@
 {
-  "generatedAt": "2026-12-18T06:26:36.722Z",
+  "generatedAt": "2026-12-18T06:34:27.082Z",
   "siteBase": "https://aihubos.github.io/reportmode",
   "reports": [
+    {
+      "id": "261218-ai-expand-your-limits-top-1-percent-method",
+      "slug": "ai-expand-your-limits-top-1-percent-method",
+      "title": "내 한계를 끝없이 확장함: 99%의 자동화를 넘어 상위 1%가 AI로 실력 면적을 넓히는 법",
+      "category": "AI",
+      "summary": "애드(ED) 채널 영상 「내 한계를 끝없이 확장함」(4분 22초, 2026-12-17 18:15 KST 업로드)을 정리했습니다. 화자는 99%가 AI를 이메일 체크나 단순 자동화 비서로만 쓸 때, 상위 1%는 AI를 '증폭기'로 보고 먼저 자신의 도메인 지식·취향·미감 수준을 끌어올려 결과 면적(수준×산출물)을 넓힌다고 주장합니다. 나보다 앞선 레퍼런스(Dr. Plants, 구독자 6.04M·영상 12개)를 AI와 함께 해부해 30초 간격 'But' 반전 리듬과 자이가르닉 효과(첫 30초 하이라이트 예고, 본 영상 좌상단 챕터 칩 모자이크 적용)를 추출한 과정을 화면 자료 12컷, 타임라인 6구간, 사실 확인 9행과 원출처 링크로 정리했습니다.",
+      "createdAt": "2026-12-18T15:34:00+09:00",
+      "updatedAt": "2026-12-18T15:34:00+09:00",
+      "status": "published",
+      "path": "reports/261218-ai-expand-your-limits-top-1-percent-method/",
+      "url": "https://aihubos.github.io/reportmode/reports/261218-ai-expand-your-limits-top-1-percent-method/",
+      "displayDate": "261218",
+      "sourceCount": 8,
+      "tags": [
+        "AI활용",
+        "역량확장",
+        "벤치마킹",
+        "스토리텔링",
+        "유튜브요약"
+      ],
+      "coverImage": "reports/261218-ai-expand-your-limits-top-1-percent-method/assets/youtube-thumbnail.jpg",
+      "coverAlt": "애드(ED) 유튜브 영상 원본 썸네일 — 회색 배경 앞 진행자, 노란색·흰색 큰 글씨 '무서울 정도로 AI를 잘 쓰는 사람 특징'"
+    },
     {
       "id": "261218-china-ai-developer-knowledge-tree-study-method",
       "slug": "china-ai-developer-knowledge-tree-study-method",
