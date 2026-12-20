@@ -1,7 +1,29 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T13:45:00+09:00",
+  "updatedAt": "2026-12-21T09:00:00+09:00",
   "reports": [
+    {
+      "schemaVersion": "1",
+      "id": "261221-ai-second-brain-15-tips-guide",
+      "slug": "ai-second-brain-15-tips-guide",
+      "title": "1천시간 삽질하고 깨달은 AI 세컨브레인 구축 노하우 15가지: 로컬 폴더·AGENTS.md·메타데이터·팀 확장 총정리",
+      "category": "AI 실습 · 교육",
+      "tags": [
+        "AI 세컨브레인",
+        "AGENTS.md",
+        "클로드 코드",
+        "메타데이터",
+        "FastMCP",
+        "mav"
+      ],
+      "summary": "챗대리의 AI연구소(@chatdaeri) 영상 「1천시간 삽질하고 깨달은 AI 세컨브레인 구축 노하우 15가지」(23분 49초, 2026-12-20 공개)를 정리했습니다. 로컬 폴더 기반 세컨브레인을 초급·중급·고급 15가지 팁으로 풀어내며, 30분 인터뷰로 만드는 핵심 10파일, Anthropic 공식 권장 200줄 미만 AGENTS.md 라우팅 테이블, ECIR 2026 논문(arXiv:2601.11863) 기반 메타데이터 태그 검색(33.33%→63.33%), 일간 자동 갱신·주간 100점 점검, 자체 대시보드 mav, FastMCP·Baalda·Railway 클라우드 연동, 팀 권한 분리 전략을 화면 자료 12컷, 사실 확인 10행, 자막 교정 11건과 원출처 11건으로 검증해 담았습니다.",
+      "createdAt": "2026-12-21T09:00:00+09:00",
+      "updatedAt": "2026-12-21T09:00:00+09:00",
+      "status": "published",
+      "sourceName": "1천시간 삽질하고 깨달은 AI 세컨브레인 구축 노하우 15가지 — 챗대리의 AI연구소",
+      "sourceCount": 11,
+      "entry": "index.html"
+    },
     {
       "schemaVersion": "1",
       "id": "261220-toss-terminal-features-reviews-aibuilderslab-guide",
