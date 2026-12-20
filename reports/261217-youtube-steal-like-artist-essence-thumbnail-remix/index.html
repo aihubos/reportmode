@@ -164,6 +164,32 @@
   .caption-card{break-inside:avoid}
   .caption-code{background:var(--surface)!important;color:var(--ink)!important;font-size:8.5pt}
 }
+
+/* First-page brief: 3-line summary + glance points */
+.first-page-brief{margin-top:22px;padding:22px 24px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:var(--shadow-sm);min-width:0;max-width:100%;overflow-wrap:anywhere}
+.first-page-brief-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:16px}
+.first-page-brief h2{margin:0;font-size:clamp(20px,2.4vw,26px);font-weight:850;letter-spacing:-.04em;line-height:1.3}
+.first-page-brief h3{margin:0 0 10px;font-size:14px;font-weight:850;color:var(--blue-strong);letter-spacing:-.02em}
+.three-line-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.three-line-list li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);min-width:0}
+.brief-num{display:grid;place-items:center;width:42px;min-height:28px;border-radius:9px;background:var(--blue-soft);color:var(--blue-strong);font-size:12px;font-weight:850;line-height:1}
+.three-line-list p{margin:0;font-size:15px;line-height:1.7;color:var(--ink-2);min-width:0}
+.glance-points{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);min-width:0}
+.glance-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.glance-list li{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:14px;line-height:1.65;color:var(--ink-2);min-width:0}
+.first-page-brief-note{margin:14px 0 0;font-size:12px;line-height:1.65;color:var(--muted)}
+@media (max-width:720px){
+  .first-page-brief{padding:18px 16px;border-radius:18px;margin-top:18px}
+  .three-line-list li{grid-template-columns:36px minmax(0,1fr);gap:10px;padding:12px}
+  .brief-num{width:36px}
+  .three-line-list p,.glance-list li{font-size:14px}
+  .glance-list{grid-template-columns:1fr}
+}
+@media print{
+  .first-page-brief{break-inside:avoid;box-shadow:none;padding:4mm;border-radius:4mm}
+  .first-page-brief h2{font-size:13pt}
+  .three-line-list p,.glance-list li{font-size:8.5pt}
+}
 </style>
   <link rel="icon" type="image/svg+xml" sizes="any" href="../../assets/favicon.svg?v=20260812-report-hub-logo2">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png?v=20260812-report-hub-logo2">
@@ -187,11 +213,27 @@
 <div class="report-meta" aria-label="버전과 작성 상태"><span class="version-badge" id="reportVersion">v1.0.0</span><span id="reportUpdated">최종 업데이트 2026.12.17</span><span id="reportGeneration">AI 보조 작성 · 사람 검토 전</span></div></div>
 <figure class="hero-panel product-shot"><a href="assets/youtube-thumbnail.jpg"><img src="assets/youtube-thumbnail.jpg" width="1280" height="720" alt="애드(ED) 유튜브 영상 원본 썸네일 — 회색 배경 앞 진행자, 빨간 띠 위 흰 글씨 &#x27;예술가처럼 뺏기세요&#x27;"></a><figcaption class="diagram-caption">원본 유튜브 썸네일. 애드(ED) · 7:19. <a class="cite" href="#source-1" aria-label="출처 1 확인">[1]</a></figcaption></figure></div>
 <article class="thesis-card" id="conclusion"><div class="thesis-stamp">한 줄<br>결론</div><div class="thesis-copy"><p>진행자는 채널 성장의 비결을 &quot;잘 뺏겼기 때문&quot;이라고 말하면서, 겉으로 보이는 것만 따라 하면 잘 안 되고 티가 나지만, 잘된 영상이 <strong>왜</strong> 떴는지 가설을 세워 그 원인을 가져오고 저장해 둔 잘된 표현들과 레고처럼 새로 조합하면 된다고 설명합니다. <span class="marker">[구두]</span></p></div></article>
-<div class="insight-grid">
-<article class="insight-card"><div class="card-index">01</div><h3>발견</h3><p>무료 크롬 익스텐션으로 영상이 채널 평균 조회수의 몇 배인지 보고, 높은 영상 앞에서 멈춰 가설 세우기</p></article>
-<article class="insight-card"><div class="card-index">02</div><h3>적용</h3><p>「오프라인이 미래다」에서 '오프라인'이 아니라 '미래'를 가져와 「유튜버가 미래다」(평균의 10배, 본인 발언)</p></article>
-<article class="insight-card"><div class="card-index">03</div><h3>조합</h3><p>「모두가 평등해진 시대」에 「지금 기회입니다」의 &quot;지금이 기회예요&quot;를 얹어 평균의 20배 넘게(본인 발언)</p></article>
-</div>
+<article class="first-page-brief" id="first-page-brief" aria-labelledby="first-page-brief-title">
+<div class="first-page-brief-head"><span class="eyebrow">FIRST PAGE BRIEF</span><h2 id="first-page-brief-title">첫 페이지 핵심 요약</h2></div>
+<section class="three-line-summary" aria-labelledby="three-line-summary-title">
+<h3 id="three-line-summary-title">3줄 요약</h3>
+<ol class="three-line-list">
+<li><span class="brief-num">01</span><p>진행자는 채널 성장의 비결을 「잘 뺏겼기 때문」이라고 말하며, 겉모습만 따라 하면 잘 안 되고 티가 나지만 왜 떴는지라는 「액기스」를 가져와 저장해 둔 표현과 레고처럼 새로 조합하라고 설명합니다.</p></li>
+<li><span class="brief-num">02</span><p>무료 크롬 익스텐션으로 영상이 채널 평균 조회수의 몇 배인지 보고, 숫자가 높은 영상 앞에서 멈춰 「왜 떴는가」 가설을 세운 뒤 내 영상에 적용한다고 말합니다.</p></li>
+<li><span class="brief-num">03</span><p>「오프라인이 미래다」에서는 「오프라인」이 아니라 「미래」를 가져와 「유튜버가 미래다」를 만들었고, 「모두가 평등해진 시대」에는 「지금 기회입니다」의 「지금이 기회예요」를 얹었다고 설명합니다.</p></li>
+</ol>
+</section>
+<section class="glance-points" aria-labelledby="glance-points-title">
+<h3 id="glance-points-title">핵심 내용 한눈에 보기</h3>
+<ul class="glance-list">
+<li>8월 9일 시작 후 「2만 명 가까운」 구독자, 챌린지 3기 607명은 본인 발언이며 미검증입니다.</li>
+<li>「유튜버가 미래다」는 평균의 10배, 조합 사례는 평균의 20배 넘게 나왔다는 본인 발언이며 미검증입니다.</li>
+<li>스스로를 「뻔뻔한 복제자」라고 부르며, 대가들의 인사이트를 자기 경험과 섞어 전달한다고 말합니다.</li>
+<li>이 페이지는 특정 영상을 따라 만들라는 권유가 아니라 영상 내용 요약입니다.</li>
+</ul>
+</section>
+<p class="first-page-brief-note">성과 수치는 모두 진행자 본인 발언·화면 표시이며 미검증입니다.</p>
+</article>
 <nav class="jump-links" aria-label="장 바로가기"><a href="#source-video">원영상</a><a href="#thumbnail">썸네일</a><a href="#infographic">인포그래픽</a><a href="#brief">요약</a><a href="#timeline">타임라인</a><a href="#body">본문</a><a href="#numbers">숫자</a><a href="#apply">실무</a><a href="#factcheck">사실 확인</a><a href="#unverified">확인 불가</a><a href="#sources">출처</a></nav>
 <p class="evidence-note" id="reading"><strong>읽는 기준.</strong> 성과 수치는 모두 진행자 본인 발언·화면 표시이며 미검증입니다. 특정 영상을 따라 만들라는 권유가 아니라 영상 내용 요약입니다.</p>
 <div class="section-bottom"><span>근거: 원영상 한국어 자동 자막 · 화면 프레임 19컷 · <a href="https://www.youtube.com/watch?v=u1UgGg9SYBc" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=u1UgGg9SYBc</a> · 2026.12.17</span><span>SUMMARY</span></div>

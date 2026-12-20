@@ -189,6 +189,32 @@
 .notice-box{background:#FFF9DB;border:1px solid #FFE066;border-radius:16px;padding:18px 22px;color:#5C3D00;margin-top:20px;font-size:14px;line-height:1.65}
 .notice-box.info{background:var(--blue-soft);border-color:#B6D7FF;color:#103B82}
 @media (max-width:860px){.review-grid,.scenario-grid,.check-grid,.kpi-strip,.feature-grid{grid-template-columns:1fr}}
+
+/* First-page brief: 3-line summary + glance points */
+.first-page-brief{margin-top:22px;padding:22px 24px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:var(--shadow-sm);min-width:0;max-width:100%;overflow-wrap:anywhere}
+.first-page-brief-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:16px}
+.first-page-brief h2{margin:0;font-size:clamp(20px,2.4vw,26px);font-weight:850;letter-spacing:-.04em;line-height:1.3}
+.first-page-brief h3{margin:0 0 10px;font-size:14px;font-weight:850;color:var(--blue-strong);letter-spacing:-.02em}
+.three-line-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.three-line-list li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);min-width:0}
+.brief-num{display:grid;place-items:center;width:42px;min-height:28px;border-radius:9px;background:var(--blue-soft);color:var(--blue-strong);font-size:12px;font-weight:850;line-height:1}
+.three-line-list p{margin:0;font-size:15px;line-height:1.7;color:var(--ink-2);min-width:0}
+.glance-points{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);min-width:0}
+.glance-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.glance-list li{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:14px;line-height:1.65;color:var(--ink-2);min-width:0}
+.first-page-brief-note{margin:14px 0 0;font-size:12px;line-height:1.65;color:var(--muted)}
+@media (max-width:720px){
+  .first-page-brief{padding:18px 16px;border-radius:18px;margin-top:18px}
+  .three-line-list li{grid-template-columns:36px minmax(0,1fr);gap:10px;padding:12px}
+  .brief-num{width:36px}
+  .three-line-list p,.glance-list li{font-size:14px}
+  .glance-list{grid-template-columns:1fr}
+}
+@media print{
+  .first-page-brief{break-inside:avoid;box-shadow:none;padding:4mm;border-radius:4mm}
+  .first-page-brief h2{font-size:13pt}
+  .three-line-list p,.glance-list li{font-size:8.5pt}
+}
 </style>
   <link rel="stylesheet" href="../../assets/report-page-layout.css?v=20260815-responsive-only1">
   <link rel="stylesheet" href="../../assets/report-hub-brand.css?v=20260812-report-hub-logo2">
@@ -213,6 +239,29 @@
   <div class="kpi-card"><div class="small">AI빌더스랩 핵심 포인트 [활용 제안]</div><div class="kpi-val">대기화면 브랜딩 · 셀프결제</div><p class="small" style="margin-top:6px">7인치 화면에 AI빌더스랩·키라쨩·픽셀쨩 안내 및 QR을 띄우고, 강의 준비 중 입구 키오스크 모드로 참가비·교재를 셀프 결제받을 수 있습니다. <a class="cite" href="#source-5">[5]</a><a class="cite" href="#source-6">[6]</a></p></div>
   <div class="kpi-card"><div class="small">도입 전 최대 주의점</div><div class="kpi-val">VAN 대리점 약정 · 12V 전원</div><p class="small" style="margin-top:6px">카드 수수료율(연매출 3억 이하 신용 0.40%)은 브랜드와 무관하며, 핵심 비교 대상은 대리점별 약정·위약금·월 최소건수 조건과 현장 전원·Wi-Fi입니다. <a class="cite" href="#source-11">[11]</a><a class="cite" href="#source-15">[15]</a></p></div>
 </div>
+
+<article class="first-page-brief" id="first-page-brief" aria-labelledby="first-page-brief-title">
+<div class="first-page-brief-head"><span class="eyebrow">FIRST PAGE BRIEF</span><h2 id="first-page-brief-title">첫 페이지 핵심 요약</h2></div>
+<section class="three-line-summary" aria-labelledby="three-line-summary-title">
+<h3 id="three-line-summary-title">3줄 요약</h3>
+<ol class="three-line-list">
+<li><span class="brief-num">01</span><p>토스 단말기는 고객 대면 프론트2, 직원·영수증용 터미널2, 무료 토스 포스로 나뉘며, 영수증이 꼭 필요하지 않다면 프론트2와 무료 토스 포스 조합이 실사용에서 만족도가 높습니다.</p></li>
+<li><span class="brief-num">02</span><p>프론트2는 7인치 대기화면, 키오스크 모드, 페이스페이, 휴대폰 번호 기반 포인트·스탬프를 지원하지만, 12V/2.5A 상시 전원과 인터넷이 필요하고 카카오페이는 별도 청약이 필요합니다.</p></li>
+<li><span class="brief-num">03</span><p>카드 수수료율은 브랜드와 무관하게 금융위원회 연매출 구간을 따르며, 도입 전 확인할 핵심은 VAN 대리점 약정·위약금·월 최소건수와 현장 전원·Wi-Fi입니다.</p></li>
+</ol>
+</section>
+<section class="glance-points" aria-labelledby="glance-points-title">
+<h3 id="glance-points-title">핵심 내용 한눈에 보기</h3>
+<ul class="glance-list">
+<li>AI빌더스랩 현장 활용 6가지는 [활용 제안]이며, 기대 효과는 [추정]·미검증입니다.</li>
+<li>대기화면에 AI빌더스랩·키라쨩·픽셀쨩 안내와 QR을 띄우고, 입구 키오스크 모드로 참가비·교재를 받을 수 있습니다.</li>
+<li>2026.06.26 토스포스 서버 장애 때는 토스포스를 통째로 쓰던 매장이 영향을 받았고, 보조 결제 수단을 준비하는 편이 안전합니다.</li>
+<li>1.5세대(PLF02WH) 안드로이드 개조는 결제·공식 A/S가 영구 사라지고, 같은 모델이라도 실패 사례가 있습니다.</li>
+</ul>
+</section>
+<p class="first-page-brief-note">「토스 단말기는 무조건 0원」은 대리점·약정 조건에 따라 달라 사실과 다릅니다.</p>
+</article>
+
 </div></section>
 
 <section class="report-section" id="infographic" aria-labelledby="infographic-title"><div class="container">

@@ -169,6 +169,32 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
   .product-stack{grid-template-columns:1fr 1fr}
 }
 
+
+/* First-page brief: 3-line summary + glance points */
+.first-page-brief{margin-top:22px;padding:22px 24px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:var(--shadow-sm);min-width:0;max-width:100%;overflow-wrap:anywhere}
+.first-page-brief-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:16px}
+.first-page-brief h2{margin:0;font-size:clamp(20px,2.4vw,26px);font-weight:850;letter-spacing:-.04em;line-height:1.3}
+.first-page-brief h3{margin:0 0 10px;font-size:14px;font-weight:850;color:var(--blue-strong);letter-spacing:-.02em}
+.three-line-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.three-line-list li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);min-width:0}
+.brief-num{display:grid;place-items:center;width:42px;min-height:28px;border-radius:9px;background:var(--blue-soft);color:var(--blue-strong);font-size:12px;font-weight:850;line-height:1}
+.three-line-list p{margin:0;font-size:15px;line-height:1.7;color:var(--ink-2);min-width:0}
+.glance-points{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);min-width:0}
+.glance-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.glance-list li{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:14px;line-height:1.65;color:var(--ink-2);min-width:0}
+.first-page-brief-note{margin:14px 0 0;font-size:12px;line-height:1.65;color:var(--muted)}
+@media (max-width:720px){
+  .first-page-brief{padding:18px 16px;border-radius:18px;margin-top:18px}
+  .three-line-list li{grid-template-columns:36px minmax(0,1fr);gap:10px;padding:12px}
+  .brief-num{width:36px}
+  .three-line-list p,.glance-list li{font-size:14px}
+  .glance-list{grid-template-columns:1fr}
+}
+@media print{
+  .first-page-brief{break-inside:avoid;box-shadow:none;padding:4mm;border-radius:4mm}
+  .first-page-brief h2{font-size:13pt}
+  .three-line-list p,.glance-list li{font-size:8.5pt}
+}
 </style>
   <link rel="icon" type="image/svg+xml" sizes="any" href="../../assets/favicon.svg?v=20260812-report-hub-logo2">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png?v=20260812-report-hub-logo2">
@@ -192,7 +218,27 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 <div class="report-meta" aria-label="버전과 작성 상태"><span class="version-badge" id="reportVersion">v1.0.0</span><span id="reportUpdated">최종 업데이트 2026.12.07</span><span id="reportGeneration">AI 보조 작성 · 사람 검토 전</span></div></div>
 <figure class="hero-panel product-shot"><img src="assets/cover.png" width="1280" height="720" alt="오픈봇 vs Hermes vs OpenClaw vs Grok Bot AI 에이전트 비교 — 텍스트 썸네일(제품 로고 미사용)"><figcaption class="diagram-caption">텍스트만 있는 비교 썸네일. 제품 로고·화면 캡처는 쓰지 않았습니다.</figcaption></figure></div>
 <article class="thesis-card" id="conclusion"><div class="thesis-stamp">한 줄<br>결론</div><div class="thesis-copy"><p>에이전트 네 종류는 서로 다른 층입니다 — 돈은 대부분 모델 사용료에서 나가고, 업무용 OpenBot은 라이선스가 필요합니다</p></div></article>
-<div class="insight-grid"><article class="insight-card"><div class="card-index">01 · 서로 다른 층</div><h3>네 제품은 서로 다른 층</h3><p>Hermes·OpenClaw는 &#x27;에이전트 본체&#x27;(내가 서버에 설치해 상주), Grok Bot은 &#x27;xAI가 클라우드 컴퓨터까지 주는 완제품 구독&#x27;, OpenBot은 &#x27;이미 쓰는 에이전트들을 한 화면에서 관리하는 껍데기(오케스트레이터)&#x27;입니다. <a class="cite" href="#src-S1" aria-label="출처 S1">[S1]</a><a class="cite" href="#src-S9" aria-label="출처 S9">[S9]</a><a class="cite" href="#src-S14" aria-label="출처 S14">[S14]</a><a class="cite" href="#src-S20" aria-label="출처 S20">[S20]</a> <span class="marker">[추정: 이 층 구분은 작성자의 정리]</span></p></article><article class="insight-card"><div class="card-index">02 · 모델 사용료</div><h3>돈은 대부분 모델 사용료</h3><p>소프트웨어 값은 Hermes $0(MIT), OpenClaw $0(MIT, 유료 플랜 없음), OpenBot 개인·비상업 €0 / 업무용 €10/월부터, Grok Bot은 X 구독 Premium $30/월부터에 포함. <a class="cite" href="#src-S2" aria-label="출처 S2">[S2]</a><a class="cite" href="#src-S11" aria-label="출처 S11">[S11]</a><a class="cite" href="#src-S13" aria-label="출처 S13">[S13]</a><a class="cite" href="#src-S18" aria-label="출처 S18">[S18]</a></p></article><article class="insight-card"><div class="card-index">03 · 업무용 라이선스</div><h3>업무에 쓰면 라이선스</h3><p>PolyForm Noncommercial 1.0.0이라 개인·학습·연구는 무료지만, 사업자의 업무·고객 작업은 별도 유료 라이선스입니다(Starter 1명 €10/월). <a class="cite" href="#src-S2" aria-label="출처 S2">[S2]</a><a class="cite" href="#src-S4" aria-label="출처 S4">[S4]</a> <span class="marker">[추정]</span></p></article></div>
+<article class="first-page-brief" id="first-page-brief" aria-labelledby="first-page-brief-title">
+<div class="first-page-brief-head"><span class="eyebrow">FIRST PAGE BRIEF</span><h2 id="first-page-brief-title">첫 페이지 핵심 요약</h2></div>
+<section class="three-line-summary" aria-labelledby="three-line-summary-title">
+<h3 id="three-line-summary-title">3줄 요약</h3>
+<ol class="three-line-list">
+<li><span class="brief-num">01</span><p>Hermes·OpenClaw는 내가 서버에 설치해 상주시키는 에이전트 본체, Grok Bot은 xAI가 클라우드 컴퓨터까지 주는 완제품 구독, OpenBot은 이미 쓰는 에이전트들을 한 화면에서 관리하는 오케스트레이터입니다.</p></li>
+<li><span class="brief-num">02</span><p>소프트웨어 값은 Hermes $0(MIT), OpenClaw $0(MIT, 유료 플랜 없음), OpenBot 개인·비상업 €0, Grok Bot은 X 구독 Premium $30/월부터에 포함되며, 실제 비용의 대부분은 모델 사용료에서 나갑니다.</p></li>
+<li><span class="brief-num">03</span><p>OpenBot은 PolyForm Noncommercial 1.0.0이라 개인·학습·연구는 무료지만, 사업자의 업무·고객 작업은 별도 유료 라이선스(Starter 1명 €10/월)가 필요합니다.</p></li>
+</ol>
+</section>
+<section class="glance-points" aria-labelledby="glance-points-title">
+<h3 id="glance-points-title">핵심 내용 한눈에 보기</h3>
+<ul class="glance-list">
+<li>네 제품의 층 구분은 작성자의 정리이며 [추정]입니다.</li>
+<li>OpenBot 기본 설정은 첫 동의 뒤 승인 없이 파일 수정·명령 실행까지 하는 전체 접근입니다.</li>
+<li>Grok Bot은 설치가 쉽지만 X 구독이 필요하고 사용량은 주간 풀로 제한됩니다.</li>
+<li>제레미가 말한 「오픈봇」이 openbot.run인지는 비교 맥락으로만 추정했으며, 이 보고서는 구매·도입을 권유하지 않습니다.</li>
+</ul>
+</section>
+<p class="first-page-brief-note">가격은 원문 통화 그대로이며 세금 별도입니다. 결제 전에는 공식 페이지를 다시 확인해야 합니다.</p>
+</article>
 <nav class="jump-links" aria-label="장 바로가기"><a href="#identity">0 오픈봇 식별</a><a href="#summary-points">1 한눈 요약</a><a href="#compare">2 비교표</a><a href="#why">3 써야 하는 이유</a><a href="#cost">4 비용</a><a href="#proscons">5 장단점</a><a href="#security">6 보안</a><a href="#recommend">7 추천</a><a href="#unverified">8 확인 불가</a><a href="#sources">9 출처</a></nav>
 <div class="evidence-note" id="method"><strong>기준일 · 조사 방법.</strong> 작성 기준일: 2026-12-07 (KST). 모든 공식 페이지는 2026-12-07 아침(KST)에 직접 열어 확인했습니다. 각 출처의 자체 게시·확인일은 출처 표에 따로 적었습니다. 제품·가격은 빠르게 바뀌므로 결제 전에는 반드시 공식 페이지를 다시 확인하세요. 표기 규칙: <strong><span class="marker">[확인]</span></strong> = 공식 페이지·공식 문서에서 직접 확인 / <strong><span class="marker">[제3자]</span></strong> = 제3자 사이트·블로그 기준(공식 확인 못 함) / <strong><span class="marker">[추정]</span></strong> = 작성자 추론 / <strong><span class="marker">공식 자료에서 확인 불가</span></strong> = 이번 조사에서 근거를 못 찾음. 가격은 원문 통화 그대로 적었고 환산하지 않았습니다(USD $와 EUR €가 섞여 있음). 세금 별도. 이 보고서는 구매·도입을 권유하지 않습니다. 사용량 가정이 들어간 계산은 반드시 &quot;가정&quot;이라고 표시했습니다.</div>
 <div class="section-bottom"><span>기준일 2026-12-07 KST · 공식 페이지 직접 확인 · 출처 28개</span><span>00 / HERO</span></div>

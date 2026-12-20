@@ -193,6 +193,32 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
   .check-state{white-space:normal}
 }
 
+
+/* First-page brief: 3-line summary + glance points */
+.first-page-brief{margin-top:22px;padding:22px 24px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:var(--shadow-sm);min-width:0;max-width:100%;overflow-wrap:anywhere}
+.first-page-brief-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:16px}
+.first-page-brief h2{margin:0;font-size:clamp(20px,2.4vw,26px);font-weight:850;letter-spacing:-.04em;line-height:1.3}
+.first-page-brief h3{margin:0 0 10px;font-size:14px;font-weight:850;color:var(--blue-strong);letter-spacing:-.02em}
+.three-line-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.three-line-list li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);min-width:0}
+.brief-num{display:grid;place-items:center;width:42px;min-height:28px;border-radius:9px;background:var(--blue-soft);color:var(--blue-strong);font-size:12px;font-weight:850;line-height:1}
+.three-line-list p{margin:0;font-size:15px;line-height:1.7;color:var(--ink-2);min-width:0}
+.glance-points{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);min-width:0}
+.glance-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.glance-list li{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:14px;line-height:1.65;color:var(--ink-2);min-width:0}
+.first-page-brief-note{margin:14px 0 0;font-size:12px;line-height:1.65;color:var(--muted)}
+@media (max-width:720px){
+  .first-page-brief{padding:18px 16px;border-radius:18px;margin-top:18px}
+  .three-line-list li{grid-template-columns:36px minmax(0,1fr);gap:10px;padding:12px}
+  .brief-num{width:36px}
+  .three-line-list p,.glance-list li{font-size:14px}
+  .glance-list{grid-template-columns:1fr}
+}
+@media print{
+  .first-page-brief{break-inside:avoid;box-shadow:none;padding:4mm;border-radius:4mm}
+  .first-page-brief h2{font-size:13pt}
+  .three-line-list p,.glance-list li{font-size:8.5pt}
+}
 </style>
   <link rel="icon" type="image/svg+xml" sizes="any" href="../../assets/favicon.svg?v=20260812-report-hub-logo2">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png?v=20260812-report-hub-logo2">
@@ -216,11 +242,27 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 <div class="report-meta" aria-label="버전과 작성 상태"><span class="version-badge" id="reportVersion">v1.0.0</span><span id="reportUpdated">최종 업데이트 2026.12.07</span><span id="reportGeneration">AI 보조 작성 · 사람 검토 전</span></div></div>
 <figure class="hero-panel product-shot"><img src="assets/cover.png" width="1280" height="720" alt="Qwen4 실제 공개 내용 — Qwen4-Max와 Qwen4-35B-A3B 분석 텍스트 썸네일(제품 로고 미사용)"><figcaption class="diagram-caption">텍스트만 있는 표지. 제품 로고·화면 캡처는 쓰지 않았습니다.</figcaption></figure></div>
 <article class="thesis-card" id="conclusion"><div class="thesis-stamp">결론<br>부터</div><div class="thesis-copy"><p><strong>'Qwen 4.0'이라는 이름의 제품은 없지만, Qwen4는 실제로 공개됐습니다.</strong> 공식 이름은 &quot;Qwen4&quot;(4.0이 아님)이고, 2026-11-16에 클라우드 전용 플래그십 <strong>Qwen4-Max</strong>가, 2026-12-03~04에 오픈웨이트 <strong>Qwen4-35B-A3B</strong>(Apache-2.0)가 나왔습니다. <a class="cite" href="#src-S1" aria-label="출처 S1">[S1]</a><a class="cite" href="#src-S2" aria-label="출처 S2">[S2]</a><a class="cite" href="#src-S8" aria-label="출처 S8">[S8]</a><a class="cite" href="#src-S9" aria-label="출처 S9">[S9]</a></p></div></article>
-<div class="insight-grid">
-<article class="insight-card"><div class="card-index">01 · 이름</div><h3>이름</h3><p><strong>공식 명칭은 Qwen4(4.0 아님).</strong> 'Qwen 4.0'이라는 공식 이름은 없습니다. 공식 명칭은 "Qwen4"입니다(Qwen4-Max, Qwen4-35B-A3B).</p></article>
-<article class="insight-card"><div class="card-index">02 · Qwen4-Max</div><h3>Qwen4-Max</h3><p><strong>Qwen4-Max (2026-11-16)</strong>: 총 2.4T 파라미터 MoE, 토큰당 활성 71B, 네이티브 비전, 1M 토큰 컨텍스트. API·Token Plan·Qwen Studio·QwenWork·Qoder에서 사용. <strong>가중치는 비공개.</strong> <a class="cite" href="#src-S1" aria-label="출처 S1">[S1]</a><a class="cite" href="#src-S2" aria-label="출처 S2">[S2]</a><a class="cite" href="#src-S3" aria-label="출처 S3">[S3]</a> 확인</p></article>
-<article class="insight-card"><div class="card-index">03 · Qwen4-35B-A3B</div><h3>Qwen4-35B-A3B</h3><p><strong>Qwen4-35B-A3B (2026-12-03 저장소 생성, 12-04 안내)</strong>: 총 약 35B(+n-gram 임베딩 포함 약 56B), 활성 약 3.8B, 텍스트·이미지·영상 입력, 1M 컨텍스트, <strong>Apache-2.0</strong>. <a class="cite" href="#src-S8" aria-label="출처 S8">[S8]</a><a class="cite" href="#src-S9" aria-label="출처 S9">[S9]</a><a class="cite" href="#src-S10" aria-label="출처 S10">[S10]</a> 확인</p></article>
-</div>
+<article class="first-page-brief" id="first-page-brief" aria-labelledby="first-page-brief-title">
+<div class="first-page-brief-head"><span class="eyebrow">FIRST PAGE BRIEF</span><h2 id="first-page-brief-title">첫 페이지 핵심 요약</h2></div>
+<section class="three-line-summary" aria-labelledby="three-line-summary-title">
+<h3 id="three-line-summary-title">3줄 요약</h3>
+<ol class="three-line-list">
+<li><span class="brief-num">01</span><p>「Qwen 4.0」이라는 공식 이름은 없고 공식 명칭은 Qwen4이며, 2026-11-16에 클라우드 전용 Qwen4-Max가, 2026-12-03~04에 오픈웨이트 Qwen4-35B-A3B(Apache-2.0)가 공개됐습니다.</p></li>
+<li><span class="brief-num">02</span><p>Qwen4-Max는 총 2.4T 파라미터 MoE, 토큰당 활성 71B, 네이티브 비전, 1M 토큰 컨텍스트이며 가중치는 비공개이고, 35B-A3B는 총 약 35B(n-gram 임베딩 포함 약 56B), 활성 약 3.8B입니다.</p></li>
+<li><span class="brief-num">03</span><p>알리바바 자체 차트에서 Max는 장기 에이전트·전문 업무에 강하고 터미널 코딩·ProgramBench에서는 비교 모델보다 낮으며, 독립 평가(Artificial Analysis) 종합 지수는 43입니다.</p></li>
+</ol>
+</section>
+<section class="glance-points" aria-labelledby="glance-points-title">
+<h3 id="glance-points-title">핵심 내용 한눈에 보기</h3>
+<ul class="glance-list">
+<li>Max API 가격은 입력 $1.5 / 출력 $4.5(100만 토큰, 싱가포르·International 기준)입니다.</li>
+<li>독립 평가의 과제당 비용은 $3.27로, 토큰 단가가 싼 것이 곧 과제당 저렴함은 아닙니다.</li>
+<li>35B-A3B 호스팅 가격은 입력 $0.06 / 출력 $0.36입니다.</li>
+<li>한국어 성능은 공식 자료에서 확인 불가이며, 이 리포트는 도입·구매를 권유하지 않습니다.</li>
+</ul>
+</section>
+<p class="first-page-brief-note">벤치마크 점수는 벤더 자체 발표와 독립 평가를 구분해 읽어야 하며, 서로 다른 조건의 점수를 같은 비교로 보지 않습니다.</p>
+</article>
 <nav class="jump-links" aria-label="장 바로가기"><a href="#naming">0 이름 정리</a><a href="#glance">1 한눈 요약</a><a href="#release">2 발표</a><a href="#benchmarks">3 벤치마크</a><a href="#competition">4 경쟁 비교</a><a href="#usage">5 비용</a><a href="#proscons">6 장단점</a><a href="#ideas">7 활용</a><a href="#factcheck">8 팩트체크</a><a href="#unverified">9 확인 불가</a><a href="#sources">10 출처</a></nav>
 <div class="evidence-note" id="method"><strong>기준일 · 표기 규칙.</strong><p>작성 기준일: 2026-12-07 (KST). 공식 페이지·모델 카드·Hugging Face API는 2026-12-07 오전(KST)에 직접 열어 확인했습니다. 각 출처의 게시일은 출처 표에 따로 적었습니다. 모델·가격은 빠르게 바뀌므로 결제·도입 전에는 공식 페이지를 다시 확인하세요.</p><p>표기 규칙: <strong><span class="check-state verified">[확인]</span></strong> = 공식 페이지·공식 문서·모델 카드에서 직접 확인 / <strong><span class="check-state">[제3자]</span></strong> = 제3자 사이트 기준(공식 확인 못 함) / <strong><span class="check-state">[추정]</span></strong> = 작성자 추론·의견 / <strong><span class="check-state">공식 자료에서 확인 불가</span></strong> = 이번 조사에서 근거를 못 찾음.</p><p>가격은 원문 통화(USD $) 그대로 적었고 환산하지 않았습니다. 벤치마크 점수는 모두 &quot;벤더(알리바바) 자체 발표&quot; 또는 &quot;독립 평가&quot;로 출처를 구분했습니다. 서로 다른 조건의 점수를 같은 표에서 비교한 곳은 없습니다.</p><p>이 리포트는 도입·구매를 권유하지 않습니다.</p></div>
 <div class="section-bottom"><span>기준일 2026-12-07 KST · 출처 24개</span><span>HERO</span></div>
