@@ -164,6 +164,32 @@
   .caption-card{break-inside:avoid}
   .caption-code{background:var(--surface)!important;color:var(--ink)!important;font-size:8.5pt}
 }
+
+/* First-page brief: 3-line summary + glance points */
+.first-page-brief{margin-top:22px;padding:22px 24px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:var(--shadow-sm);min-width:0;max-width:100%;overflow-wrap:anywhere}
+.first-page-brief-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:16px}
+.first-page-brief h2{margin:0;font-size:clamp(20px,2.4vw,26px);font-weight:850;letter-spacing:-.04em;line-height:1.3}
+.first-page-brief h3{margin:0 0 10px;font-size:14px;font-weight:850;color:var(--blue-strong);letter-spacing:-.02em}
+.three-line-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.three-line-list li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);min-width:0}
+.brief-num{display:grid;place-items:center;width:42px;min-height:28px;border-radius:9px;background:var(--blue-soft);color:var(--blue-strong);font-size:12px;font-weight:850;line-height:1}
+.three-line-list p{margin:0;font-size:15px;line-height:1.7;color:var(--ink-2);min-width:0}
+.glance-points{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);min-width:0}
+.glance-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.glance-list li{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:14px;line-height:1.65;color:var(--ink-2);min-width:0}
+.first-page-brief-note{margin:14px 0 0;font-size:12px;line-height:1.65;color:var(--muted)}
+@media (max-width:720px){
+  .first-page-brief{padding:18px 16px;border-radius:18px;margin-top:18px}
+  .three-line-list li{grid-template-columns:36px minmax(0,1fr);gap:10px;padding:12px}
+  .brief-num{width:36px}
+  .three-line-list p,.glance-list li{font-size:14px}
+  .glance-list{grid-template-columns:1fr}
+}
+@media print{
+  .first-page-brief{break-inside:avoid;box-shadow:none;padding:4mm;border-radius:4mm}
+  .first-page-brief h2{font-size:13pt}
+  .three-line-list p,.glance-list li{font-size:8.5pt}
+}
 </style>
   <link rel="stylesheet" href="../../assets/report-page-layout.css?v=20260815-responsive-only1">
   <link rel="stylesheet" href="../../assets/report-hub-brand.css?v=20260812-report-hub-logo2">
@@ -185,12 +211,27 @@
 
 <article class="thesis-card" id="conclusion"><div class="thesis-stamp">한 줄<br>결론</div><div class="thesis-copy"><p>AI는 단순 자동화 비서가 아니라 내 도메인 수준을 곱하는 <strong>증폭기</strong>입니다. 99%가 이메일 체크·자동화에 머물 때, 상위 1%는 나보다 앞선 사람의 작품을 AI와 함께 해부해 <strong>본질(엑기스)을 먼저 흡수하여 실력 면적(수준×산출물)을 키운 뒤</strong> 자동화를 붙입니다. <span class="marker">[구두]</span></p></div></article>
 
-<div class="insight-grid">
-<article class="insight-card"><div class="card-index">01</div><h3>증폭기와 면적</h3><p>수준 1×100개는 누구나 뽑아내므로 수준 5 이하는 0에 가깝다는 주장(미검증). 취향·미감·수준을 먼저 키워 면적을 넓혀야 합니다.</p></article>
-<article class="insight-card"><div class="card-index">02</div><h3>AI 공동 해부</h3><p>앞선 사람 1명의 영상·프로덕트를 고르고 AI에게 "해줘"가 아니라 "왜 미감·몰입도가 다른가?"를 함께 파고들어 본질을 추출합니다.</p></article>
-<article class="insight-card"><div class="card-index">03</div><h3>Dr. Plants 사례</h3><p>영상 12개·구독자 6.04M 채널에서 30초 간격 'But' 반전 리듬과 자이가르닉 효과(첫 30초 하이라이트 예고)를 뽑아 본 영상에도 적용했습니다.</p></article>
-</div>
-
+<article class="first-page-brief" id="first-page-brief" aria-labelledby="first-page-brief-title">
+<div class="first-page-brief-head"><span class="eyebrow">FIRST PAGE BRIEF</span><h2 id="first-page-brief-title">첫 페이지 핵심 요약</h2></div>
+<section class="three-line-summary" aria-labelledby="three-line-summary-title">
+<h3 id="three-line-summary-title">3줄 요약</h3>
+<ol class="three-line-list">
+<li><span class="brief-num">01</span><p>화자는 AI를 단순 자동화 비서가 아니라 내 도메인 수준을 곱하는 증폭기로 보고, 수준이 낮으면 낮은 품질의 자동화만 양산된다고 말합니다.</p></li>
+<li><span class="brief-num">02</span><p>자동화는 나중에 붙여도 되므로, 먼저 나보다 앞선 사람 1명의 작품을 고르고 AI에게 「해줘」가 아니라 「왜 미감·몰입도가 다른가?」를 함께 물어 본질을 흡수해야 한다고 설명합니다.</p></li>
+<li><span class="brief-num">03</span><p>Dr. Plants(화면 기준 구독자 6.04M·영상 12개) 사례에서 30초 간격 「But」 반전 리듬과 첫 30초 하이라이트 예고(자이가르닉 효과)를 추출했고, 화자는 본 영상 좌상단 챕터 칩을 모자이크 후 순차 공개하는 방식으로 응용했습니다.</p></li>
+</ol>
+</section>
+<section class="glance-points" aria-labelledby="glance-points-title">
+<h3 id="glance-points-title">핵심 내용 한눈에 보기</h3>
+<ul class="glance-list">
+<li>결과는 수준(1~10)×산출물(100개) 면적으로 본다는 화자 주장입니다.</li>
+<li>99%/1% 구분과 「수준 5 이하는 0이나 다름없다」는 화자 개인 견해이며 미검증입니다.</li>
+<li>실무 3단계는 레퍼런스 1건 고정, 차이점 질문, 본질 흡수 후 자동화입니다.</li>
+<li>Dr. Plants 「But」 빈도는 화면 발췌 0:05~2:51에서 8회 확인됐고, 전체 9분 20초 빈도는 영상에서 확인 불가입니다.</li>
+</ul>
+</section>
+<p class="first-page-brief-note">알파고가 리만 가설을 푼다는 비유는 사실 확인에서 부정확한 비유로 정리되어 있습니다.</p>
+</article>
 <nav class="jump-links" aria-label="장 바로가기"><a href="#source-video">원영상</a><a href="#infographic">인포그래픽</a><a href="#brief">핵심 요약</a><a href="#timeline">타임라인</a><a href="#body">화면 자료 12컷</a><a href="#apply">실무 적용</a><a href="#factcheck">사실 확인</a><a href="#unverified">자막 교정·미검증</a><a href="#sources">출처</a></nav>
 <p class="evidence-note" id="reading"><strong>읽는 기준.</strong> 프롬프트 모음 영상이 아닌 일반 강연·인사이트 토크입니다. 99%/1% 구분과 '수준 5 이하=0' 기준은 화자의 개인 견해(미검증)이며, 외부 인용·사례(워런 버핏·분석좌·Dr. Plants·자이가르닉 효과·리만 가설)는 원출처와 교차 검증했습니다.</p>
 <div class="section-bottom"><span>근거: 원영상 한국어 자동 자막 · 화면 프레임 12컷 · <a href="https://www.youtube.com/watch?v=nDz-gbIchSA" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=nDz-gbIchSA</a> · 2026.12.18</span><span>SUMMARY</span></div>
