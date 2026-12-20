@@ -1,7 +1,31 @@
 {
-  "generatedAt": "2026-12-20T04:48:47.533Z",
+  "generatedAt": "2026-12-20T23:11:37.845Z",
   "siteBase": "https://aihubos.github.io/reportmode",
   "reports": [
+    {
+      "id": "261221-ai-second-brain-15-tips-guide",
+      "slug": "ai-second-brain-15-tips-guide",
+      "title": "1천시간 삽질하고 깨달은 AI 세컨브레인 구축 노하우 15가지: 로컬 폴더·AGENTS.md·메타데이터·팀 확장 총정리",
+      "category": "AI 실습 · 교육",
+      "summary": "챗대리의 AI연구소(@chatdaeri) 영상 「1천시간 삽질하고 깨달은 AI 세컨브레인 구축 노하우 15가지」(23분 49초, 2026-12-20 공개)를 정리했습니다. 로컬 폴더 기반 세컨브레인을 초급·중급·고급 15가지 팁으로 풀어내며, 30분 인터뷰로 만드는 핵심 10파일, Anthropic 공식 권장 200줄 미만 AGENTS.md 라우팅 테이블, ECIR 2026 논문(arXiv:2601.11863) 기반 메타데이터 태그 검색(33.33%→63.33%), 일간 자동 갱신·주간 100점 점검, 자체 대시보드 mav, FastMCP·Baalda·Railway 클라우드 연동, 팀 권한 분리 전략을 화면 자료 12컷, 사실 확인 10행, 자막 교정 11건과 원출처 11건으로 검증해 담았습니다.",
+      "createdAt": "2026-12-21T09:00:00+09:00",
+      "updatedAt": "2026-12-21T09:00:00+09:00",
+      "status": "published",
+      "path": "reports/261221-ai-second-brain-15-tips-guide/",
+      "url": "https://aihubos.github.io/reportmode/reports/261221-ai-second-brain-15-tips-guide/",
+      "displayDate": "261221",
+      "sourceCount": 11,
+      "tags": [
+        "AI 세컨브레인",
+        "AGENTS.md",
+        "클로드 코드",
+        "메타데이터",
+        "FastMCP",
+        "mav"
+      ],
+      "coverImage": "reports/261221-ai-second-brain-15-tips-guide/assets/youtube-thumbnail.jpg",
+      "coverAlt": "챗대리의 AI연구소 유튜브 영상 원본 썸네일 — 나만의 AI 세컨브레인"
+    },
     {
       "id": "261220-toss-terminal-features-reviews-aibuilderslab-guide",
       "slug": "toss-terminal-features-reviews-aibuilderslab-guide",
@@ -9,18 +33,19 @@
       "category": "비즈니스",
       "summary": "토스플레이스의 결제 단말기 라인업(토스 프론트2·토스 터미널2·무료 토스 포스)으로 할 수 있는 핵심 기능과 2026년 기준 최신 스펙을 공식 가이드·보도자료로 확인하고, 실제 자영업자·1인 카페·학원·개인 구매자의 장단점 후기를 출처별로 교차 검증했습니다. 이를 바탕으로 비전공 AI 교육·모임 커뮤니티 'AI빌더스랩' 오프라인 현장에서 바로 적용할 수 있는 활용 시나리오 6가지([활용 제안])와 도입 전 필수 체크리스트, 금융위원회 카드 수수료율 구조, 사실 확인 표 10행, 전체 출처 16건을 한눈에 정리했습니다.",
       "createdAt": "2026-12-20T13:45:00+09:00",
-      "updatedAt": "2026-12-20T13:45:00+09:00",
+      "updatedAt": "2026-12-20T14:15:00+09:00",
       "status": "published",
       "path": "reports/261220-toss-terminal-features-reviews-aibuilderslab-guide/",
       "url": "https://aihubos.github.io/reportmode/reports/261220-toss-terminal-features-reviews-aibuilderslab-guide/",
       "displayDate": "261220",
-      "sourceCount": 16,
+      "sourceCount": 23,
       "tags": [
         "토스단말기",
         "토스프론트2",
         "토스포스",
         "AI빌더스랩",
-        "오프라인결제"
+        "오프라인결제",
+        "안드로이드개조"
       ],
       "coverImage": "reports/261220-toss-terminal-features-reviews-aibuilderslab-guide/assets/infographic.webp",
       "coverAlt": "클린 핀테크 하드웨어 스펙 시트 및 오프라인 카운터 플로우 보드 스타일 인포그래픽 — 토스 프론트2·터미널2·토스 포스 비교, AI빌더스랩 현장 활용 시나리오 6선, 실제 후기 장단점 및 도입 전 체크리스트"
