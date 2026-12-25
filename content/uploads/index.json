@@ -1,7 +1,31 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T09:00:00+09:00",
+  "updatedAt": "2026-12-25T09:00:00+09:00",
   "reports": [
+    {
+      "schemaVersion": "1",
+      "id": "261225-droidpod-spare-android-ai-agent-mcp-guide",
+      "slug": "droidpod-spare-android-ai-agent-mcp-guide",
+      "title": "안드로이드 공기계로 피클·뮤즈가 카톡 답장하게 만들기: 무료 오픈소스 DroidPod 설치·작동원리·보안 총정리",
+      "category": "AI 실습 · 자동화",
+      "tags": [
+        "DroidPod",
+        "안드로이드 공기계",
+        "피클",
+        "메타 뮤즈",
+        "카카오톡 자동화",
+        "MCP",
+        "Tailscale",
+        "오픈소스"
+      ],
+      "summary": "허드 AI(@heyhudai) 영상 「안드로이드 공기계 활용법, 피클이 카톡 답장을 합니다 (무료 오픈소스)」(11분 13초, 2026-12-15 00:34 KST 공개)를 정리했습니다. 안 쓰는 안드로이드 공기계에 MIT 오픈소스 DroidPod APK 하나만 설치해 PC·USB 없이 폰 자체를 독립 MCP 서버로 운영하는 구조, 피클×당근마켓·메타 뮤즈×카카오톡 실전 시연 2종, 3단계 설치와 공식 셋업 프롬프트, 보안 안전장치와 솔직한 한계를 화면 자료 10컷, 사실 확인 9행, 자막 교정 8건, 원출처 10건으로 검증해 담았습니다.",
+      "createdAt": "2026-12-25T09:00:00+09:00",
+      "updatedAt": "2026-12-25T09:00:00+09:00",
+      "status": "published",
+      "sourceName": "안드로이드 공기계 활용법, 피클이 카톡 답장을 합니다 (무료 오픈소스) — 허드 AI",
+      "sourceCount": 10,
+      "entry": "index.html"
+    },
     {
       "schemaVersion": "1",
       "id": "261221-ai-second-brain-15-tips-guide",

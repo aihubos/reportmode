@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#3182F6"><meta name="description" content="허드 AI(@heyhudai) 11분 13초 실전 가이드 정리 — PC·USB 없이 APK 1개로 안드로이드 공기계를 MCP 서버로 만들어 카카오톡·당근마켓을 자동화하는 원리, 3단계 설치·셋업 프롬프트, 보안 안전장치와 한계"><title>안드로이드 공기계로 피클·뮤즈가 카톡 답장하게 만들기: 무료 오픈소스 DroidPod 설치·작동원리·보안 총정리 | Report Hub</title>
+<meta property="og:title" content="안드로이드 공기계로 피클·뮤즈가 카톡 답장하게 만들기: 무료 오픈소스 DroidPod 설치·작동원리·보안 총정리">
+<meta property="og:description" content="허드 AI(@heyhudai) 11분 13초 실전 가이드 정리 — PC·USB 없이 APK 1개로 안드로이드 공기계를 MCP 서버로 만들어 카카오톡·당근마켓을 자동화하는 원리, 3단계 설치·셋업 프롬프트, 보안 안전장치와 한계">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://aihubos.github.io/reportmode/reports/261225-droidpod-spare-android-ai-agent-mcp-guide/">
+<meta property="og:image" content="https://aihubos.github.io/reportmode/reports/261225-droidpod-spare-android-ai-agent-mcp-guide/assets/youtube-thumbnail.jpg">
+<link rel="stylesheet" href="../../assets/report-page-layout.css?v=20260815-responsive-only1">
+<link rel="stylesheet" href="../../assets/report-hub-brand.css?v=20260812-report-hub-logo2">
+<link rel="stylesheet" href="../../assets/report-comments.css?v=20260816-comments-width1">
+<style>
+:root{--blue:#3182F6;--blue-strong:#1B64DA;--blue-soft:#E8F3FF;--ink:#191F28;--ink-2:#333D4B;--muted:#6B7684;--muted-2:#8B95A1;--line:#E5E8EB;--surface:#F7F8FA;--surface-2:#F2F4F6;--white:#fff;--highlight:#DFFF6A;--highlight-yellow:#FFF184;--radius-sm:18px;--radius-md:28px;--radius-lg:40px;--shadow-sm:0 8px 30px rgba(25,31,40,.06);--shadow-md:0 24px 70px rgba(25,31,40,.10);--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:105px}body{margin:0;color:var(--ink);background:#fff;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;font-size:16px;line-height:1.7;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere}h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.28;text-wrap:balance}a{color:inherit;text-decoration:none}a:hover{text-decoration:none}button{font:inherit}button,a,input{touch-action:manipulation}button{cursor:pointer}img,svg,iframe{max-width:100%}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue-strong);outline-offset:4px}::selection{background:var(--blue-soft)}.skip-link{position:fixed;top:8px;left:12px;z-index:3000;background:var(--blue-strong);color:white;border-radius:12px;padding:12px 20px;transform:translateY(-200%)}.skip-link:focus{transform:none}.container{width:min(var(--max),calc(100% - 40px));margin:0 auto}.container>*{min-width:0}.blue{color:var(--blue-strong)}.muted{color:var(--muted)}.small{font-size:13px;line-height:1.65;color:var(--muted)}.cite{color:var(--blue-strong);font-size:.8em;font-weight:800;white-space:nowrap;padding:2px 3px;vertical-align:baseline}.cite:hover{text-decoration:underline}.section-blue .cite{color:white}.evidence-tag{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:750;padding:5px 10px;border:1px solid var(--line);border-radius:50px;background:#fff;color:var(--muted);white-space:nowrap}.evidence-tag.proposal{background:var(--blue-soft);border-color:transparent;color:var(--blue-strong)}.section-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.section-kicker{color:var(--blue-strong);font-size:12px;font-weight:850;letter-spacing:.08em}.section-title{font-size:clamp(28px,3.3vw,41px);font-weight:850;letter-spacing:-.045em;max-width:900px;margin-bottom:19px}.section-desc{max-width:900px;font-size:18px;line-height:1.7;color:var(--muted);margin-bottom:34px}.report-section{padding:96px 0;scroll-margin-top:88px}.section-soft{background:var(--surface)}.section-blue{color:white;background:linear-gradient(145deg,#1B64DA,#1B64DA 60%,#3182F6)}.section-blue .section-kicker{color:white}.section-blue .section-desc{color:white}.section-blue .evidence-tag{background:white;color:var(--blue-strong);border-color:transparent}.section-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.section-blue .section-bottom{color:white;border-color:rgba(255,255,255,.35);background:var(--blue-strong);padding:12px 16px;border-radius:14px}.nav-wrap{position:sticky;top:0;z-index:1000;padding:12px 20px 0}.nav{width:min(1180px,100%);margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:15px;min-height:62px;padding:10px 12px 10px 18px;border:1px solid rgba(229,232,235,.9);border-radius:22px;background:rgba(255,255,255,.87);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--shadow-sm)}.brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:850;letter-spacing:.02em}.brand-mark{display:grid;place-items:center;width:34px;height:34px;background:var(--blue);color:white;border-radius:11px;font-size:17px}.brand-sub{font-size:10px;color:var(--muted);display:block;letter-spacing:.1em}.nav-links{display:flex;gap:17px;align-items:center;margin-left:auto;color:var(--muted);font-size:13px;font-weight:700}.nav-links a:hover{color:var(--blue-strong)}.nav-actions{display:flex;gap:8px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border:0;border-radius:13px;padding:9px 15px;font-size:13px;font-weight:800;line-height:1.4;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-1px)}.btn-primary{background:var(--blue-strong);color:white}.btn-primary:hover{background:var(--ink-2)}.btn-ghost{background:var(--surface-2);color:var(--ink-2)}.progress{position:fixed;top:0;left:0;width:0;height:3px;background:var(--blue);z-index:1100}.floating-actions{position:fixed;bottom:18px;right:18px;z-index:900}.float-btn{width:43px;height:43px;border-radius:15px;border:1px solid var(--line);background:white;color:var(--ink-2);box-shadow:var(--shadow-sm);font-size:19px}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);padding:12px 18px;border-radius:13px;background:var(--ink);color:white;z-index:3000;font-size:14px;max-width:calc(100% - 30px);box-shadow:var(--shadow-md)}.toast:empty{display:none}
+/* FIRST PAGE / compact executive canvas */
+.summary{padding:50px 0 48px;background:radial-gradient(ellipse at 85% 18%,rgba(49,130,246,.055),transparent 52%)}.summary-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px}.eyebrow{color:var(--blue-strong);font-size:12px;letter-spacing:.07em;font-weight:850}.issue-label{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.09em}.hero{display:grid;grid-template-columns:1.06fr .94fr;gap:42px;align-items:center}.hero-copy{min-width:0}.hero h1{font-size:clamp(36px,4.3vw,52px);font-weight:850;line-height:1.18;letter-spacing:-.055em;max-width:590px;margin-bottom:17px;text-wrap:balance}.hero-lead{font-size:20px;line-height:1.6;color:var(--ink-2);max-width:570px;margin-bottom:16px}.hero-lead strong{font-weight:850;color:var(--blue-strong)}.report-meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;font-size:11px;color:var(--muted);font-weight:650;margin-top:22px}.version-badge{color:var(--blue-strong);background:var(--blue-soft);border:1px solid rgba(49,130,246,.16);border-radius:30px;padding:3px 9px;font-weight:800}.hero-panel{border:1px solid var(--line);border-radius:28px;padding:23px;background:#fff;box-shadow:var(--shadow-sm)}.snapshot-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;font-size:11px;font-weight:850;letter-spacing:.04em}.snapshot-title{color:var(--muted)}.snapshot-tag{padding:3px 8px;border-radius:20px;background:var(--blue-soft);color:var(--blue-strong)}.mini-stage{display:grid;grid-template-columns:38px 1fr;align-items:center;gap:12px;border:1px solid var(--line);border-radius:18px;padding:12px 14px;background:var(--surface)}.mini-stage b{display:grid;place-items:center;width:33px;height:33px;background:white;border-radius:10px;color:var(--blue-strong);font-size:12px}.mini-stage strong{font-size:18px;line-height:1.3}.mini-stage p{font-size:12px;color:var(--muted);margin-top:2px}.mini-stage.emphasis{background:var(--blue-soft);border-color:#c8e0ff}.flow-join{height:19px;line-height:19px;text-align:center;color:var(--blue-strong);font-size:17px}.mini-levels{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.mini-levels span{font-size:10px;color:var(--muted);padding:3px 7px;background:white;border-radius:7px}.mini-levels span.active{background:var(--blue-strong);color:white}.diagram-caption{font-size:11px;color:var(--muted);margin-top:13px;line-height:1.5}.thesis-card{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:17px;padding:22px 26px;margin-top:28px;border-radius:22px;background:var(--blue-soft)}.thesis-stamp{font-size:11px;font-weight:900;letter-spacing:.04em;color:var(--blue-strong)}.thesis-copy p{font-size:19px;line-height:1.6;font-weight:750}.thesis-copy mark{background:var(--highlight);color:var(--ink);border-radius:4px;padding:1px 4px}.insight-grid,.feature-grid,.value-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.insight-grid{margin-top:18px}.insight-card{background:white;border:1px solid var(--line);border-radius:22px;padding:20px 22px;box-shadow:var(--shadow-sm)}.insight-card .card-index{font-size:11px;letter-spacing:.06em;color:var(--blue-strong);font-weight:850;margin-bottom:6px}.insight-card h3{font-size:19px;margin-bottom:7px}.insight-card p{font-size:13px;color:var(--muted);line-height:1.6}.approval-strip{display:flex;align-items:flex-start;gap:16px;background:var(--surface);padding:17px 22px;border-radius:18px;margin-top:18px;font-size:14px}.approval-strip strong{white-space:nowrap;color:var(--blue-strong)}.summary-note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:17px}.summary .section-bottom{margin-top:18px;padding-top:12px;font-size:10px}
+/* Context and video */
+.compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.compare-card{padding:26px;border:1px solid var(--line);border-radius:var(--radius-md);background:white}.compare-card.good{border-color:#c6ddfb;background:var(--blue-soft)}.compare-label{font-size:11px;color:var(--muted);font-weight:800;display:block;margin-bottom:11px}.compare-card.good .compare-label{color:var(--blue-strong)}.compare-card h3{font-size:23px;margin-bottom:13px}.compare-card p{font-size:15px;color:var(--muted)}.compare-card.good p{color:var(--ink-2)}.comparison-points{margin-top:19px;display:grid;gap:9px;font-size:14px;color:var(--ink-2)}.comparison-points div{padding-top:9px;border-top:1px solid var(--line)}.comparison-points b{color:var(--blue-strong);font-size:12px;margin-right:9px}.media-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;margin-top:28px;align-items:start}.video-shell{aspect-ratio:16/9;border-radius:24px;background:var(--ink);display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid var(--ink-2)}.video-poster{width:100%;height:100%;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;text-align:center;background:linear-gradient(135deg,var(--ink),var(--ink-2));color:white}.play-symbol{width:54px;height:42px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);border-radius:13px;display:grid;place-items:center;font-size:20px;color:white}.video-poster strong{max-width:370px;font-size:21px;line-height:1.45}.video-poster .small{color:#d1d6db;font-size:12px}.video-shell iframe{width:100%;height:100%;border:0;position:absolute;inset:0}.video-caption{margin-top:13px;font-size:12px;color:var(--muted);line-height:1.65}.text-link{color:var(--blue-strong);text-decoration:underline;text-underline-offset:4px}.chapter-list{display:grid;gap:1px;border:1px solid var(--line);border-radius:20px;background:var(--line);overflow:hidden}.chapter{display:grid;grid-template-columns:64px 1fr;gap:10px;background:white;padding:11px 17px;align-items:center;font-size:13px}.chapter strong{font-size:13px}.time-link{color:var(--blue-strong);font-size:12px;font-variant-numeric:tabular-nums;font-weight:750}.chapter-note{margin-top:9px;font-size:11px;color:var(--muted)}.terminology{margin-top:23px;font-size:13px;color:var(--muted);padding-top:16px;border-top:1px solid var(--line)}
+/* Collect and SOP */
+.data-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.data-card{background:white;border:1px solid var(--line);border-radius:22px;padding:22px 18px}.role-icon{width:39px;height:39px;display:grid;place-items:center;background:var(--blue-soft);border-radius:12px;color:var(--blue-strong);font-weight:850;font-size:13px;margin-bottom:18px}.data-card h3{font-size:18px;margin-bottom:9px}.data-card p{font-size:13px;color:var(--muted)}.collect-result{margin:20px 0 26px;padding:16px 20px;border:1px solid #c8dffd;background:var(--blue-soft);border-radius:18px;text-align:center;font-size:15px;font-weight:750}.rule-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.rule-card{background:white;border:1px solid var(--line);border-radius:26px;padding:25px}.rule-card h3{font-size:23px;margin:9px 0 14px}.rule-card p{font-size:14px;color:var(--muted)}.category-tags{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.category-tags span{border-radius:10px;padding:7px 11px;font-size:12px;font-weight:750;background:var(--surface-2);color:var(--ink-2)}.rule-line{display:grid;grid-template-columns:63px 1fr;gap:8px;padding:11px 0;border-top:1px solid var(--line);font-size:13px}.rule-line b{color:var(--blue-strong)}.sample-in{background:var(--surface);padding:15px 17px;border-radius:15px;font-size:14px;margin:16px 0}.sample-out{display:grid;grid-template-columns:74px 1fr;gap:6px 8px;font-size:13px}.sample-out dt{color:var(--muted)}.sample-out dd{margin:0;color:var(--ink-2);font-weight:650}.sample-out .human{color:var(--blue-strong)}.governance-note{border-left:3px solid var(--blue);background:var(--surface);border-radius:0 15px 15px 0;padding:16px 20px;font-size:13px;line-height:1.7;margin-top:22px;color:var(--ink-2)}.governance-note strong{color:var(--blue-strong)}.work-path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 26px}.work-path article{padding:20px 15px;border-radius:20px;background:var(--surface);border:1px solid var(--line)}.work-path .path-no{font-size:12px;color:var(--blue-strong);font-weight:800;margin-bottom:13px;display:block}.work-path h3{font-size:17px;margin-bottom:7px}.work-path p{font-size:12px;color:var(--muted)}.sop-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:22px}.demo-window{border:1px solid var(--line);border-radius:23px;overflow:hidden;align-self:start;background:var(--surface)}.window-bar{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:12px 17px;font-size:11px;color:var(--muted);background:white}.window-bar i{width:6px;height:6px;border-radius:100%;background:#c5cbd2}.window-bar span{margin-left:6px}.window-body{padding:23px}.screen-label{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin-bottom:13px}.screen-mail{padding:12px 13px;background:white;border:1px solid var(--line);border-radius:12px;display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:8px}.screen-mail.selected{border:1px solid var(--blue);background:var(--blue-soft)}.screen-mail em{font-style:normal;color:var(--blue-strong);font-size:11px;white-space:nowrap}.speech{padding:19px;background:white;border:1px solid var(--line);border-radius:16px;margin-top:18px;font-size:14px;line-height:1.8}.speech b{color:var(--blue-strong)}.sop-sheet{border:1px solid var(--line);border-radius:23px;padding:25px;background:white}.sop-sheet h3{font-size:22px;margin:8px 0 15px}.sop-row{display:grid;grid-template-columns:55px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.sop-row:last-child{border:0}.sop-row b{color:var(--blue-strong)}.prompt-card{margin-top:24px;border:1px solid var(--line);border-radius:22px;overflow:hidden}.prompt-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 20px;background:var(--surface)}.prompt-head strong{font-size:14px}.copy-btn{border:1px solid var(--line);border-radius:10px;padding:8px 11px;background:#fff;color:var(--blue-strong);font-size:12px;font-weight:750;min-height:36px}.prompt-code{margin:0;background:var(--ink);color:#f2f4f6;padding:20px 23px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;line-height:1.75;font-size:13px}.prompt-foot{padding:12px 20px;background:var(--surface);font-size:12px;color:var(--muted)}
+/* Delegation */
+.table-wrap{border:1px solid var(--line);border-radius:24px;background:white;overflow:auto}.report-table{width:100%;border-collapse:collapse;font-size:14px;text-align:left;table-layout:fixed}.report-table th{font-size:12px;color:var(--muted);background:var(--surface);font-weight:750}.report-table th,.report-table td{padding:18px 20px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}.report-table tr:last-child td{border-bottom:0}.report-table tbody th{background:transparent;color:var(--ink-2);font-size:15px}.report-table .level-cell{width:21%}.report-table .level-highlight td,.report-table .level-highlight th{background:var(--blue-soft)}.level-badge{display:inline-block;padding:3px 8px;background:var(--surface-2);border-radius:8px;font-size:11px;color:var(--blue-strong);font-weight:850;margin-bottom:7px}.level-highlight .level-badge{background:var(--blue-strong);color:#fff}.cell-label{display:block;font-size:11px;color:var(--muted);margin-top:6px;font-weight:500}.level-note{padding:16px 21px;background:var(--blue-soft);border-radius:17px;margin-top:18px;font-size:14px;color:var(--ink-2)}.level-note strong{color:var(--blue-strong)}.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:19px;margin-top:23px}.role-card{border:1px solid var(--line);background:white;border-radius:23px;padding:23px}.role-card h3{font-size:21px;margin-bottom:11px}.role-card p{font-size:14px;color:var(--muted)}.role-title{font-size:11px;letter-spacing:.06em;color:var(--blue-strong);font-weight:800;margin-bottom:10px}
+/* Blue flow */
+.flow-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.flow-step{position:relative;border:1px solid rgba(255,255,255,.4);border-radius:24px;padding:24px 20px;background:var(--blue-strong)}.flow-num{width:34px;height:34px;border-radius:11px;background:white;color:var(--blue-strong);font-weight:850;font-size:12px;display:grid;place-items:center;margin-bottom:26px}.flow-step h3{font-size:20px;margin-bottom:10px}.flow-step p{font-size:13px;line-height:1.7;color:#fff}.flow-owner{display:inline-flex;border-radius:8px;border:1px solid rgba(255,255,255,.4);padding:3px 7px;color:white;font-size:10px;margin-top:16px}.exception-band{margin-top:22px;border-radius:17px;padding:17px 21px;background:white;color:var(--ink-2);font-size:14px;font-weight:600}.exception-band strong{color:var(--blue-strong)}.operations-preview{margin-top:29px;padding:25px;border-radius:26px;background:white;color:var(--ink);border:1px solid var(--line)}.operations-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.operations-top h3{font-size:22px}.status-row{display:grid;grid-template-columns:65px 1fr 108px 1fr;gap:14px;padding:13px 0;border-top:1px solid var(--line);font-size:13px;align-items:center}.status-id{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}.status-chip{font-size:11px;padding:4px 8px;text-align:center;background:var(--blue-soft);color:var(--blue-strong);border-radius:8px;font-weight:750}.status-detail{color:var(--muted);font-size:12px}.transfer-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}.transfer-case{padding:22px;border:1px solid rgba(255,255,255,.4);border-radius:21px;background:var(--blue-strong)}.transfer-case h3{font-size:18px;margin:7px 0}.transfer-case p{font-size:13px;color:white}.transfer-case .case-level{font-size:10px;font-weight:750}
+/* Evidence */
+.evidence-table th:nth-child(1){width:24%}.evidence-table th:nth-child(2){width:35%}.evidence-table th:nth-child(3){width:41%}.evidence-table td{font-size:13px;padding:15px 18px}.evidence-table td strong{display:block;font-size:14px;margin-bottom:5px}.check-state{display:inline-flex;font-size:10px;font-weight:750;border-radius:7px;padding:3px 7px;background:var(--surface-2);color:var(--muted);margin-top:6px}.check-state.verified{color:var(--blue-strong);background:var(--blue-soft)}.verification-grid{display:grid;grid-template-columns:1fr 1fr;gap:19px;margin-top:24px}.verification-card{border:1px solid var(--line);border-radius:23px;padding:24px;background:var(--surface)}.verification-card h3{font-size:21px;margin:10px 0 11px}.verification-card p{font-size:13px;color:var(--ink-2);line-height:1.8}.evidence-note{padding:16px 20px;border-radius:17px;background:var(--blue-soft);font-size:13px;color:var(--ink-2);margin-top:22px}
+/* Pilot */
+.pilot-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.pilot-card{border:1px solid var(--line);border-radius:28px;padding:28px;background:white}.pilot-card.blue-card{background:var(--blue-soft);border-color:#c6ddfb}.pilot-card h3{font-size:24px;margin-bottom:22px}.pilot-list{display:grid;gap:18px}.pilot-item{display:grid;grid-template-columns:38px 1fr;gap:12px}.pilot-num{height:34px;width:34px;border-radius:11px;background:var(--blue-strong);color:white;display:grid;place-items:center;font-size:11px;font-weight:850}.pilot-item strong{display:block;font-size:16px;margin-bottom:4px}.pilot-item p{font-size:13px;color:var(--muted);line-height:1.75}.owner-line{font-size:11px;color:var(--blue-strong);font-weight:700;margin-top:4px}.guard-item{border-top:1px solid var(--line);padding-top:15px;margin-top:15px}.guard-item:first-of-type{border-top:0;margin-top:0;padding-top:0}.guard-item h4{font-size:15px;margin:0 0 6px;color:var(--ink-2)}.guard-item p{font-size:13px;color:var(--muted)}.metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:24px}.metric-card{padding:21px;border:1px solid var(--line);border-radius:21px;background:white}.metric-card .metric-label{color:var(--blue-strong);font-size:11px;font-weight:800;margin-bottom:8px}.metric-card h3{font-size:19px;margin-bottom:7px}.metric-card p{font-size:13px;color:var(--muted)}.formula-box{margin-top:20px;padding:17px 20px;border:1px solid var(--line);border-radius:17px;background:white;font-size:13px;line-height:1.8}.formula-box strong{color:var(--blue-strong)}.decision-box{margin-top:23px;display:grid;grid-template-columns:115px 1fr;gap:18px;align-items:start;border:1px solid var(--blue);border-radius:22px;padding:23px;background:white}.decision-box .decision-title{font-size:13px;color:var(--blue-strong);font-weight:850}.decision-box p{font-size:15px;line-height:1.7}.decision-box mark{background:var(--highlight-yellow);color:var(--ink);padding:1px 3px;border-radius:4px}.pilot-foot{font-size:11px;color:var(--muted);margin-top:14px}
+/* Sources / history */
+.sources{padding:78px 0 45px;background:#fff;border-top:1px solid var(--line)}.source-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.source-link{padding:21px;border-radius:20px;border:1px solid var(--line);background:var(--surface);min-width:0;scroll-margin-top:110px}.source-type{font-size:10px;font-weight:850;color:var(--blue-strong);letter-spacing:.04em;margin-bottom:10px;display:block}.source-link h3{font-size:16px;line-height:1.5;margin-bottom:9px}.source-link p{font-size:12px;color:var(--muted);line-height:1.7}.source-link a.text-link{display:inline-block;font-size:12px;margin-top:13px}.source-date{font-size:10px;color:var(--muted);margin-top:12px}.print-url{display:none}.method-note{margin-top:21px;padding:18px 22px;background:var(--blue-soft);border-radius:18px;font-size:12px;color:var(--ink-2);line-height:1.8}.source-original{margin-top:23px;border:1px solid var(--line);border-radius:18px;padding:14px 18px;font-size:13px;color:var(--ink-2)}.source-original summary{cursor:pointer;font-weight:750;color:var(--blue-strong)}.source-original pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:12px;line-height:1.8;max-height:500px;overflow:auto;margin:16px 0 0;padding:16px;background:var(--surface);border-radius:12px}.footer-bottom{display:flex;justify-content:space-between;gap:16px;align-items:center;font-size:11px;color:var(--muted);margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}.report-history{padding-top:25px;margin-top:27px;border-top:1px solid var(--line)}.history-head{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:16px}.history-head h2{font-size:24px}.history-head p{font-size:12px;color:var(--muted);margin-top:5px}.history-table-wrap{border:1px solid var(--line);border-radius:18px;overflow:auto}.history-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}.history-table th{font-size:11px;color:var(--muted);background:var(--surface)}.history-table th,.history-table td{padding:13px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.history-table tr:last-child td{border-bottom:0}.history-table th:nth-child(1){width:9%}.history-table th:nth-child(2){width:13%}.history-table th:nth-child(3){width:12%}.history-table th:nth-child(4){width:46%}.history-table th:nth-child(5){width:20%}.history-table td:first-child{color:var(--blue-strong);font-weight:850}.history-status{font-size:11px;color:var(--muted)}.print-only{display:none}
+@media(max-width:1040px){.nav-links{display:none}.hero{grid-template-columns:1fr;gap:28px}.hero h1{max-width:730px}.hero-lead{max-width:760px}.hero-panel{max-width:730px}.summary{padding-top:42px}.data-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.flow-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.source-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.report-table th,.report-table td{padding:15px 14px}.section-title{max-width:750px}}
+@media(max-width:720px){body{font-size:15px}.container{width:calc(100% - 32px)}.nav-wrap{padding:8px 10px 0}.nav{border-radius:18px;min-height:56px;gap:8px;padding:8px 10px 8px 12px}.brand{font-size:11px;gap:8px}.brand-mark{width:29px;height:29px;border-radius:9px;font-size:15px}.brand-sub{font-size:8px}.nav-actions .btn-ghost{display:none}.btn{font-size:12px;padding:9px 12px;min-height:40px}.summary{padding:35px 0}.summary-head{align-items:flex-start;gap:8px;margin-bottom:25px}.eyebrow{font-size:10px;letter-spacing:.035em}.issue-label{font-size:9px}.hero{gap:25px}.hero h1{font-size:38px;line-height:1.22}.hero-lead{font-size:18px}.hero-panel{padding:18px;border-radius:24px}.report-meta{font-size:10px;gap:7px}.thesis-card{grid-template-columns:1fr;gap:8px;padding:20px;margin-top:24px}.thesis-copy p{font-size:18px}.insight-grid,.feature-grid,.value-grid,.compare-grid,.media-grid,.rule-grid,.sop-grid,.role-grid,.verification-grid,.pilot-grid,.metric-grid,.transfer-cases,.source-grid{grid-template-columns:1fr}.insight-card{padding:21px}.insight-card h3{font-size:20px}.insight-card p{font-size:14px}.approval-strip{display:block;padding:18px;font-size:14px}.approval-strip strong{display:block;margin-bottom:7px}.summary-note{font-size:11px}.section-bottom{align-items:flex-start;font-size:11px}.section-bottom span:last-child{white-space:nowrap}.report-section{padding:74px 0}.section-top{align-items:flex-start;flex-wrap:wrap;margin-bottom:15px}.section-kicker{font-size:10px}.evidence-tag{font-size:10px}.section-title{font-size:32px;line-height:1.3;margin-bottom:17px}.section-desc{font-size:17px;margin-bottom:29px}.compare-card{padding:23px}.compare-card h3{font-size:22px}.media-grid{gap:22px}.video-poster{padding:18px;gap:9px}.video-poster strong{font-size:18px}.play-symbol{width:44px;height:32px;font-size:15px}.video-poster .small{font-size:10px}.chapter{padding:13px 17px}.data-grid{grid-template-columns:1fr}.data-card{display:grid;grid-template-columns:41px 1fr;column-gap:16px;padding:21px}.data-card .role-icon{grid-row:1/3;margin:0}.data-card h3{font-size:20px;margin:0 0 5px}.data-card p{font-size:14px}.collect-result{text-align:left;font-size:14px}.rule-card{padding:22px}.rule-card h3{font-size:22px}.rule-line{grid-template-columns:55px 1fr}.work-path{grid-template-columns:1fr}.work-path article{display:grid;grid-template-columns:28px 1fr;gap:4px 12px;padding:18px}.work-path .path-no{grid-row:1/3;margin:0}.work-path h3{font-size:19px;margin:0}.work-path p{font-size:13px}.window-body{padding:20px}.prompt-head{padding:13px 16px}.prompt-head strong{font-size:13px}.prompt-code{padding:20px;font-size:13px}.table-wrap{border:0;border-radius:0;background:transparent;overflow:visible}.report-table{display:block;table-layout:auto;width:100%}.report-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.report-table tbody{display:grid;gap:16px}.report-table tr{display:block;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:white}.report-table tbody th{display:block;width:100%;padding:18px 20px;background:var(--surface);border-bottom:1px solid var(--line);font-size:20px}.report-table td{display:block;padding:14px 20px;border-bottom:1px solid var(--line);font-size:14px}.report-table td::before{content:attr(data-label);display:block;font-size:11px;color:var(--muted);font-weight:800;margin-bottom:6px}.report-table td:last-child{border-bottom:0}.level-badge{display:inline-block;margin-right:8px}.cell-label{font-size:12px}.role-card{padding:23px}.flow-grid{grid-template-columns:1fr}.flow-step{display:grid;grid-template-columns:35px 1fr;gap:7px 15px;padding:23px}.flow-num{grid-row:1/4;margin:0}.flow-step h3{font-size:22px;margin:0}.flow-step p{font-size:14px}.flow-owner{grid-column:2;justify-self:start;margin-top:5px}.exception-band{font-size:14px;padding:20px}.operations-preview{padding:21px}.operations-top{flex-wrap:wrap}.operations-top h3{font-size:21px}.status-row{grid-template-columns:59px 1fr;gap:7px 10px;padding:16px 0;font-size:13px}.status-chip,.status-detail{grid-column:2;justify-self:start}.transfer-case h3{font-size:20px}.transfer-case p{font-size:14px}.evidence-table td{font-size:14px}.evidence-table td strong{font-size:16px}.verification-card{padding:23px}.verification-card p{font-size:14px}.pilot-card{padding:23px}.pilot-card h3{font-size:23px}.metric-card h3{font-size:21px}.metric-card p{font-size:14px}.decision-box{grid-template-columns:1fr;gap:9px;padding:22px}.decision-box p{font-size:15px}.sources{padding:65px 0 28px}.source-link h3{font-size:18px}.source-link p{font-size:13px}.method-note{font-size:12px}.footer-bottom{flex-direction:column;align-items:flex-start;gap:6px}.history-head{align-items:flex-start;flex-direction:column}.history-head h2{font-size:23px}.history-table-wrap{border:0;border-radius:0;overflow:visible}.history-table{display:block}.history-table thead{display:none}.history-table tbody{display:block}.history-table tr{display:block;border:1px solid var(--line);border-radius:17px;padding:8px 18px}.history-table td{display:block;padding:10px 0;width:100%;font-size:13px}.history-table td::before{content:attr(data-label);font-size:10px;color:var(--muted);font-weight:750;display:block;margin-bottom:4px}.floating-actions{right:10px;bottom:10px}.governance-note{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{
+ @page{size:A4;margin:12mm}
+ html{scroll-behavior:auto}body{font-size:10pt;line-height:1.6;color:#191F28;background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .screen-only,.nav-wrap,.progress,.floating-actions,.toast,.skip-link,.source-original,.copy-btn,.hero-actions,.video-shell,.chapter-note{display:none!important}.print-only{display:block}.container{width:100%;max-width:none}.summary{padding:3mm 0 0;background:white;break-after:page}.summary-head{margin-bottom:8mm}.eyebrow{font-size:8pt}.issue-label{font-size:7pt}.hero{grid-template-columns:1.06fr .94fr;gap:6mm;align-items:center}.hero h1{font-size:29pt;line-height:1.2;max-width:100%;margin-bottom:4mm}.hero-lead{font-size:12pt;line-height:1.7;margin-bottom:4mm}.hero-copy>.small{font-size:8pt}.report-meta{font-size:7pt;gap:4px 7px;margin-top:5mm}.hero-panel{border-radius:6mm;padding:5mm;box-shadow:none}.snapshot-top{font-size:7pt;margin-bottom:3mm}.snapshot-tag{font-size:6.5pt}.mini-stage{grid-template-columns:7mm 1fr;gap:2.5mm;padding:3mm;border-radius:4mm}.mini-stage b{width:7mm;height:7mm;font-size:7pt;border-radius:2mm}.mini-stage strong{font-size:12pt}.mini-stage p{font-size:7.2pt;line-height:1.6}.mini-levels{gap:3px;margin-top:4px}.mini-levels span{font-size:6.2pt;padding:2px 4px}.flow-join{height:4mm;line-height:4mm;font-size:11pt}.diagram-caption{font-size:7pt;margin-top:3mm}.thesis-card{grid-template-columns:18mm 1fr;gap:4mm;padding:5mm;margin-top:7mm;border-radius:4mm}.thesis-stamp{font-size:7pt}.thesis-copy p{font-size:12pt}.insight-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm;margin-top:4mm}.insight-card{padding:4mm;border-radius:4mm;box-shadow:none}.insight-card .card-index{font-size:6.5pt;margin-bottom:2mm}.insight-card h3{font-size:10.5pt;margin-bottom:2mm}.insight-card p{font-size:8.2pt}.approval-strip{padding:4mm 5mm;margin-top:4mm;gap:4mm;font-size:9.5pt;border-radius:4mm}.summary-note{font-size:7.5pt;line-height:1.8;margin-top:4mm}.summary .section-bottom{font-size:7pt;margin-top:5mm;padding-top:3mm}
+ .report-section{padding:3mm 0 0;break-before:page;break-inside:auto}.section-soft{background:white}.section-top{margin-bottom:3mm}.section-kicker{font-size:8pt;letter-spacing:.05em}.evidence-tag{font-size:6.8pt;padding:3px 7px}.section-title{font-size:22pt;line-height:1.33;max-width:100%;margin-bottom:4mm}.section-desc{font-size:10.5pt;line-height:1.75;margin-bottom:6mm}.section-bottom{font-size:7pt;margin-top:6mm;padding-top:3mm}.compare-grid{grid-template-columns:1fr 1fr;gap:4mm}.compare-card{padding:5mm;border-radius:5mm}.compare-label{font-size:7pt;margin-bottom:3mm}.compare-card h3{font-size:13pt;margin-bottom:3mm}.compare-card p{font-size:9pt}.comparison-points{font-size:8.5pt;gap:2mm;margin-top:4mm}.comparison-points div{padding-top:2mm}.comparison-points b{font-size:7pt}.media-grid{grid-template-columns:1fr 1fr;gap:5mm;margin-top:6mm}.video-print{padding:5mm;border-radius:4mm;background:var(--surface);border:1px solid var(--line);font-size:10pt;line-height:1.8}.video-print strong{display:block;font-size:13pt;margin:3mm 0}.video-caption{font-size:8pt;margin-top:3mm}.chapter-list{border-radius:4mm}.chapter{padding:2.7mm 3mm;grid-template-columns:14mm 1fr;gap:2mm;font-size:8pt}.chapter strong{font-size:8pt}.time-link{font-size:7.5pt}.terminology{font-size:8.5pt;margin-top:5mm;padding-top:3mm}
+ .data-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:2.5mm}.data-card{padding:4mm 3mm;border-radius:4mm}.role-icon{width:8mm;height:8mm;border-radius:2.5mm;font-size:8pt;margin-bottom:4mm}.data-card h3{font-size:10.5pt;margin-bottom:2mm}.data-card p{font-size:8pt}.collect-result{font-size:9pt;padding:3mm 4mm;margin:4mm 0 5mm;border-radius:4mm}.rule-grid{grid-template-columns:1fr 1fr;gap:4mm}.rule-card{padding:5mm;border-radius:5mm}.rule-card h3{font-size:13pt;margin:2mm 0 3mm}.rule-card p{font-size:8.5pt}.category-tags{gap:1.5mm;margin:3mm 0}.category-tags span{font-size:7.5pt;padding:1.5mm 2mm;border-radius:2mm}.rule-line{font-size:8.5pt;padding:2.5mm 0;grid-template-columns:13mm 1fr;gap:2mm}.sample-in{font-size:9pt;padding:3mm;margin:3mm 0}.sample-out{font-size:8.5pt;grid-template-columns:17mm 1fr;gap:2mm}.governance-note{font-size:8.5pt;line-height:1.8;padding:3.5mm 4mm;margin-top:4.5mm}.small{font-size:8pt}
+ .work-path{grid-template-columns:repeat(5,minmax(0,1fr));gap:2mm;margin-bottom:5mm}.work-path article{padding:4mm 3mm;border-radius:4mm}.work-path .path-no{font-size:8pt;margin-bottom:3mm}.work-path h3{font-size:10pt;margin-bottom:2mm}.work-path p{font-size:7.5pt}.sop-grid{grid-template-columns:1fr 1fr;gap:4mm}.demo-window,.sop-sheet{border-radius:5mm}.window-bar{font-size:7pt;padding:2.5mm 3mm}.window-body{padding:4mm}.screen-label{font-size:6pt;margin-bottom:3mm}.screen-mail{font-size:7pt;padding:2.5mm;margin-bottom:2mm}.screen-mail em{font-size:6.5pt}.speech{font-size:8.5pt;padding:3.5mm;margin-top:4mm;line-height:1.85}.sop-sheet{padding:4mm}.sop-sheet h3{font-size:12.5pt;margin:2mm 0 3mm}.sop-row{font-size:8pt;grid-template-columns:12mm 1fr;gap:2mm;padding:2mm 0}.prompt-card{margin-top:5mm;border-radius:4mm}.prompt-head{padding:3mm 4mm}.prompt-head strong{font-size:9pt}.prompt-code{padding:4mm 5mm;background:var(--surface)!important;color:var(--ink)!important;font-size:8.5pt;line-height:1.85}.prompt-foot{font-size:7.5pt;padding:3mm 4mm}
+ .table-wrap{overflow:visible;border-radius:4mm}.report-table{font-size:9pt}.report-table th{font-size:8pt}.report-table th,.report-table td{padding:4mm 3.5mm}.report-table tbody th{font-size:10pt}.level-badge{font-size:7pt;margin-bottom:2mm;padding:2px 6px}.cell-label{font-size:7.2pt;line-height:1.6;margin-top:2mm}.level-note{font-size:9pt;line-height:1.8;padding:3.5mm 4mm;margin-top:4mm;border-radius:4mm}.role-grid{grid-template-columns:1fr 1fr;gap:4mm;margin-top:5mm}.role-card{padding:4.5mm;border-radius:4mm}.role-card h3{font-size:13pt;margin-bottom:3mm}.role-card p{font-size:9pt}.role-title{font-size:7pt;margin-bottom:2mm}
+ .section-blue{background:white!important;color:var(--ink)!important}.section-blue .section-kicker{color:var(--blue-strong)}.section-blue .section-desc{color:var(--muted)}.section-blue .section-bottom{color:var(--muted);border-color:var(--line);background:white;padding:3mm 0 0;border-radius:0}.section-blue .cite{color:var(--blue-strong)}.flow-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:2.5mm}.flow-step{padding:4mm 3.5mm;border-radius:4mm;background:var(--blue-soft)!important;border:1px solid #c5ddfb}.flow-num{width:8mm;height:8mm;border-radius:2mm;font-size:8pt;margin-bottom:6mm}.flow-step h3{font-size:11pt;margin-bottom:3mm}.flow-step p{font-size:8pt;color:var(--ink-2)}.flow-owner{font-size:6.5pt;color:var(--blue-strong);border-color:#c5ddfb;margin-top:3mm}.exception-band{border:1px solid #c5ddfb;font-size:9pt;padding:3.5mm 4mm;margin-top:4.5mm;border-radius:4mm}.operations-preview{margin-top:6mm;padding:5mm;border-radius:5mm}.operations-top{margin-bottom:3mm}.operations-top h3{font-size:13pt}.status-row{grid-template-columns:14mm 1fr 24mm 1fr;font-size:8pt;gap:3mm;padding:3mm 0}.status-id,.status-chip,.status-detail{font-size:7pt}.status-chip{padding:1mm}.transfer-cases{grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm;margin-top:5mm}.transfer-case{border:1px solid var(--line);background:var(--surface);padding:4mm;border-radius:4mm}.transfer-case h3{font-size:10.5pt;margin:2mm 0}.transfer-case p{font-size:8.5pt;color:var(--ink-2)}.transfer-case .case-level{font-size:6.7pt;color:var(--blue-strong)}
+ .evidence-table td{font-size:8pt;line-height:1.8;padding:3mm}.evidence-table td strong{font-size:9pt;margin-bottom:1mm}.check-state{font-size:6.5pt;padding:2px 5px;margin-top:1mm}.verification-grid{grid-template-columns:1fr 1fr;gap:4mm;margin-top:5mm}.verification-card{padding:4mm;border-radius:4mm}.verification-card h3{font-size:12pt;margin:2mm 0}.verification-card p{font-size:8pt;line-height:1.9}.evidence-note{font-size:8pt;padding:3mm 4mm;margin-top:4mm}
+ .pilot-grid{grid-template-columns:1fr 1fr;gap:4mm}.pilot-card{padding:5mm;border-radius:5mm}.pilot-card h3{font-size:13.5pt;margin-bottom:4mm}.pilot-list{gap:4mm}.pilot-item{grid-template-columns:8mm 1fr;gap:2.5mm}.pilot-num{width:7.5mm;height:7.5mm;font-size:7pt;border-radius:2mm}.pilot-item strong{font-size:9.5pt;margin-bottom:1mm}.pilot-item p{font-size:8pt;line-height:1.75}.owner-line{font-size:6.5pt;margin-top:1mm}.guard-item{padding-top:3.5mm;margin-top:3.5mm}.guard-item h4{font-size:9.5pt;margin-bottom:1.5mm}.guard-item p{font-size:8.5pt}.metric-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm;margin-top:5mm}.metric-card{padding:4mm;border-radius:4mm}.metric-card .metric-label{font-size:7pt;margin-bottom:2mm}.metric-card h3{font-size:10.5pt;margin-bottom:2mm}.metric-card p{font-size:8pt}.formula-box{font-size:8.5pt;padding:3mm 4mm;margin-top:4mm;border-radius:3mm}.decision-box{grid-template-columns:23mm 1fr;gap:4mm;padding:4mm;margin-top:4mm;border-radius:4mm}.decision-box .decision-title{font-size:8pt}.decision-box p{font-size:9pt;line-height:1.8}.pilot-foot{font-size:7pt;margin-top:3mm}
+ .sources{padding:3mm 0 0;break-before:page;border-top:0}.source-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm}.source-link{padding:3.5mm 4mm;border-radius:4mm;break-inside:avoid;background:var(--surface)}.source-type{font-size:6.5pt;margin-bottom:2mm}.source-link h3{font-size:10pt;margin-bottom:2mm}.source-link p{font-size:7.5pt;line-height:1.75}.source-link a.text-link{display:none}.source-date{font-size:6.5pt;margin-top:2mm}.print-url{display:block;font-size:6.5pt;color:var(--muted);overflow-wrap:anywhere;word-break:break-all;margin-top:2mm}.method-note{font-size:7.5pt;padding:3mm 4mm;margin-top:4mm;line-height:1.75}.footer-bottom{font-size:7pt;margin-top:4mm;padding-top:3mm}.report-history{padding-top:4mm;margin-top:4mm;break-inside:avoid}.history-head{margin-bottom:3mm}.history-head h2{font-size:14pt}.history-head p{font-size:7pt}.history-table-wrap{overflow:visible;border-radius:3mm}.history-table{font-size:7pt}.history-table th{font-size:6.5pt}.history-table th,.history-table td{padding:2.5mm}.history-status{font-size:6.7pt}.version-badge{font-size:7pt}
+ article,figure,.thesis-card,.approval-strip,.prompt-card,.metric-card,.decision-box,.level-note,.governance-note,.formula-box{break-inside:avoid}tr{break-inside:avoid}h2,h3,h4{break-after:avoid}p{orphans:3;widows:3}body.print-summary .report-section,body.print-summary .sources{display:none!important}body.print-summary .summary{break-after:auto}
+}
+
+.prompt-code{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;letter-spacing:0;word-break:break-word}
+.prompt-head{align-items:flex-start}.prompt-head strong{min-width:0;line-height:1.45}.copy-btn{flex:0 0 auto}
+.frame-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.frame-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.frame-figure{margin:16px 0 0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff}.frame-figure img{display:block;width:100%;height:auto;background:#111}.frame-figure figcaption{padding:12px 16px 14px;font-size:12px;line-height:1.65;color:var(--muted)}
+.jump-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.jump-links a{border-radius:999px;padding:7px 12px;font-size:12px;font-weight:750;background:#fff;border:1px solid var(--line);color:var(--ink-2)}.jump-links a:hover{color:var(--blue-strong);border-color:#c6ddfb}
+.hero h1{max-width:680px}.quote-block{margin-top:16px;padding:16px 18px;border-radius:16px;background:var(--surface);font-size:14px;line-height:1.75;color:var(--ink-2)}.quote-block strong{color:var(--blue-strong)}
+.skill-list{display:grid;gap:8px;margin-top:14px;padding:0;list-style:none}.skill-list li{padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:14px}
+@media(max-width:1040px){.frame-grid.cols-3{grid-template-columns:1fr}}
+@media(max-width:720px){.frame-grid,.frame-grid.cols-3{grid-template-columns:1fr}.jump-links a{font-size:13px}.nav-links{display:none}}
+@media print{.frame-figure{break-inside:avoid}.frame-figure img{max-height:85mm;width:100%;object-fit:contain;object-position:top}}
+
+.hero h1{max-width:760px}
+.hero-panel.product-shot{padding:0;overflow:hidden}
+.hero-panel.product-shot img{display:block;width:100%;height:auto;background:#111}
+.hero-panel.product-shot figcaption{margin:0;padding:12px 16px 16px}
+.point-list,.claim-list{display:grid;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.point-list li,.claim-list li{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:14px;line-height:1.75}
+.point-list{counter-reset:point}
+.point-list li{position:relative;padding-left:46px}
+.point-list li::before{counter-increment:point;content:counter(point);position:absolute;left:12px;top:14px;width:24px;height:24px;border-radius:8px;background:var(--blue-soft);color:var(--blue-strong);font-size:11px;font-weight:850;display:grid;place-items:center}
+.subhead{font-size:clamp(22px,2.4vw,28px);font-weight:850;letter-spacing:-.04em;line-height:1.35;margin:28px 0 12px}
+.quote-en{display:block;margin:0 0 8px;color:var(--ink);font-weight:750}
+.quote-ko{display:block;margin:0}
+.marker{font-weight:850}
+.frame-figure a{display:block}
+.chapter-table th:nth-child(1){width:16%}
+.chapter-table th:nth-child(2){width:46%}
+.chapter-table th:nth-child(3){width:38%}
+.worry-table th:nth-child(1){width:16%}
+.worry-table th:nth-child(2){width:64%}
+.worry-table th:nth-child(3){width:20%}
+.unverified-table th:nth-child(1){width:28%}
+.unverified-table th:nth-child(2){width:22%}
+.unverified-table th:nth-child(3){width:50%}
+.report-table th,.report-table td{overflow-wrap:break-word;word-break:keep-all}
+.time-link{white-space:nowrap}
+@media(max-width:720px){
+  .hero-panel.product-shot{padding:0}
+  .subhead{font-size:24px}
+  .chapter-table th:nth-child(n),.worry-table th:nth-child(n),.unverified-table th:nth-child(n){width:auto;font-size:16px;line-height:1.45}
+  .point-list li,.claim-list li{font-size:14px}
+}
+@media print{
+  .hero-panel.product-shot img{max-height:70mm;object-fit:contain}
+  .point-list li,.claim-list li{break-inside:avoid}
+}
+
+.fact-table th:nth-child(1){width:8%}
+.fact-table th:nth-child(2){width:22%}
+.fact-table th:nth-child(3){width:32%}
+.fact-table th:nth-child(4){width:26%}
+.fact-table th:nth-child(5){width:12%}
+.events-table th:nth-child(1){width:12%}
+.events-table th:nth-child(2){width:20%}
+.events-table th:nth-child(3){width:48%}
+.events-table th:nth-child(4){width:20%}
+.conditions-table th:nth-child(1){width:34%}
+.conditions-table th:nth-child(2){width:66%}
+.memo{margin-top:14px}
+@media(max-width:720px){
+  .fact-table th:nth-child(n),.events-table th:nth-child(n),.conditions-table th:nth-child(n){width:auto}
+}
+
+.fact-table th:nth-child(1){width:7%}
+.fact-table th:nth-child(2){width:28%}
+.fact-table th:nth-child(3){width:53%}
+.fact-table th:nth-child(4){width:12%}
+.fact-table th:nth-child(5){width:auto}
+.subtopic-wrap{margin-top:22px}
+.hero h1{max-width:820px}
+.claim-list{margin-bottom:8px}
+.segment-table th:nth-child(1){width:12%}
+.segment-table th:nth-child(2){width:48%}
+.segment-table th:nth-child(3){width:16%}
+.segment-table th:nth-child(4){width:24%}
+.tasks-table th:nth-child(1){width:8%}
+.tasks-table th:nth-child(2){width:24%}
+.tasks-table th:nth-child(3){width:68%}
+.fact-table th:nth-child(1){width:9%}
+.fact-table th:nth-child(2){width:27%}
+.fact-table th:nth-child(3){width:16%}
+.fact-table th:nth-child(4){width:36%}
+.fact-table th:nth-child(5){width:12%}
+.frame-figure img{object-fit:contain;background:#111}
+@media(max-width:720px){
+  .segment-table th:nth-child(n),.tasks-table th:nth-child(n),.fact-table th:nth-child(n){width:auto}
+}
+
+.photo-note{margin-top:12px}
+
+.caption-card{margin-top:14px;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.caption-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:13px 20px;background:var(--surface)}
+.caption-head strong{font-size:14px;line-height:1.45}
+.caption-code{margin:0;background:var(--ink);color:#f2f4f6;padding:20px 23px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;letter-spacing:0;word-break:break-word;line-height:1.75;font-size:13px}
+.timeline-table th:nth-child(1){width:8%}
+.timeline-table th:nth-child(2){width:16%}
+.timeline-table th:nth-child(3){width:24%}
+.timeline-table th:nth-child(4){width:52%}
+.numbers-table th:nth-child(1){width:18%}
+.numbers-table th:nth-child(2){width:34%}
+.numbers-table th:nth-child(3){width:22%}
+.numbers-table th:nth-child(4){width:26%}
+.fact-table th:nth-child(1){width:6%}
+.fact-table th:nth-child(2){width:28%}
+.fact-table th:nth-child(3){width:14%}
+.fact-table th:nth-child(4){width:36%}
+.fact-table th:nth-child(5){width:16%}
+.unverified-table th:nth-child(1){width:28%}
+.unverified-table th:nth-child(2){width:22%}
+.unverified-table th:nth-child(3){width:50%}
+.infographic-figure img,.frame-figure img{object-fit:contain;background:#111}
+#infographic-figure img{background:#fff}
+@media(max-width:720px){
+  .time-link{white-space:normal}
+  .timeline-table th:nth-child(n),.numbers-table th:nth-child(n),.fact-table th:nth-child(n),.unverified-table th:nth-child(n){width:auto}
+  .caption-code{font-size:13px}
+}
+@media print{
+  .caption-card{break-inside:avoid}
+  .caption-code{background:var(--surface)!important;color:var(--ink)!important;font-size:8.5pt}
+}
+</style>
+<style>
+.tier-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.tier-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-sm);padding:20px;box-shadow:var(--shadow-sm)}
+.tier-badge{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.tier-1{background:#FEF3DC;color:#8A5E14}.tier-2{background:#FDECE6;color:#9E3B1E}.tier-3{background:#E3F1F4;color:#1A4B56}
+.tip-list{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:12px}
+.tip-list li{border-top:1px solid var(--line);padding-top:10px;font-size:14.5px;line-height:1.6}
+.tip-list li:first-child{border-top:0;padding-top:0}
+.tip-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.tip-num{font-weight:800;color:var(--ink)}
+.ts-link{font-size:12px;font-weight:700;color:var(--blue-strong);background:var(--blue-soft);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.ts-link:hover{background:#d4e8ff}
+.tag-verified{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#E6F7EE;color:#0F6B3E}
+.tag-partial{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#FFF4DB;color:#8F5B00}
+.tag-unverified{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#FDECEC;color:#B42318}
+.frame-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.frame-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;box-shadow:var(--shadow-sm)}
+.frame-card img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.frame-card figcaption{padding:14px 16px;font-size:13.5px;line-height:1.6;color:var(--ink-2)}
+.frame-cap-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.frame-cap-title{font-weight:700;color:var(--ink)}
+.video-box{margin-top:16px;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--line);background:#101418;aspect-ratio:16/9;position:relative}
+.video-box iframe{width:100%;height:100%;border:0}
+.video-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:#fff;background:linear-gradient(135deg,#163029,#255965)}
+.info-fig{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;text-align:center}
+.info-fig img{border-radius:10px;border:1px solid var(--line);width:100%;height:auto}
+.kpi-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.kpi-item{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpi-val{font-size:24px;font-weight:800;color:var(--ink);line-height:1.2}
+.kpi-lbl{font-size:13px;color:var(--muted);margin-top:4px}
+@media (max-width:960px){.tier-grid{grid-template-columns:1fr}.kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){.frame-grid{grid-template-columns:1fr}}
+
+/* First-page brief: 3-line summary + glance points */
+.first-page-brief{margin-top:22px;padding:22px 24px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:var(--shadow-sm);min-width:0;max-width:100%;overflow-wrap:anywhere}
+.first-page-brief-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:16px}
+.first-page-brief h2{margin:0;font-size:clamp(20px,2.4vw,26px);font-weight:850;letter-spacing:-.04em;line-height:1.3}
+.first-page-brief h3{margin:0 0 10px;font-size:14px;font-weight:850;color:var(--blue-strong);letter-spacing:-.02em}
+.three-line-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.three-line-list li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);min-width:0}
+.brief-num{display:grid;place-items:center;width:42px;min-height:28px;border-radius:9px;background:var(--blue-soft);color:var(--blue-strong);font-size:12px;font-weight:850;line-height:1}
+.three-line-list p{margin:0;font-size:15px;line-height:1.7;color:var(--ink-2);min-width:0}
+.glance-points{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);min-width:0}
+.glance-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.glance-list li{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:14px;line-height:1.65;color:var(--ink-2);min-width:0}
+.first-page-brief-note{margin:14px 0 0;font-size:12px;line-height:1.65;color:var(--muted)}
+@media (max-width:720px){
+  .first-page-brief{padding:18px 16px;border-radius:18px;margin-top:18px}
+  .three-line-list li{grid-template-columns:36px minmax(0,1fr);gap:10px;padding:12px}
+  .brief-num{width:36px}
+  .three-line-list p,.glance-list li{font-size:14px}
+  .glance-list{grid-template-columns:1fr}
+}
+@media print{
+  .first-page-brief{break-inside:avoid;box-shadow:none;padding:4mm;border-radius:4mm}
+  .first-page-brief h2{font-size:13pt}
+  .three-line-list p,.glance-list li{font-size:8.5pt}
+}
+</style>
+<style>
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 24px}
+@media (max-width:900px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.kpi-grid{grid-template-columns:1fr}}
+.kpi{background:#fff;border:1px solid #E5E8EB;border-radius:14px;padding:16px 18px;box-shadow:0 2px 10px rgba(15,23,42,.03)}
+.kpi-val{font-size:1.35rem;font-weight:800;color:#191F28;letter-spacing:-0.02em;margin-bottom:6px}
+.kpi-label{font-size:0.86rem;line-height:1.5;color:#4E5968}
+.video-load-btn{appearance:none;border:0;background:#3182F6;color:#fff;font-weight:700;font-size:0.92rem;padding:10px 20px;border-radius:10px;cursor:pointer;margin:10px 0}
+.video-load-btn:hover{background:#1B64DA}
+
+.prompt-card{background:#F8FAFC;border:1px solid #D9E2EC;border-radius:14px;padding:18px 20px;margin:16px 0}
+.prompt-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.prompt-card-title{font-weight:700;font-size:0.98rem;color:#111827}
+.copy-btn{appearance:none;border:1px solid #2563EB;background:#2563EB;color:#fff;font-weight:600;font-size:0.84rem;padding:7px 14px;border-radius:8px;cursor:pointer;transition:background .15s ease}
+.copy-btn:hover{background:#1D4ED8}
+.copy-btn.copied{background:#168A4E;border-color:#168A4E}
+.prompt-pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:"Pretendard","Noto Sans KR",ui-sans-serif,system-ui,sans-serif;font-size:0.93rem;line-height:1.65;color:#1F2937;background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:14px 16px}
+.ts-link{display:inline-flex;align-items:center;gap:4px;font-size:0.84rem;font-weight:600;color:#2563EB;text-decoration:none;background:#EFF6FF;border:1px solid #BFDBFE;padding:3px 9px;border-radius:999px}
+.ts-link:hover{background:#DBEAFE}
+.badge-verified{display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.78rem;font-weight:700;background:#DCFCE7;color:#166534}
+.badge-partial{display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.78rem;font-weight:700;background:#FEF3C7;color:#92400E}
+.badge-unverified{display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.78rem;font-weight:700;background:#FEE2E2;color:#991B1B}
+.cap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0}
+@media (max-width:768px){.cap-grid{grid-template-columns:1fr}}
+.cap-card{margin:0;background:#fff;border:1px solid #E5E7EB;border-radius:12px;overflow:hidden}
+.cap-card img{display:block;width:100%;height:auto}
+.cap-card figcaption{padding:11px 14px;font-size:0.86rem;line-height:1.5;color:#4B5563;border-top:1px solid #F3F4F6}
+.toast-msg{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:999px;font-size:0.88rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:9999}
+.toast-msg.show{opacity:1}
+</style>
+<script id="report-metadata" type="application/json">{
+  "schemaVersion": "1.0",
+  "reportId": "261225-droidpod-spare-android-ai-agent-mcp-guide",
+  "title": "안드로이드 공기계로 피클·뮤즈가 카톡 답장하게 만들기: 무료 오픈소스 DroidPod 설치·작동원리·보안 총정리",
+  "subtitle": "허드 AI(@heyhudai) 11분 13초 실전 가이드 정리 — PC·USB 없이 APK 1개로 안드로이드 공기계를 MCP 서버로 만들어 카카오톡·당근마켓을 자동화하는 원리, 3단계 설치·셋업 프롬프트, 보안 안전장치와 한계",
+  "version": "1.0.0",
+  "status": "Published",
+  "createdAt": "2026-12-25",
+  "updatedAt": "2026-12-25",
+  "language": "ko-KR",
+  "author": "Report Hub",
+  "generation": "AI-assisted",
+  "reviewStatus": "Human review recommended",
+  "sourceBasis": {
+    "primaryContent": "원영상 한국어 자막, 화면 프레임 10컷, 공식 GitHub·고객센터·기술문서 10건 교차 검증",
+    "videoUrl": "https://www.youtube.com/watch?v=57wGPSrlNj0",
+    "videoTitle": "안드로이드 공기계 활용법, 피클이 카톡 답장을 합니다 (무료 오픈소스)",
+    "channel": "허드 AI",
+    "channelHandle": "@heyhudai",
+    "duration": "11:13",
+    "publishedDate": "2026-12-15",
+    "publishedAtKst": "2026-12-15 00:34 KST"
+  },
+  "history": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-25",
+      "type": "신규 작성",
+      "summary": "허드 AI 「안드로이드 공기계 활용법, 피클이 카톡 답장을 합니다 (무료 오픈소스)」(11:13) 3줄 요약, 일렉트로닉스 조립 매뉴얼 포스터 인포그래픽, 화면 캡처 10컷, 공식 셋업·시연 프롬프트 복사 기능, 사실 확인 9행, 자막 교정 8건, 출처 10건 정리.",
+      "sections": [
+        "전체"
+      ],
+      "updatedBy": "AI-assisted",
+      "reviewStatus": "사람 검토 전"
+    }
+  ]
+}</script>
+</head>
+<body data-report-id="261225-droidpod-spare-android-ai-agent-mcp-guide" data-report-cover="assets/youtube-thumbnail.jpg" data-report-cover-alt="허드 AI 유튜브 영상 원본 썸네일 — 안 쓰는 폰 피클한테 주세요, Pickle is controlling" data-report-view="detail" data-report-layout="responsive">
+<main id="main-content">
+
+<section class="summary" id="summary" aria-labelledby="report-title"><div class="container">
+<div class="summary-head"><span class="eyebrow">오픈소스 가이드 · AI 모바일 에이전트</span><span class="issue-label">AI 실습 · 자동화 / 2026.12.25</span></div>
+<div class="hero"><div class="hero-copy"><h1 id="report-title">안드로이드 공기계로 피클·뮤즈가 카톡 답장하게 만들기: 무료 오픈소스 DroidPod 설치·작동원리·보안 총정리</h1>
+<p class="hero-lead">허드 AI(@heyhudai) 영상 「안드로이드 공기계 활용법, 피클이 카톡 답장을 합니다 (무료 오픈소스)」(11분 13초, 2026-12-15 00:34 KST 공개)를 정리했습니다. 안 쓰는 안드로이드 공기계에 MIT 오픈소스 <strong>DroidPod</strong> APK 하나만 설치해 PC·USB 없이 폰 자체를 독립 MCP 서버로 운영하는 구조, 피클×당근마켓·메타 뮤즈×카카오톡 실전 시연 2종, 3단계 설치와 공식 셋업 프롬프트, 보안 안전장치와 솔직한 한계를 화면 자료 10컷, 사실 확인 9행, 자막 교정 8건, 원출처 10건으로 검증해 담았습니다.</p>
+<p class="small">허드 AI (@heyhudai) · 11:13 · 공개 2026-12-15 00:34 KST (UTC 2026-12-14 15:34) · 수집 기준(2026-12-25) 조회수 469,608회 · 좋아요 5,217개 · 댓글 590개. <a class="cite" href="#source-1" aria-label="출처 1 확인">[1]</a></p>
+<div class="report-meta" aria-label="버전과 작성 상태"><span class="version-badge" id="reportVersion">v1.0.0</span><span id="reportUpdated">최종 업데이트 2026.12.25</span><span id="reportGeneration">AI 보조 작성 · 사람 검토 전</span></div></div>
+<figure class="hero-panel product-shot"><a href="assets/youtube-thumbnail.jpg"><img src="assets/youtube-thumbnail.jpg" width="1280" height="720" alt="허드 AI 유튜브 영상 원본 썸네일 — 안 쓰는 폰 피클한테 주세요, Pickle is controlling"></a><figcaption class="diagram-caption">원본 유튜브 썸네일(「안 쓰는 폰 피클한테 주세요」 · <code>Pickle is controlling</code> 상태 표시). 클릭하면 원본 크기로 열립니다. <a class="cite" href="#source-1">[1]</a></figcaption></figure></div>
+
+<div class="kpi-grid" aria-label="핵심 지표">
+  <div class="kpi"><div class="kpi-val">APK 1개</div><div class="kpi-label">PC·USB·루팅·개발자 옵션 없이 폰 자체가 독립 MCP 서버 <a class="cite" href="#source-2">[2]</a></div></div>
+  <div class="kpi"><div class="kpi-val">Android 9+</div><div class="kpi-label">arm64 · armeabi-v7a · x86_64 지원 (공기계 전용 권장) <a class="cite" href="#source-2">[2]</a></div></div>
+  <div class="kpi"><div class="kpi-val">970 Stars</div><div class="kpi-label">MIT 오픈소스 · 2026-12-25 기준 최신 v0.14.0 (영상 당시 v0.7.3·230 Stars) <a class="cite" href="#source-2">[2]</a><a class="cite" href="#source-4">[4]</a></div></div>
+  <div class="kpi"><div class="kpi-val">OAuth 2.0</div><div class="kpi-label">Device Flow + 6자리 페어링 + 민감 앱 가드 + Pause/Revoke All <a class="cite" href="#source-5">[5]</a></div></div>
+</div>
+
+<article class="first-page-brief" id="first-page-brief" aria-labelledby="first-page-brief-title">
+<div class="first-page-brief-head"><span class="eyebrow">FIRST PAGE BRIEF</span><h2 id="first-page-brief-title">첫 페이지 핵심 요약</h2></div>
+<section class="three-line-summary" aria-labelledby="three-line-summary-title">
+<h3 id="three-line-summary-title">3줄 요약</h3>
+<ol class="three-line-list">
+<li><span class="brief-num">01</span><p>안 쓰는 안드로이드 공기계(Android 9 이상)에 무료 MIT 오픈소스 앱 <strong>DroidPod</strong> APK 하나만 설치하면, PC나 USB 연결 없이 폰 자체가 독립 MCP 서버로 동작해 피클·메타 뮤즈·클로드·챗GPT가 카카오톡·당근마켓 등 스마트폰 앱을 직접 조작합니다.</p></li>
+<li><span class="brief-num">02</span><p>화면을 매번 캡처하는 대신 안드로이드 <strong>접근성 트리(텍스트·버튼 구조)</strong>와 알림 리스너로 빠르고 정확하게 동작하며, 내장 <strong>Tailscale</strong>(기본 Public Funnel / 비공개 Tailnet Only)과 <strong>OAuth 2.0 + 6자리 페어링 코드</strong>로 안전하게 원격 연결합니다.</p></li>
+<li><span class="brief-num">03</span><p>메인 폰 설치는 금지하고 공기계 전용으로 써야 하며, 앱 화면 조작 시 잠금 해제와 USB 상시 충전이 필요하고(화면 꺼짐 상태는 알림 확인·답장만 가능), 아이폰은 동일한 방식의 자동화가 사실상 불가합니다.</p></li>
+</ol>
+</section>
+<section class="glance-points" aria-labelledby="glance-points-title">
+<h3 id="glance-points-title">핵심 내용 한눈에 보기</h3>
+<ul class="glance-list">
+<li>실전 시연 2종: 피클 × 당근마켓(5만 원 이하 공기계 3종 가격·상태 비교), 메타 뮤즈 × 카카오톡(화면 꺼진 폰 알림 읽기 → 앱을 열지 않고 즉시 답장).</li>
+<li>카카오톡 공식 고객센터 기준 동일 카카오계정으로 서브 디바이스 1대 추가 등록(메인+서브 총 2대)이 지원됩니다.</li>
+<li>영상 공개 당시(2026-12-15 KST) GitHub Star 230·v0.7.3이던 저장소는 2026-12-25 확인 기준 Star 970·v0.14.0(MIT 라이선스)으로 업데이트되었습니다.</li>
+<li>X 게시물 노출 수 10만 이상 언급은 화자 본인 발언 기준이며(미검증), 민감 앱 보호 가드와 기기별 호환성은 현재도 개선 진행 중입니다.</li>
+</ul>
+</section>
+<p class="first-page-brief-note">요약은 본문과 사실 확인 표에 있는 내용만 옮겼습니다.</p>
+</article>
+
+</div></section>
+
+<section class="section" id="source-video" aria-labelledby="video-heading"><div class="container">
+<div class="section-head"><span class="eyebrow">원영상 · 공식 저장소</span><h2 id="video-heading">유튜브 원영상 및 공식 링크</h2></div>
+<p>영상 설명란에는 <strong>DroidPod 설치 페이지</strong>(APK 다운로드 및 셋업 프롬프트 생성기) <a class="cite" href="#source-3">[3]</a>, <strong>무료 오픈소스 GitHub 저장소</strong>(MIT 라이선스) <a class="cite" href="#source-2">[2]</a>, 피클·뮤즈용 원클릭 셋업 프롬프트, 그리고 함께 보면 좋은 관련 영상 3편(아이폰 자동화, 에이전트 구조 비교, 카카오톡 AI 자동화)이 연결되어 있습니다. <a class="cite" href="#source-1">[1]</a></p>
+<div class="video-box" id="video-shell">
+  <div class="video-placeholder">
+    <strong>허드 AI — 안드로이드 공기계 활용법, 피클이 카톡 답장을 합니다 (무료 오픈소스) (11:13)</strong>
+    <button class="video-load-btn" id="load-video-btn" type="button">유튜브 영상 불러오기</button>
+    <p class="small">외부 임베드가 차단된 환경이면 <a href="https://youtu.be/57wGPSrlNj0" target="_blank" rel="noopener noreferrer">YouTube에서 바로 보기 ↗</a></p>
+  </div>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>링크 및 설명</th></tr></thead>
+<tbody>
+<tr><td>원영상</td><td><a href="https://youtu.be/57wGPSrlNj0" target="_blank" rel="noopener noreferrer">https://youtu.be/57wGPSrlNj0</a> (허드 AI · 11:13 · 2026-12-15 00:34 KST)</td></tr>
+<tr><td>설치 페이지</td><td><a href="https://hyunseob.github.io/droidpod/install.html" target="_blank" rel="noopener noreferrer">https://hyunseob.github.io/droidpod/install.html</a> (APK 다운로드 · 셋업 프롬프트 복사)</td></tr>
+<tr><td>공식 GitHub</td><td><a href="https://github.com/HyunSeob/droidpod" target="_blank" rel="noopener noreferrer">https://github.com/HyunSeob/droidpod</a> (MIT 라이선스 · 2026-12-25 기준 v0.14.0 · Star 970)</td></tr>
+<tr><td>관련 영상</td><td><a href="https://youtu.be/jaKvinAjpqE" target="_blank" rel="noopener noreferrer">아이폰 자동화 편</a> · <a href="https://youtu.be/KTNLv_j1jHU" target="_blank" rel="noopener noreferrer">피클·뮤즈·클로드 코드 구조 비교</a> · <a href="https://youtu.be/h1TV_GRnp-A" target="_blank" rel="noopener noreferrer">카카오톡 AI 자동화 편</a></td></tr>
+</tbody>
+</table></div>
+</div></section>
+
+<section class="section" id="infographic" aria-labelledby="infographic-heading"><div class="container">
+<div class="section-head"><span class="eyebrow">한눈에 보는 인포그래픽</span><h2 id="infographic-heading">DroidPod 조립 매뉴얼 포스터: 공기계 → 독립 MCP 서버</h2></div>
+<p>영상 전체의 작동 원리(에이전트 → Tailscale → DroidPod APK → 네이티브 앱), 3단계 설치 및 5대 권한 체크리스트, 실전 시연 2종, 보안 안전장치와 솔직한 한계를 한 장의 일렉트로닉스 조립 매뉴얼 포스터로 정리했습니다. 클릭하면 원본 해상도(2800×4426 PNG)로 확대해 볼 수 있습니다.</p>
+<figure class="diagram-box">
+  <a href="assets/infographic-droidpod-field-manual.png" target="_blank" rel="noopener noreferrer"><img src="assets/infographic-droidpod-field-manual.png" alt="DroidPod 조립 매뉴얼 포스터 인포그래픽 — 안 쓰는 안드로이드 공기계를 AI 비서 전용 MCP 서버로 개조하는 작동 원리, 5대 권한 체크리스트, 실전 시연 2종, 보안 안전장치와 한계"></a>
+  <figcaption class="diagram-caption">주제 맞춤형 인포그래픽 「DroidPod Field Manual」(Claude Design 제작). 모든 수치와 기능 설명은 원영상 및 공식 GitHub 문서와 대조 검증했습니다.</figcaption>
+</figure>
+</div></section>
+
+<section class="section" id="why-and-architecture" aria-labelledby="arch-heading"><div class="container">
+<div class="section-head"><span class="eyebrow">배경 · 작동 원리</span><h2 id="arch-heading">왜 만들었을까: 카카오톡 병목과 접근성 트리 기반 MCP 서버</h2></div>
+<p>피클(Pickle)이나 메타 뮤즈(Meta Muse) 같은 비서형 AI 앱은 일반인도 앱만 깔면 바로 쓸 수 있어 클로드 코드·코덱스보다 진입 장벽이 낮지만, 업무용으로 쓰려 할 때 가장 큰 병목이 <strong>카카오톡</strong>입니다 <a class="ts-link" href="https://youtu.be/57wGPSrlNj0?t=46" target="_blank" rel="noopener noreferrer">▶ 00:46</a>. 클라우드 비서 에이전트가 가진 컴퓨터 환경은 리눅스 기반이라 카카오톡을 직접 설치할 수 없기 때문입니다. 이에 개발자(허드 AI / HyunSeob)는 <em>"AI 비서에게 안드로이드 공기계를 통째로 쥐어 주자"</em>는 발상으로 <strong>DroidPod</strong>를 개발했습니다. <a class="cite" href="#source-1">[1]</a><a class="cite" href="#source-2">[2]</a></p>
+
+<p>DroidPod는 APK 하나를 안드로이드 폰에 설치하면 <strong>폰 자체가 MCP(Model Context Protocol) Streamable HTTP 서버</strong>로 동작합니다. 데스크톱 AI의 「컴퓨터 유즈(Computer Use)」를 스마트폰으로 옮겨 놓은 개념이며, 화면을 매번 스크린샷으로 찍어 분석하는 대신 안드로이드 기본 <strong>접근성 API(접근성 트리)</strong>로 화면 내 텍스트와 버튼 구조를 직접 텍스트로 읽어 조작합니다 <a class="ts-link" href="https://youtu.be/57wGPSrlNj0?t=224" target="_blank" rel="noopener noreferrer">▶ 03:44</a>. 글자로 잡히지 않는 화면일 때만 선택적으로 스크린샷을 보조 사용합니다. <a class="cite" href="#source-1">[1]</a><a class="cite" href="#source-2">[2]</a></p>
+
+<div class="cap-grid">
+  <figure class="cap-card">
+    <a href="assets/02-accessibility-tree.png" target="_blank" rel="noopener noreferrer"><img src="assets/02-accessibility-tree.png" alt="안드로이드 접근성 트리 원리 — 당근마켓 검색창과 매물 제목을 텍스트 구조로 직접 읽는 도식"></a>
+    <figcaption><strong>접근성 트리(Accessibility Tree)</strong> — 매번 화면 캡처 대신 검색창(<code>안드로이드 공기계</code>)과 매물 제목(<code>갤럭시A310 깨끗한…</code>) 구조를 텍스트로 바로 읽어 빠르고 정확하게 조작합니다. <a class="ts-link" href="https://youtu.be/57wGPSrlNj0?t=146" target="_blank" rel="noopener noreferrer">▶ 02:26</a></figcaption>
+  </figure>
+  <figure class="cap-card">
+    <a href="assets/04-accessibility-api-calc.png" target="_blank" rel="noopener noreferrer"><img src="assets/04-accessibility-api-calc.png" alt="접근성 API가 알려 주는 계산기 화면 요소 목록 — [3] 텍스트 56,088, [21]~[24] 버튼, [36] 버튼 = 클릭 가능"></a>
+    <figcaption><strong>접근성 API 요소 인덱스</strong> — 계산기 화면을 <code>[3] 텍스트 "56,088"</code>, <code>[21] 버튼 "7"</code>, <code>[36] 버튼 "=" 클릭 가능</code> 같은 구조화 노드로 AI에 전달합니다. <a class="ts-link" href="https://youtu.be/57wGPSrlNj0?t=270" target="_blank" rel="noopener noreferrer">▶ 04:30</a></figcaption>
+  </figure>
+</div>
+
+<h3>지원 에이전트 및 기존 방식(ADB · mobile-mcp)과의 차이</h3>
+<p>클로드(Claude), 챗GPT(ChatGPT), 클로드 코드처럼 MCP를 기본 지원하는 에이전트는 물론, 피클(Pickle)·닷츠(Dots)처럼 별도 MCP 설정 창이 없는 에이전트도 DroidPod가 열어 주는 HTTPS API 엔드포인트에 OAuth Device Flow로 직접 요청을 보내 연결할 수 있습니다 <a class="ts-link" href="https://youtu.be/57wGPSrlNj0?t=224" target="_blank" rel="noopener noreferrer">▶ 03:44</a>. <a class="cite" href="#source-1">[1]</a><a class="cite" href="#source-6">[6]</a></p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>비교 항목</th><th>기존 방식 (ADB · mobile-mcp 등) <a class="cite" href="#source-10">[10]</a></th><th>DroidPod (무료 오픈소스 APK) <a class="cite" href="#source-2">[2]</a></th></tr></thead>
+<tbody>
+<tr><td>상시 구동 PC 필요 여부</td><td>PC 또는 별도 서버에서 MCP 서버 실행 필요</td><td><strong>불필요</strong> — 안드로이드 폰 자체가 독립 MCP 서버</td></tr>
+<tr><td>USB 디버깅 · 개발자 옵션</td><td>필수 (ADB 연결 및 개발자 옵션 활성화)</td><td><strong>불필요</strong> — APK 설치 후 권한 체크리스트만 완료</td></tr>
+<tr><td>주요 연결 대상</td><td>클로드 코드 · 커서 · 코덱스 등 개발자 도구 중심</td><td><strong>피클 · 메타 뮤즈 · 닷츠 · Grok Bot · 클로드 · 챗GPT</strong> 모두 지원</td></tr>
+<tr><td>원격 외부 접속</td><td>별도 터널링/포트포워딩 수동 구성</td><td><strong>Tailscale 내장</strong> (Public Funnel 기본 / Tailnet Only 선택)</td></tr>
+<tr><td>핵심 가치</td><td>개발·QA 자동화, 시뮬레이터·에뮬레이터 통합</td><td><strong>비개발자 접근성 극대화</strong> — APK 1개로 즉시 연결 <a class="ts-link" href="https://youtu.be/57wGPSrlNj0?t=567" target="_blank" rel="noopener noreferrer">▶ 09:27</a></td></tr>
+</tbody>
+</table></div>
+</div></section>
+
+<section class="section" id="live-demos" aria-labelledby="demos-heading"><div class="container">
+<div class="section-head"><span class="eyebrow">실전 시연 2종</span><h2 id="demos-heading">피클 × 당근마켓 매물 비교 &amp; 메타 뮤즈 × 화면 꺼진 폰 카톡 답장</h2></div>
+<p>영상에서는 두 가지 실제 시연을 보여 줍니다. 아래 프롬프트는 영상 화면에 나타난 문장을 <strong>원문 그대로</strong> 옮겼으며, 각 버튼으로 바로 복사할 수 있습니다.</p>
+
+<div class="cap-grid">
+  <figure class="cap-card">
+    <a href="assets/01-demo-pickle-karrot.png" target="_blank" rel="noopener noreferrer"><img src="assets/01-demo-pickle-karrot.png" alt="시연 1 피클 x 당근마켓 — 공기계 찾기 프롬프트 전송 및 안드로이드 폰 실행 화면"></a>
+    <figcaption><strong>시연 1 — 피클 × 당근마켓</strong>: 폰 하단에 <code>Pickle is controlling</code> 표시가 뜨면서 당근 앱을 열고 검색어 입력 후 5만 원 이하 매물 3개의 가격·상태를 비교 정리합니다. <a class="ts-link" href="https://youtu.be/57wGPSrlNj0?t=126" target="_blank" rel="noopener noreferrer">▶ 02:06</a></figcaption>
+  </figure>
+  <figure class="cap-card">
+    <a href="assets/03-demo-muse-kakaotalk.png" target="_blank" rel="noopener noreferrer"><img src="assets/03-demo-muse-kakaotalk.png" alt="시연 2 메타 뮤즈 x 카카오톡 — 아이폰(허드)에서 보낸 카톡을 화면이 꺼진 안드로이드 폰(이현섭) 알림으로 읽고 맥 뮤즈가 즉시 답장"></a>
+    <figcaption><strong>시연 2 — 메타 뮤즈 × 카카오톡</strong>: 안드로이드 폰 화면이 꺼진 상태에서 아이폰으로 보낸 카톡 알림을 읽고, 카톡 앱을 열지 않은 채 알림 인라인 답장으로 몇 초 만에 회신합니다. <a class="ts-link" href="https://youtu.be/57wGPSrlNj0?t=166" target="_blank" rel="noopener noreferrer">▶ 02:46</a></figcaption>
+  </figure>
+</div>
+
+<div class="prompt-card">
+  <div class="prompt-card-head">
+    <span class="prompt-card-title">시연 1 화면 원문 프롬프트 (피클 × 당근마켓 매물 비교)</span>
+    <div>
+      <a class="ts-link" href="https://youtu.be/57wGPSrlNj0?t=133" target="_blank" rel="noopener noreferrer">▶ 02:13</a>
+      <button class="copy-btn" type="button" data-copy-target="prompt-demo1">복사하기</button>
+    </div>
+  </div>
+  <pre class="prompt-pre" id="prompt-demo1">내 안드로이드 폰에서 당근 앱 열어서 5만 원 이하 안드로이드 공기계 3개만 찾아서 가격과 상태 비교해 줘. 동네 이름은 빼고 채팅이나 구매는 절대 하지 마.</pre>
+</div>
+
+<div class="prompt-card">
+  <div class="prompt-card-head">
+    <span class="prompt-card-title">시연 2 화면 원문 프롬프트 (메타 뮤즈 × 화면 꺼진 폰 카톡 답장)</span>
+    <div>
+      <a class="ts-link" href="https://youtu.be/57wGPSrlNj0?t=183" target="_blank" rel="noopener noreferrer">▶ 03:03</a>
+      <button class="copy-btn" type="button" data-copy-target="prompt-demo2">복사하기</button>
+    </div>
+  </div>
+  <pre class="prompt-pre" id="prompt-demo2">내 안드로이드 폰(DroidPod)에 '허드'한테서 방금 온 카톡 알림 읽어 주고, '좋아요, 7시 반에 강남역에서 봐요!'라고 알림으로 바로 답장해 줘. 다른 사람 알림은 언급하지 마.</pre>
+</div>
+
+<p class="small"><strong>참고 (카카오톡 서브 디바이스 활용)</strong>: 카카오톡은 공식적으로 메인 기기 외에 동일 카카오계정으로 <strong>서브 디바이스 1대</strong>를 추가 등록해(총 2대) 사용할 수 있으므로, 메인 폰의 카카오톡을 건드리지 않고 공기계 서브 폰을 연결해 활용할 수 있습니다. <a class="cite" href="#source-7">[7]</a></p>
+</div></section>
+
+<section class="section" id="setup-guide" aria-labelledby="setup-heading"><div class="container">
+<div class="section-head"><span class="eyebrow">3단계 설치 · 공식 셋업 프롬프트</span><h2 id="setup-heading">0부터 따라 하는 DroidPod 설치 및 에이전트 연결 가이드</h2></div>
+<p>영상 제작자는 설치 페이지의 <strong>셋업 프롬프트를 에이전트에게 그대로 붙여 넣어 단계별 안내를 받는 방식</strong>을 가장 추천합니다 <a class="ts-link" href="https://youtu.be/57wGPSrlNj0?t=277" target="_blank" rel="noopener noreferrer">▶ 04:37</a>. 직접 진행할 때는 아래 3단계(앱 내 5대 체크리스트 포함)를 순서대로 밟으면 됩니다.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>단계</th><th>핵심 작업 및 체크포인트</th><th>영상 시점</th></tr></thead>
+<tbody>
+<tr><td><strong>1단계</strong><br>APK 설치 &amp; 제한된 설정 허용</td><td>① 공기계 브라우저 또는 QR로 <a href="https://hyunseob.github.io/droidpod/install.html" target="_blank" rel="noopener noreferrer">설치 페이지</a> 접속 → APK 다운로드·설치(플레이 스토어 외부 설치이므로 Google Play 프로텍트 차단이 뜨면 일시 중지 후 설치 완료 뒤 다시 켜기).<br>② 앱 실행 후 <strong>알림 권한</strong> 켜기 → 접근성 클릭 시 Android 13+ 정책으로 <strong>제한된 설정</strong> 안내가 뜨면 <code>앱 정보 → 우측 상단 ⋮ → 제한된 설정 허용</code>을 1회 활성화. <a class="cite" href="#source-9">[9]</a></td><td><a class="ts-link" href="https://youtu.be/57wGPSrlNj0?t=277" target="_blank" rel="noopener noreferrer">▶ 04:37</a></td></tr>
+<tr><td><strong>2단계</strong><br>권한 4종 &amp; Tailscale 연결</td><td>③ 앱 체크리스트 순서대로 <strong>접근성 서비스</strong> → <strong>알림 접근</strong> → <strong>배터리 최적화 제외</strong> 켜기.<br>④ 5번째 항목 <strong>Tailscale 로그인</strong>(계정이 없으면 무료 가입) 후 약 30초 대기 → 초록색 <code>Live</code> 표시 확인.<br>⑤ 기본값 <strong>Public Funnel</strong>은 외부 클라우드 에이전트(피클·뮤즈·클로드·챗GPT 등) 접속용이며, 외부 노출을 원치 않으면 Settings에서 <strong>Tailnet Only</strong>로 전환. <a class="cite" href="#source-8">[8]</a></td><td><a class="ts-link" href="https://youtu.be/57wGPSrlNj0?t=356" target="_blank" rel="noopener noreferrer">▶ 05:56</a></td></tr>
+<tr><td><strong>3단계</strong><br>에이전트 연결 &amp; 첫 테스트</td><td>⑥ 폰 앱의 <code>Copy setup prompt</code> 버튼을 누르거나, PC에서 설치 페이지에 폰의 디바이스 이름·Tailnet 이름을 입력해 셋업 프롬프트를 복사해 에이전트에 전달.<br>⑦ 에이전트가 띄워 준 브라우저 연결 승인 링크(<code>OAuth 2.0 · Device Flow</code>)를 열어 폰 화면의 <strong>6자리 페어링 코드</strong> 입력 → 승인 완료.<br>⑧ 폰 잠금을 풀어 둔 상태에서 계산기(<code>123 × 456</code>) 첫 테스트 실행.</td><td><a class="ts-link" href="https://youtu.be/57wGPSrlNj0?t=406" target="_blank" rel="noopener noreferrer">▶ 06:46</a></td></tr>
+</tbody>
+</table></div>
+
+<div class="cap-grid">
+  <figure class="cap-card">
+    <a href="assets/05-install-apk-page.png" target="_blank" rel="noopener noreferrer"><img src="assets/05-install-apk-page.png" alt="DroidPod 설치 페이지 — Give your agent a phone, Download APK v0.7.1"></a>
+    <figcaption><strong>설치 1단계 — APK 다운로드 페이지</strong>: 영상 녹화 당시 <code>v0.7.1 (21.8 MB)</code> 기준이며, 2026-12-25 기준 최신 릴리스는 <code>v0.14.0</code>입니다. <a class="ts-link" href="https://youtu.be/57wGPSrlNj0?t=307" target="_blank" rel="noopener noreferrer">▶ 05:07</a></figcaption>
+  </figure>
+  <figure class="cap-card">
+    <a href="assets/06-restricted-settings.png" target="_blank" rel="noopener noreferrer"><img src="assets/06-restricted-settings.png" alt="DroidPod 앱 내 Android 13+ 제한된 설정 허용 안내 화면 — Open App Info"></a>
+    <figcaption><strong>설치 1단계 — 제한된 설정 허용 (Android 13+)</strong>: 앱 내 <code>Open App Info</code> 버튼을 눌러 우측 상단 ⋮ 메뉴에서 <code>제한된 설정 허용</code>을 1회 켜야 접근성·알림 접근이 열립니다. <a class="ts-link" href="https://youtu.be/57wGPSrlNj0?t=349" target="_blank" rel="noopener noreferrer">▶ 05:49</a></figcaption>
+  </figure>
+  <figure class="cap-card">
+    <a href="assets/07-tailscale-funnel-mode.png" target="_blank" rel="noopener noreferrer"><img src="assets/07-tailscale-funnel-mode.png" alt="DroidPod Settings Network — Public Funnel vs Tailnet Only, 클라우드 에이전트 Muse, Dots, Grok Bot, Claude, ChatGPT, 피클"></a>
+    <figcaption><strong>설치 2단계 — Tailscale 네트워크 모드</strong>: <code>Public Funnel</code>(기본값, Muse·Dots·Grok Bot·Claude·ChatGPT·피클 연결)과 <code>Tailnet Only</code>(내 Tailscale 기기 전용 비공개) 선택 화면. <a class="ts-link" href="https://youtu.be/57wGPSrlNj0?t=398" target="_blank" rel="noopener noreferrer">▶ 06:38</a></figcaption>
+  </figure>
+  <figure class="cap-card">
+    <a href="assets/08-pairing-code-approval.png" target="_blank" rel="noopener noreferrer"><img src="assets/08-pairing-code-approval.png" alt="Connect to DroidPod OAuth 2.0 Device Flow 승인 페이지 — 6자리 페어링 코드 입력 및 Approve and connect"></a>
+    <figcaption><strong>설치 3단계 — 6자리 페어링 승인</strong>: 브라우저 승인 페이지에서 권한(<code>phone:read phone:control</code>) 확인 후 폰 화면의 6자리 코드를 입력해 연결합니다. <a class="ts-link" href="https://youtu.be/57wGPSrlNj0?t=432" target="_blank" rel="noopener noreferrer">▶ 07:12</a></figcaption>
+  </figure>
+</div>
+
+<div class="prompt-card">
+  <div class="prompt-card-head">
+    <span class="prompt-card-title">피클 · 뮤즈에 바로 던지는 공식 셋업 프롬프트 (영상 설명란 원문)</span>
+    <div>
+      <a class="ts-link" href="https://youtu.be/57wGPSrlNj0?t=288" target="_blank" rel="noopener noreferrer">▶ 04:48</a>
+      <button class="copy-btn" type="button" data-copy-target="prompt-setup">복사하기</button>
+    </div>
+  </div>
+  <pre class="prompt-pre" id="prompt-setup">https://hyunseob.github.io/droidpod/agent-setup.md 를 읽고 DroidPod 설정을 한 단계씩 안내해 줘. MCP 커넥터 메뉴가 없거나 실패해도 거기서 멈추지 말고, 네 쉘·터미널이나 HTTP 도구(curl, Python 등)로 직접 HTTPS 요청을 보내고 토큰을 채팅·로그에 노출하지 않은 채 작업 공간 파일에 비공개로 저장할 수 있는지 확인해서, 가능하면 OAuth Device Flow로 직접 MCP를 호출해 연결해 줘. 페어링 코드는 DroidPod 승인 페이지에만 입력할게. phone_status로 연결을 확인해 줘. phone_status가 성공하고 스킬을 지원한다면 선택 사항인 DroidPod 스킬(https://raw.githubusercontent.com/HyunSeob/droidpod/main/SKILL.md) 설치를 한 번만 제안해 줘. 내가 명시적으로 동의한 뒤에만 설치해 줘. 막히면 어느 단계에서 왜 막혔는지와 다음 조치를 알려 줘.</pre>
+</div>
+
+<div class="prompt-card">
+  <div class="prompt-card-head">
+    <span class="prompt-card-title">연결 직후 첫 테스트 프롬프트 (영상 안내 원문)</span>
+    <div>
+      <a class="ts-link" href="https://youtu.be/57wGPSrlNj0?t=445" target="_blank" rel="noopener noreferrer">▶ 07:25</a>
+      <button class="copy-btn" type="button" data-copy-target="prompt-test">복사하기</button>
+    </div>
+  </div>
+  <pre class="prompt-pre" id="prompt-test">내 폰에서 계산기 열어서 123 곱하기 456 계산해 줘</pre>
+</div>
+</div></section>
+
+<section class="section" id="security-and-limits" aria-labelledby="security-heading"><div class="container">
+<div class="section-head"><span class="eyebrow">보안 안전장치 · 솔직한 한계</span><h2 id="security-heading">보안 괜찮을까? 5대 안전장치와 현재 한계점</h2></div>
+<p>구글 플레이 스토어 외부 APK이고 접근성 권한을 부여하는 만큼, 영상과 공식 보안 문서(<code>docs/security.md</code>) 모두 <strong>절대 메인 폰에 설치하지 말고 공기계 전용으로만 사용할 것</strong>을 최우선 원칙으로 강조합니다 <a class="ts-link" href="https://youtu.be/57wGPSrlNj0?t=464" target="_blank" rel="noopener noreferrer">▶ 07:44</a>. 또한 에이전트가 다뤄야 할 앱만 최소한으로 설치하는 것을 권장합니다. <a class="cite" href="#source-1">[1]</a><a class="cite" href="#source-5">[5]</a></p>
+
+<div class="cap-grid">
+  <figure class="cap-card">
+    <a href="assets/09-security-github-audit.png" target="_blank" rel="noopener noreferrer"><img src="assets/09-security-github-audit.png" alt="HyunSeob/droidpod GitHub 저장소(영상 당시 v0.7.3, Star 230)와 뮤즈에 보안 검사를 요청하는 프롬프트 예시"></a>
+    <figcaption><strong>오픈소스 투명성 &amp; 직접 보안 감사</strong>: 사용자 로그를 수집하거나 외부 중계 서버를 두지 않으며, MIT 라이선스로 전체 코드가 공개되어 있어 AI 에이전트에게 직접 코드 보안 검사를 시켜 볼 수 있습니다. <a class="ts-link" href="https://youtu.be/57wGPSrlNj0?t=518" target="_blank" rel="noopener noreferrer">▶ 08:38</a></figcaption>
+  </figure>
+  <figure class="cap-card">
+    <a href="assets/10-sensitive-app-guard.png" target="_blank" rel="noopener noreferrer"><img src="assets/10-sensitive-app-guard.png" alt="DroidPod Access & Protection — Connected clients Revoke 버튼, Protect sensitive apps 토글, Control indicator 토글"></a>
+    <figcaption><strong>민감 앱 보호 가드 &amp; 제어 표시기</strong>: 금융·2FA 인증·비밀번호 관리자·지갑 앱을 자동 차단(<code>Protect sensitive apps</code>)하고, 에이전트 조작 중 화면 테두리·상태 라벨·커서를 표시(<code>Control indicator</code>)합니다. <a class="ts-link" href="https://youtu.be/57wGPSrlNj0?t=530" target="_blank" rel="noopener noreferrer">▶ 08:50</a></figcaption>
+  </figure>
+</div>
+
+<div class="prompt-card">
+  <div class="prompt-card-head">
+    <span class="prompt-card-title">오픈소스 보안 점검 프롬프트 (영상 화면 예시 원문)</span>
+    <div>
+      <a class="ts-link" href="https://youtu.be/57wGPSrlNj0?t=518" target="_blank" rel="noopener noreferrer">▶ 08:38</a>
+      <button class="copy-btn" type="button" data-copy-target="prompt-audit">복사하기</button>
+    </div>
+  </div>
+  <pre class="prompt-pre" id="prompt-audit">github.com/HyunSeob/droidpod 이 앱 보안 검사해 줘</pre>
+</div>
+
+<div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>항목</th><th>세부 내용 (영상 + 공식 <code>security.md</code> 교차 확인)</th></tr></thead>
+<tbody>
+<tr><td>안전장치 1</td><td>메인 폰 금지 · 최소 앱 원칙</td><td>안 쓰는 공기계 전용 설치, 에이전트에 허용할 앱·계정만 로그인.</td></tr>
+<tr><td>안전장치 2</td><td>외부 수집 서버 없음</td><td>사용자 로그 수집·외부 중계 서버 없음. 전체 소스 MIT 오픈소스 공개. <a class="cite" href="#source-2">[2]</a></td></tr>
+<tr><td>안전장치 3</td><td>민감 앱 보호 가드</td><td>금융(토스 등)·2FA 인증·비밀번호 관리자·지갑 앱 자동 차단(설정에서 변경 가능). 단, 브라우저 내부 웹사이트는 식별 불가. <a class="cite" href="#source-5">[5]</a></td></tr>
+<tr><td>안전장치 4</td><td>OAuth 2.0 + 6자리 페어링</td><td>정적 API 키 없음. 6자리 코드는 물리적으로 폰 화면을 봐야 입력 가능하며, 5회 오류 시 30초 전역 잠금(추가 실패마다 2배 증가, 최대 15분). MCP는 DroidPod 화면 자체를 읽거나 캡처 불가. <a class="cite" href="#source-5">[5]</a></td></tr>
+<tr><td>안전장치 5</td><td>즉시 차단 제어</td><td>폰에서 <code>Pause</code>(재시작 후에도 유지)로 즉시 일시정지, <code>Revoke All</code> 버튼 하나로 모든 연결 클라이언트·브라우저 세션 해제. <a class="cite" href="#source-5">[5]</a></td></tr>
+<tr><td>솔직한 한계 1</td><td>잠금 해제 · 상시 충전 필요</td><td>PIN·패턴·비밀번호 자동 해제는 불가. 앱 화면 조작을 쓰려면 USB 케이블 상시 충전 + 화면 켜짐(잠금 해제) 상태 유지 필요. <a class="ts-link" href="https://youtu.be/57wGPSrlNj0?t=598" target="_blank" rel="noopener noreferrer">▶ 09:58</a></td></tr>
+<tr><td>솔직한 한계 2</td><td>화면 꺼짐 시 기능 제한</td><td>화면이 꺼진 상태에서는 알림 확인과 인라인 답장 정도만 동작.</td></tr>
+<tr><td>솔직한 한계 3</td><td>기기 호환성 · 가드 성숙도</td><td>민감 앱 보호 가드와 기기별 화면 깨우기·스크린샷 지원은 아직 테스트된 기기가 많지 않아 지속 개선 중. <a class="cite" href="#source-2">[2]</a></td></tr>
+<tr><td>솔직한 한계 4</td><td>아이폰(iOS) 적용 불가</td><td>iOS 보안·백그라운드 구조상 DroidPod와 동일한 방식의 구현은 사실상 불가(별도 아이폰 자동화 영상 참고 안내). <a class="ts-link" href="https://youtu.be/57wGPSrlNj0?t=650" target="_blank" rel="noopener noreferrer">▶ 10:50</a></td></tr>
+</tbody>
+</table></div>
+</div></section>
+
+<section class="section" id="fact-check" aria-labelledby="fact-check-heading"><div class="container">
+<div class="section-head"><span class="eyebrow">교차 검증</span><h2 id="fact-check-heading">주요 사실 확인 표 (9개 항목)</h2></div>
+<div class="table-wrap"><table>
+<thead><tr><th>검증 항목</th><th>영상 주장 / 화면 내용</th><th>교차 검증 결과</th><th>판정</th></tr></thead>
+<tbody>
+<tr><td>DroidPod 오픈소스·라이선스</td><td>무료 오픈소스 APK (<code>HyunSeob/droidpod</code>), PC·루팅 불필요</td><td>GitHub 저장소 MIT 라이선스 확인. Android 9+(<code>arm64</code>/<code>armeabi-v7a</code>/<code>x86_64</code>), MCP Streamable HTTP + OAuth 2.0 지원 확인. <a class="cite" href="#source-2">[2]</a></td><td><span class="badge-verified">검증됨</span></td></tr>
+<tr><td>GitHub Star · 릴리스 버전</td><td>영상 발언 "스타 200개 넘게", 화면 <code>Star 230</code> · <code>v0.7.1</code> / <code>v0.7.3</code></td><td>영상 공개(2026-12-15 KST) 이후 2026-12-25 기준 <strong>Star 970</strong>, 최신 릴리스 <strong>v0.14.0</strong>으로 성장 확인. <a class="cite" href="#source-2">[2]</a><a class="cite" href="#source-4">[4]</a></td><td><span class="badge-verified">검증됨</span></td></tr>
+<tr><td>X 게시물 노출 수</td><td>"X 게시물 노출 수가 10만이 넘어요"</td><td>화자 본인 발언 수치로, 외부 공개 지표로 별도 교차 확인하지 않음.</td><td><span class="badge-unverified">미검증</span></td></tr>
+<tr><td>카카오톡 서브폰 등록 정책</td><td>"같은 계정당 폰으로는 기계 최대 2개까지 연결 가능"</td><td>카카오 고객센터(「'서브로 사용하기'는 무엇인가요?」)에서 안드로이드 태블릿·아이패드·다른 휴대기기를 서브 디바이스로 <strong>계정당 1대</strong> 추가 등록(메인+서브 총 2대) 공식 확인. <a class="cite" href="#source-7">[7]</a></td><td><span class="badge-verified">검증됨</span></td></tr>
+<tr><td>Android 13+ 제한된 설정</td><td>스토어 외부 APK 설치 시 접근성·알림 접근에 「제한된 설정 허용」 필요</td><td>Google Android 공식 도움말에서 Android 13 이상 사이드로드 앱의 접근성·알림 리스너 제한 및 앱 정보 ⋮ 메뉴 해제 절차 확인. <a class="cite" href="#source-9">[9]</a></td><td><span class="badge-verified">검증됨</span></td></tr>
+<tr><td>Tailscale Public Funnel</td><td>외부 클라우드 에이전트 접속용 기본 모드(Public Funnel) / 비공개(Tailnet Only)</td><td>Tailscale 공식 문서에서 Funnel이 모든 플랜(무료 포함)에서 제공되며 인터넷에서 tailnet 기기 로컬 서비스로 HTTPS 라우팅 지원 확인(현재 Beta 표기). <a class="cite" href="#source-8">[8]</a></td><td><span class="badge-verified">검증됨</span></td></tr>
+<tr><td>OAuth 2.0 + 6자리 페어링 보안</td><td>Public Funnel로 주소가 노출돼도 6자리 코드 없으면 연결 불가</td><td>공식 <code>docs/security.md</code>에서 동적 클라이언트 등록, PKCE S256 / RFC 8628 Device Flow, 상수 시간 비교, 5회 오류 시 30초→최대 15분 잠금, DroidPod 화면 접근 차단 확인. <a class="cite" href="#source-5">[5]</a></td><td><span class="badge-verified">검증됨</span></td></tr>
+<tr><td>민감 앱 보호 가드 범위</td><td>금융·인증 앱 자동 차단, 아직 개선 필요</td><td>공식 <code>docs/security.md</code>에서 금융·2FA·비밀번호 관리자·지갑 차단 지원 확인. 다만 <strong>브라우저 내 웹사이트는 식별 불가</strong> 명시. <a class="cite" href="#source-5">[5]</a></td><td><span class="badge-partial">부분 확인</span></td></tr>
+<tr><td>기존 방식(mobile-mcp) 대비 차이</td><td>ADB·mobile-mcp도 가능하지만 PC·개발자 옵션·USB 필요</td><td><code>mobile-next/mobile-mcp</code> 저장소에서 PC/MCP 호스트 + ADB/시뮬레이터 연동 구조 확인. DroidPod는 온디바이스 서버로 접근성 차별화. <a class="cite" href="#source-10">[10]</a></td><td><span class="badge-verified">검증됨</span></td></tr>
+</tbody>
+</table></div>
+</div></section>
+
+<section class="section" id="transcript-corrections" aria-labelledby="asr-heading"><div class="container">
+<div class="section-head"><span class="eyebrow">자막 교정</span><h2 id="asr-heading">자막 표기 및 전문 용어 교정 목록 (8건)</h2></div>
+<div class="table-wrap"><table>
+<thead><tr><th>시점</th><th>자막 원문 표기</th><th>교정 표기 (화면·공식 문서 대조)</th><th>비고</th></tr></thead>
+<tbody>
+<tr><td>00:27</td><td>드로이드팟</td><td><strong>DroidPod</strong> (드로이드팟)</td><td>공식 오픈소스 앱 명칭</td></tr>
+<tr><td>03:49</td><td>닷츠</td><td><strong>Dots</strong> (닷츠)</td><td>화면 <code>06:38</code> 클라우드 에이전트 목록 확인</td></tr>
+<tr><td>06:35</td><td>Public Funnel / 테일스케일</td><td><strong>Tailscale Public Funnel</strong></td><td>외부 클라우드 에이전트용 기본 HTTPS 모드</td></tr>
+<tr><td>06:43</td><td>Tailnet Only</td><td><strong>Tailnet Only</strong></td><td>내 Tailscale 기기 전용 비공개 모드</td></tr>
+<tr><td>07:01</td><td>테일넷 이름</td><td><strong>Tailnet 이름</strong> (예: <code>tail12345</code>)</td><td>설치 페이지 입력 필드 대조</td></tr>
+<tr><td>09:20</td><td>Pause / Revoke All</td><td><strong>Pause</strong> / <strong>Revoke All</strong></td><td>앱 내 Access &amp; Protection 공식 버튼명</td></tr>
+<tr><td>09:32</td><td>모바일 MCP</td><td><strong>mobile-mcp</strong></td><td>기존 ADB 기반 오픈소스 모바일 MCP 서버</td></tr>
+<tr><td>09:32</td><td>ADB</td><td><strong>ADB (Android Debug Bridge)</strong></td><td>안드로이드 개발자 옵션·USB 디버깅 도구</td></tr>
+</tbody>
+</table></div>
+</div></section>
+
+<section class="section" id="sources" aria-labelledby="sources-heading"><div class="container">
+<div class="section-head"><span class="eyebrow">출처 목록</span><h2 id="sources-heading">참고 자료 및 검증 출처 (10건)</h2></div>
+<ol class="sources-list">
+<li id="source-1">허드 AI (@heyhudai), 「안드로이드 공기계 활용법, 피클이 카톡 답장을 합니다 (무료 오픈소스)」, YouTube (11:13, 2026-12-15 00:34 KST 공개): <a href="https://youtu.be/57wGPSrlNj0" target="_blank" rel="noopener noreferrer">https://youtu.be/57wGPSrlNj0</a></li>
+<li id="source-2">HyunSeob/droidpod 공식 GitHub 저장소 (README, MIT License, Android 9+, 2026-12-25 확인 기준 Star 970): <a href="https://github.com/HyunSeob/droidpod" target="_blank" rel="noopener noreferrer">https://github.com/HyunSeob/droidpod</a></li>
+<li id="source-3">DroidPod 공식 설치 페이지 (APK 다운로드 · 셋업 프롬프트 생성): <a href="https://hyunseob.github.io/droidpod/install.html" target="_blank" rel="noopener noreferrer">https://hyunseob.github.io/droidpod/install.html</a></li>
+<li id="source-4">DroidPod GitHub 최신 릴리스 (2026-12-25 확인 기준 v0.14.0): <a href="https://github.com/HyunSeob/droidpod/releases/latest" target="_blank" rel="noopener noreferrer">https://github.com/HyunSeob/droidpod/releases/latest</a></li>
+<li id="source-5">DroidPod 공식 보안·프라이버시 문서 (<code>docs/security.md</code> — OAuth 2.0 Device Flow, 6자리 페어링 잠금, 민감 앱 가드, Pause/Revoke All): <a href="https://github.com/HyunSeob/droidpod/blob/main/docs/security.md" target="_blank" rel="noopener noreferrer">https://github.com/HyunSeob/droidpod/blob/main/docs/security.md</a></li>
+<li id="source-6">DroidPod 에이전트 자동 설정 가이드 (<code>agent-setup.md</code>) 및 선택 스킬 (<code>SKILL.md</code>): <a href="https://hyunseob.github.io/droidpod/agent-setup.md" target="_blank" rel="noopener noreferrer">https://hyunseob.github.io/droidpod/agent-setup.md</a> · <a href="https://raw.githubusercontent.com/HyunSeob/droidpod/main/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a></li>
+<li id="source-7">카카오 고객센터, 「'서브로 사용하기'는 무엇인가요?」 (카카오계정당 서브 디바이스 1대 등록 공식 안내): <a href="https://cs.kakao.com/helps_html/1073209304?locale=ko" target="_blank" rel="noopener noreferrer">https://cs.kakao.com/helps_html/1073209304?locale=ko</a></li>
+<li id="source-8">Tailscale 공식 문서, 「Tailscale Funnel」 (모든 플랜 지원, 인터넷→tailnet HTTPS 라우팅, Beta): <a href="https://tailscale.com/docs/features/tailscale-funnel" target="_blank" rel="noopener noreferrer">https://tailscale.com/docs/features/tailscale-funnel</a></li>
+<li id="source-9">Google Android 고객센터, 「제한된 설정에 대해 알아보기 (Learn about restricted settings)」 (Android 13+ 사이드로드 앱 접근성·알림 제한): <a href="https://support.google.com/android/answer/12623953" target="_blank" rel="noopener noreferrer">https://support.google.com/android/answer/12623953</a></li>
+<li id="source-10">mobile-next/mobile-mcp 공식 GitHub 저장소 (기존 ADB·시뮬레이터 기반 모바일 MCP 서버 비교 기준): <a href="https://github.com/mobile-next/mobile-mcp" target="_blank" rel="noopener noreferrer">https://github.com/mobile-next/mobile-mcp</a></li>
+</ol>
+</div></section>
+
+</main>
+<div class="toast-msg" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  const $ = (id) => document.getElementById(id);
+  const toast = $('toast');
+  let timer;
+  function notify(msg){
+    if(!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+  const loadBtn = $('load-video-btn');
+  if(loadBtn){
+    loadBtn.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/57wGPSrlNj0?rel=0';
+      iframe.title = '허드 AI 원영상: 안드로이드 공기계 활용법, 피클이 카톡 답장을 합니다 (무료 오픈소스)';
+      iframe.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      $('video-shell').replaceChildren(iframe);
+      iframe.focus();
+      notify('영상이 열리지 않으면 아래 YouTube 원영상 링크를 이용해 주세요.');
+    });
+  }
+  document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const target = $(btn.getAttribute('data-copy-target'));
+      if(!target) return;
+      try {
+        await navigator.clipboard.writeText(target.textContent || '');
+        const prev = btn.textContent;
+        btn.textContent = '복사 완료 ✓';
+        btn.classList.add('copied');
+        notify('프롬프트를 클립보드에 복사했습니다.');
+        setTimeout(() => { btn.textContent = prev; btn.classList.remove('copied'); }, 1800);
+      } catch (e) {
+        notify('복사에 실패했습니다. 텍스트를 직접 선택해 복사해 주세요.');
+      }
+    });
+  });
+})();
+</script>
+  <script src="../../assets/report-hub-brand.js?v=20260812-report-hub-logo2"></script>
+  <script src="../../assets/report-page-layout.js?v=20260815-responsive-only1"></script>
+  <script src="../../assets/report-view-counter.js?v=20260810-counter-d1-1" data-report-id="261225-droidpod-spare-android-ai-agent-mcp-guide"></script>
+  <script src="../../assets/report-comments.js?v=20260816-comments-width1" data-report-id="261225-droidpod-spare-android-ai-agent-mcp-guide"></script>
+  <script src="../../assets/report-history.js?v=20260809-history2" data-report-id="261225-droidpod-spare-android-ai-agent-mcp-guide"></script>
+  <script src="../../assets/report-entry-tracker.js?v=20260811-entry1" data-report-id="261225-droidpod-spare-android-ai-agent-mcp-guide"></script>
+</body></html>
