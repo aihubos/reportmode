@@ -1,7 +1,31 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T09:00:00+09:00",
+  "updatedAt": "2026-12-26T09:00:00+09:00",
   "reports": [
+    {
+      "schemaVersion": "1",
+      "id": "261226-voice-first-high-context-prompting-xqc-guide",
+      "slug": "voice-first-high-context-prompting-xqc-guide",
+      "title": "세계 최고의 프롬프팅 방식: xQc '화네스 엔지니어링'과 음성 고밀도 지시 총정리",
+      "category": "AI 활용 · 프롬프팅",
+      "tags": [
+        "프롬프팅",
+        "음성 프롬프트",
+        "xQc",
+        "화네스 엔지니어링",
+        "Claude Code",
+        "Codex",
+        "하네스 엔지니어링",
+        "AI 활용"
+      ],
+      "summary": "현우쌤(@hyunwoossam) 영상 「세계 최고의 프롬프팅 방식」(7분 01초, 2026-12-26 00:08 KST 공개)을 정리했습니다. SpaceX Grok 엔지니어와 OpenAI Codex 팀이 극찬한 게임 스트리머 xQc의 음성 기반 ‘화네스 엔지니어링’이 왜 통하는지, 2023~2024년식 역할극 프롬프트 템플릿이 저무는 배경, 3가지 핵심 원칙과 시각 시연 보완, 비개발자까지 해낸 실전 5대 사례, 그리고 화내기·스웜 만능주의의 실패 함정까지 화면 캡처 13컷, 사실 확인 10행, 원출처 12건으로 교차 검증했습니다.",
+      "createdAt": "2026-12-26T09:00:00+09:00",
+      "updatedAt": "2026-12-26T09:00:00+09:00",
+      "status": "published",
+      "sourceName": "세계 최고의 프롬프팅 방식 — 현우쌤",
+      "sourceCount": 12,
+      "entry": "index.html"
+    },
     {
       "schemaVersion": "1",
       "id": "261225-droidpod-spare-android-ai-agent-mcp-guide",

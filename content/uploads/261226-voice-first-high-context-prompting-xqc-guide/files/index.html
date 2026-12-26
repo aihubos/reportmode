@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#3182F6"><meta name="description" content="현우쌤(@hyunwoossam) 7분 01초 분석 정리 — 예전 프롬프트 템플릿이 저무는 이유, SpaceX·OpenAI 엔지니어가 주목한 xQc 음성 프롬프팅 3원칙과 시각 시연, 실전 5대 사례, 화내기·스웜 실패 함정까지"><title>세계 최고의 프롬프팅 방식: xQc '화네스 엔지니어링'과 음성 고밀도 지시 총정리 | Report Hub</title>
+<meta property="og:title" content="세계 최고의 프롬프팅 방식: xQc '화네스 엔지니어링'과 음성 고밀도 지시 총정리">
+<meta property="og:description" content="현우쌤(@hyunwoossam) 7분 01초 분석 정리 — 예전 프롬프트 템플릿이 저무는 이유, SpaceX·OpenAI 엔지니어가 주목한 xQc 음성 프롬프팅 3원칙과 시각 시연, 실전 5대 사례, 화내기·스웜 실패 함정까지">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://aihubos.github.io/reportmode/reports/261226-voice-first-high-context-prompting-xqc-guide/">
+<meta property="og:image" content="https://aihubos.github.io/reportmode/reports/261226-voice-first-high-context-prompting-xqc-guide/assets/youtube-thumbnail.jpg">
+<link rel="stylesheet" href="../../assets/report-page-layout.css?v=20260815-responsive-only1">
+<link rel="stylesheet" href="../../assets/report-hub-brand.css?v=20260812-report-hub-logo2">
+<link rel="stylesheet" href="../../assets/report-comments.css?v=20260816-comments-width1">
+<style>
+:root{--blue:#3182F6;--blue-strong:#1B64DA;--blue-soft:#E8F3FF;--ink:#191F28;--ink-2:#333D4B;--muted:#6B7684;--muted-2:#8B95A1;--line:#E5E8EB;--surface:#F7F8FA;--surface-2:#F2F4F6;--white:#fff;--highlight:#DFFF6A;--highlight-yellow:#FFF184;--radius-sm:18px;--radius-md:28px;--radius-lg:40px;--shadow-sm:0 8px 30px rgba(25,31,40,.06);--shadow-md:0 24px 70px rgba(25,31,40,.10);--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:105px}body{margin:0;color:var(--ink);background:#fff;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;font-size:16px;line-height:1.7;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere}h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.28;text-wrap:balance}a{color:inherit;text-decoration:none}a:hover{text-decoration:none}button{font:inherit}button,a,input{touch-action:manipulation}button{cursor:pointer}img,svg,iframe{max-width:100%}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue-strong);outline-offset:4px}::selection{background:var(--blue-soft)}.skip-link{position:fixed;top:8px;left:12px;z-index:3000;background:var(--blue-strong);color:white;border-radius:12px;padding:12px 20px;transform:translateY(-200%)}.skip-link:focus{transform:none}.container{width:min(var(--max),calc(100% - 40px));margin:0 auto}.container>*{min-width:0}.blue{color:var(--blue-strong)}.muted{color:var(--muted)}.small{font-size:13px;line-height:1.65;color:var(--muted)}.cite{color:var(--blue-strong);font-size:.8em;font-weight:800;white-space:nowrap;padding:2px 3px;vertical-align:baseline}.cite:hover{text-decoration:underline}.section-blue .cite{color:white}.evidence-tag{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:750;padding:5px 10px;border:1px solid var(--line);border-radius:50px;background:#fff;color:var(--muted);white-space:nowrap}.evidence-tag.proposal{background:var(--blue-soft);border-color:transparent;color:var(--blue-strong)}.section-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.section-kicker{color:var(--blue-strong);font-size:12px;font-weight:850;letter-spacing:.08em}.section-title{font-size:clamp(28px,3.3vw,41px);font-weight:850;letter-spacing:-.045em;max-width:900px;margin-bottom:19px}.section-desc{max-width:900px;font-size:18px;line-height:1.7;color:var(--muted);margin-bottom:34px}.report-section{padding:96px 0;scroll-margin-top:88px}.section-soft{background:var(--surface)}.section-blue{color:white;background:linear-gradient(145deg,#1B64DA,#1B64DA 60%,#3182F6)}.section-blue .section-kicker{color:white}.section-blue .section-desc{color:white}.section-blue .evidence-tag{background:white;color:var(--blue-strong);border-color:transparent}.section-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.section-blue .section-bottom{color:white;border-color:rgba(255,255,255,.35);background:var(--blue-strong);padding:12px 16px;border-radius:14px}.nav-wrap{position:sticky;top:0;z-index:1000;padding:12px 20px 0}.nav{width:min(1180px,100%);margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:15px;min-height:62px;padding:10px 12px 10px 18px;border:1px solid rgba(229,232,235,.9);border-radius:22px;background:rgba(255,255,255,.87);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--shadow-sm)}.brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:850;letter-spacing:.02em}.brand-mark{display:grid;place-items:center;width:34px;height:34px;background:var(--blue);color:white;border-radius:11px;font-size:17px}.brand-sub{font-size:10px;color:var(--muted);display:block;letter-spacing:.1em}.nav-links{display:flex;gap:17px;align-items:center;margin-left:auto;color:var(--muted);font-size:13px;font-weight:700}.nav-links a:hover{color:var(--blue-strong)}.nav-actions{display:flex;gap:8px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border:0;border-radius:13px;padding:9px 15px;font-size:13px;font-weight:800;line-height:1.4;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-1px)}.btn-primary{background:var(--blue-strong);color:white}.btn-primary:hover{background:var(--ink-2)}.btn-ghost{background:var(--surface-2);color:var(--ink-2)}.progress{position:fixed;top:0;left:0;width:0;height:3px;background:var(--blue);z-index:1100}.floating-actions{position:fixed;bottom:18px;right:18px;z-index:900}.float-btn{width:43px;height:43px;border-radius:15px;border:1px solid var(--line);background:white;color:var(--ink-2);box-shadow:var(--shadow-sm);font-size:19px}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);padding:12px 18px;border-radius:13px;background:var(--ink);color:white;z-index:3000;font-size:14px;max-width:calc(100% - 30px);box-shadow:var(--shadow-md)}.toast:empty{display:none}
+/* FIRST PAGE / compact executive canvas */
+.summary{padding:50px 0 48px;background:radial-gradient(ellipse at 85% 18%,rgba(49,130,246,.055),transparent 52%)}.summary-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px}.eyebrow{color:var(--blue-strong);font-size:12px;letter-spacing:.07em;font-weight:850}.issue-label{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.09em}.hero{display:grid;grid-template-columns:1.06fr .94fr;gap:42px;align-items:center}.hero-copy{min-width:0}.hero h1{font-size:clamp(36px,4.3vw,52px);font-weight:850;line-height:1.18;letter-spacing:-.055em;max-width:590px;margin-bottom:17px;text-wrap:balance}.hero-lead{font-size:20px;line-height:1.6;color:var(--ink-2);max-width:570px;margin-bottom:16px}.hero-lead strong{font-weight:850;color:var(--blue-strong)}.report-meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;font-size:11px;color:var(--muted);font-weight:650;margin-top:22px}.version-badge{color:var(--blue-strong);background:var(--blue-soft);border:1px solid rgba(49,130,246,.16);border-radius:30px;padding:3px 9px;font-weight:800}.hero-panel{border:1px solid var(--line);border-radius:28px;padding:23px;background:#fff;box-shadow:var(--shadow-sm)}.snapshot-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;font-size:11px;font-weight:850;letter-spacing:.04em}.snapshot-title{color:var(--muted)}.snapshot-tag{padding:3px 8px;border-radius:20px;background:var(--blue-soft);color:var(--blue-strong)}.mini-stage{display:grid;grid-template-columns:38px 1fr;align-items:center;gap:12px;border:1px solid var(--line);border-radius:18px;padding:12px 14px;background:var(--surface)}.mini-stage b{display:grid;place-items:center;width:33px;height:33px;background:white;border-radius:10px;color:var(--blue-strong);font-size:12px}.mini-stage strong{font-size:18px;line-height:1.3}.mini-stage p{font-size:12px;color:var(--muted);margin-top:2px}.mini-stage.emphasis{background:var(--blue-soft);border-color:#c8e0ff}.flow-join{height:19px;line-height:19px;text-align:center;color:var(--blue-strong);font-size:17px}.mini-levels{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.mini-levels span{font-size:10px;color:var(--muted);padding:3px 7px;background:white;border-radius:7px}.mini-levels span.active{background:var(--blue-strong);color:white}.diagram-caption{font-size:11px;color:var(--muted);margin-top:13px;line-height:1.5}.thesis-card{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:17px;padding:22px 26px;margin-top:28px;border-radius:22px;background:var(--blue-soft)}.thesis-stamp{font-size:11px;font-weight:900;letter-spacing:.04em;color:var(--blue-strong)}.thesis-copy p{font-size:19px;line-height:1.6;font-weight:750}.thesis-copy mark{background:var(--highlight);color:var(--ink);border-radius:4px;padding:1px 4px}.insight-grid,.feature-grid,.value-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.insight-grid{margin-top:18px}.insight-card{background:white;border:1px solid var(--line);border-radius:22px;padding:20px 22px;box-shadow:var(--shadow-sm)}.insight-card .card-index{font-size:11px;letter-spacing:.06em;color:var(--blue-strong);font-weight:850;margin-bottom:6px}.insight-card h3{font-size:19px;margin-bottom:7px}.insight-card p{font-size:13px;color:var(--muted);line-height:1.6}.approval-strip{display:flex;align-items:flex-start;gap:16px;background:var(--surface);padding:17px 22px;border-radius:18px;margin-top:18px;font-size:14px}.approval-strip strong{white-space:nowrap;color:var(--blue-strong)}.summary-note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:17px}.summary .section-bottom{margin-top:18px;padding-top:12px;font-size:10px}
+/* Context and video */
+.compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.compare-card{padding:26px;border:1px solid var(--line);border-radius:var(--radius-md);background:white}.compare-card.good{border-color:#c6ddfb;background:var(--blue-soft)}.compare-label{font-size:11px;color:var(--muted);font-weight:800;display:block;margin-bottom:11px}.compare-card.good .compare-label{color:var(--blue-strong)}.compare-card h3{font-size:23px;margin-bottom:13px}.compare-card p{font-size:15px;color:var(--muted)}.compare-card.good p{color:var(--ink-2)}.comparison-points{margin-top:19px;display:grid;gap:9px;font-size:14px;color:var(--ink-2)}.comparison-points div{padding-top:9px;border-top:1px solid var(--line)}.comparison-points b{color:var(--blue-strong);font-size:12px;margin-right:9px}.media-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;margin-top:28px;align-items:start}.video-shell{aspect-ratio:16/9;border-radius:24px;background:var(--ink);display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid var(--ink-2)}.video-poster{width:100%;height:100%;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;text-align:center;background:linear-gradient(135deg,var(--ink),var(--ink-2));color:white}.play-symbol{width:54px;height:42px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);border-radius:13px;display:grid;place-items:center;font-size:20px;color:white}.video-poster strong{max-width:370px;font-size:21px;line-height:1.45}.video-poster .small{color:#d1d6db;font-size:12px}.video-shell iframe{width:100%;height:100%;border:0;position:absolute;inset:0}.video-caption{margin-top:13px;font-size:12px;color:var(--muted);line-height:1.65}.text-link{color:var(--blue-strong);text-decoration:underline;text-underline-offset:4px}.chapter-list{display:grid;gap:1px;border:1px solid var(--line);border-radius:20px;background:var(--line);overflow:hidden}.chapter{display:grid;grid-template-columns:64px 1fr;gap:10px;background:white;padding:11px 17px;align-items:center;font-size:13px}.chapter strong{font-size:13px}.time-link{color:var(--blue-strong);font-size:12px;font-variant-numeric:tabular-nums;font-weight:750}.chapter-note{margin-top:9px;font-size:11px;color:var(--muted)}.terminology{margin-top:23px;font-size:13px;color:var(--muted);padding-top:16px;border-top:1px solid var(--line)}
+/* Collect and SOP */
+.data-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.data-card{background:white;border:1px solid var(--line);border-radius:22px;padding:22px 18px}.role-icon{width:39px;height:39px;display:grid;place-items:center;background:var(--blue-soft);border-radius:12px;color:var(--blue-strong);font-weight:850;font-size:13px;margin-bottom:18px}.data-card h3{font-size:18px;margin-bottom:9px}.data-card p{font-size:13px;color:var(--muted)}.collect-result{margin:20px 0 26px;padding:16px 20px;border:1px solid #c8dffd;background:var(--blue-soft);border-radius:18px;text-align:center;font-size:15px;font-weight:750}.rule-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.rule-card{background:white;border:1px solid var(--line);border-radius:26px;padding:25px}.rule-card h3{font-size:23px;margin:9px 0 14px}.rule-card p{font-size:14px;color:var(--muted)}.category-tags{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.category-tags span{border-radius:10px;padding:7px 11px;font-size:12px;font-weight:750;background:var(--surface-2);color:var(--ink-2)}.rule-line{display:grid;grid-template-columns:63px 1fr;gap:8px;padding:11px 0;border-top:1px solid var(--line);font-size:13px}.rule-line b{color:var(--blue-strong)}.sample-in{background:var(--surface);padding:15px 17px;border-radius:15px;font-size:14px;margin:16px 0}.sample-out{display:grid;grid-template-columns:74px 1fr;gap:6px 8px;font-size:13px}.sample-out dt{color:var(--muted)}.sample-out dd{margin:0;color:var(--ink-2);font-weight:650}.sample-out .human{color:var(--blue-strong)}.governance-note{border-left:3px solid var(--blue);background:var(--surface);border-radius:0 15px 15px 0;padding:16px 20px;font-size:13px;line-height:1.7;margin-top:22px;color:var(--ink-2)}.governance-note strong{color:var(--blue-strong)}.work-path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 26px}.work-path article{padding:20px 15px;border-radius:20px;background:var(--surface);border:1px solid var(--line)}.work-path .path-no{font-size:12px;color:var(--blue-strong);font-weight:800;margin-bottom:13px;display:block}.work-path h3{font-size:17px;margin-bottom:7px}.work-path p{font-size:12px;color:var(--muted)}.sop-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:22px}.demo-window{border:1px solid var(--line);border-radius:23px;overflow:hidden;align-self:start;background:var(--surface)}.window-bar{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:12px 17px;font-size:11px;color:var(--muted);background:white}.window-bar i{width:6px;height:6px;border-radius:100%;background:#c5cbd2}.window-bar span{margin-left:6px}.window-body{padding:23px}.screen-label{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin-bottom:13px}.screen-mail{padding:12px 13px;background:white;border:1px solid var(--line);border-radius:12px;display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:8px}.screen-mail.selected{border:1px solid var(--blue);background:var(--blue-soft)}.screen-mail em{font-style:normal;color:var(--blue-strong);font-size:11px;white-space:nowrap}.speech{padding:19px;background:white;border:1px solid var(--line);border-radius:16px;margin-top:18px;font-size:14px;line-height:1.8}.speech b{color:var(--blue-strong)}.sop-sheet{border:1px solid var(--line);border-radius:23px;padding:25px;background:white}.sop-sheet h3{font-size:22px;margin:8px 0 15px}.sop-row{display:grid;grid-template-columns:55px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.sop-row:last-child{border:0}.sop-row b{color:var(--blue-strong)}.prompt-card{margin-top:24px;border:1px solid var(--line);border-radius:22px;overflow:hidden}.prompt-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 20px;background:var(--surface)}.prompt-head strong{font-size:14px}.copy-btn{border:1px solid var(--line);border-radius:10px;padding:8px 11px;background:#fff;color:var(--blue-strong);font-size:12px;font-weight:750;min-height:36px}.prompt-code{margin:0;background:var(--ink);color:#f2f4f6;padding:20px 23px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;line-height:1.75;font-size:13px}.prompt-foot{padding:12px 20px;background:var(--surface);font-size:12px;color:var(--muted)}
+/* Delegation */
+.table-wrap{border:1px solid var(--line);border-radius:24px;background:white;overflow:auto}.report-table{width:100%;border-collapse:collapse;font-size:14px;text-align:left;table-layout:fixed}.report-table th{font-size:12px;color:var(--muted);background:var(--surface);font-weight:750}.report-table th,.report-table td{padding:18px 20px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}.report-table tr:last-child td{border-bottom:0}.report-table tbody th{background:transparent;color:var(--ink-2);font-size:15px}.report-table .level-cell{width:21%}.report-table .level-highlight td,.report-table .level-highlight th{background:var(--blue-soft)}.level-badge{display:inline-block;padding:3px 8px;background:var(--surface-2);border-radius:8px;font-size:11px;color:var(--blue-strong);font-weight:850;margin-bottom:7px}.level-highlight .level-badge{background:var(--blue-strong);color:#fff}.cell-label{display:block;font-size:11px;color:var(--muted);margin-top:6px;font-weight:500}.level-note{padding:16px 21px;background:var(--blue-soft);border-radius:17px;margin-top:18px;font-size:14px;color:var(--ink-2)}.level-note strong{color:var(--blue-strong)}.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:19px;margin-top:23px}.role-card{border:1px solid var(--line);background:white;border-radius:23px;padding:23px}.role-card h3{font-size:21px;margin-bottom:11px}.role-card p{font-size:14px;color:var(--muted)}.role-title{font-size:11px;letter-spacing:.06em;color:var(--blue-strong);font-weight:800;margin-bottom:10px}
+/* Blue flow */
+.flow-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.flow-step{position:relative;border:1px solid rgba(255,255,255,.4);border-radius:24px;padding:24px 20px;background:var(--blue-strong)}.flow-num{width:34px;height:34px;border-radius:11px;background:white;color:var(--blue-strong);font-weight:850;font-size:12px;display:grid;place-items:center;margin-bottom:26px}.flow-step h3{font-size:20px;margin-bottom:10px}.flow-step p{font-size:13px;line-height:1.7;color:#fff}.flow-owner{display:inline-flex;border-radius:8px;border:1px solid rgba(255,255,255,.4);padding:3px 7px;color:white;font-size:10px;margin-top:16px}.exception-band{margin-top:22px;border-radius:17px;padding:17px 21px;background:white;color:var(--ink-2);font-size:14px;font-weight:600}.exception-band strong{color:var(--blue-strong)}.operations-preview{margin-top:29px;padding:25px;border-radius:26px;background:white;color:var(--ink);border:1px solid var(--line)}.operations-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.operations-top h3{font-size:22px}.status-row{display:grid;grid-template-columns:65px 1fr 108px 1fr;gap:14px;padding:13px 0;border-top:1px solid var(--line);font-size:13px;align-items:center}.status-id{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}.status-chip{font-size:11px;padding:4px 8px;text-align:center;background:var(--blue-soft);color:var(--blue-strong);border-radius:8px;font-weight:750}.status-detail{color:var(--muted);font-size:12px}.transfer-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}.transfer-case{padding:22px;border:1px solid rgba(255,255,255,.4);border-radius:21px;background:var(--blue-strong)}.transfer-case h3{font-size:18px;margin:7px 0}.transfer-case p{font-size:13px;color:white}.transfer-case .case-level{font-size:10px;font-weight:750}
+/* Evidence */
+.evidence-table th:nth-child(1){width:24%}.evidence-table th:nth-child(2){width:35%}.evidence-table th:nth-child(3){width:41%}.evidence-table td{font-size:13px;padding:15px 18px}.evidence-table td strong{display:block;font-size:14px;margin-bottom:5px}.check-state{display:inline-flex;font-size:10px;font-weight:750;border-radius:7px;padding:3px 7px;background:var(--surface-2);color:var(--muted);margin-top:6px}.check-state.verified{color:var(--blue-strong);background:var(--blue-soft)}.verification-grid{display:grid;grid-template-columns:1fr 1fr;gap:19px;margin-top:24px}.verification-card{border:1px solid var(--line);border-radius:23px;padding:24px;background:var(--surface)}.verification-card h3{font-size:21px;margin:10px 0 11px}.verification-card p{font-size:13px;color:var(--ink-2);line-height:1.8}.evidence-note{padding:16px 20px;border-radius:17px;background:var(--blue-soft);font-size:13px;color:var(--ink-2);margin-top:22px}
+/* Pilot */
+.pilot-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.pilot-card{border:1px solid var(--line);border-radius:28px;padding:28px;background:white}.pilot-card.blue-card{background:var(--blue-soft);border-color:#c6ddfb}.pilot-card h3{font-size:24px;margin-bottom:22px}.pilot-list{display:grid;gap:18px}.pilot-item{display:grid;grid-template-columns:38px 1fr;gap:12px}.pilot-num{height:34px;width:34px;border-radius:11px;background:var(--blue-strong);color:white;display:grid;place-items:center;font-size:11px;font-weight:850}.pilot-item strong{display:block;font-size:16px;margin-bottom:4px}.pilot-item p{font-size:13px;color:var(--muted);line-height:1.75}.owner-line{font-size:11px;color:var(--blue-strong);font-weight:700;margin-top:4px}.guard-item{border-top:1px solid var(--line);padding-top:15px;margin-top:15px}.guard-item:first-of-type{border-top:0;margin-top:0;padding-top:0}.guard-item h4{font-size:15px;margin:0 0 6px;color:var(--ink-2)}.guard-item p{font-size:13px;color:var(--muted)}.metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:24px}.metric-card{padding:21px;border:1px solid var(--line);border-radius:21px;background:white}.metric-card .metric-label{color:var(--blue-strong);font-size:11px;font-weight:800;margin-bottom:8px}.metric-card h3{font-size:19px;margin-bottom:7px}.metric-card p{font-size:13px;color:var(--muted)}.formula-box{margin-top:20px;padding:17px 20px;border:1px solid var(--line);border-radius:17px;background:white;font-size:13px;line-height:1.8}.formula-box strong{color:var(--blue-strong)}.decision-box{margin-top:23px;display:grid;grid-template-columns:115px 1fr;gap:18px;align-items:start;border:1px solid var(--blue);border-radius:22px;padding:23px;background:white}.decision-box .decision-title{font-size:13px;color:var(--blue-strong);font-weight:850}.decision-box p{font-size:15px;line-height:1.7}.decision-box mark{background:var(--highlight-yellow);color:var(--ink);padding:1px 3px;border-radius:4px}.pilot-foot{font-size:11px;color:var(--muted);margin-top:14px}
+/* Sources / history */
+.sources{padding:78px 0 45px;background:#fff;border-top:1px solid var(--line)}.source-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.source-link{padding:21px;border-radius:20px;border:1px solid var(--line);background:var(--surface);min-width:0;scroll-margin-top:110px}.source-type{font-size:10px;font-weight:850;color:var(--blue-strong);letter-spacing:.04em;margin-bottom:10px;display:block}.source-link h3{font-size:16px;line-height:1.5;margin-bottom:9px}.source-link p{font-size:12px;color:var(--muted);line-height:1.7}.source-link a.text-link{display:inline-block;font-size:12px;margin-top:13px}.source-date{font-size:10px;color:var(--muted);margin-top:12px}.print-url{display:none}.method-note{margin-top:21px;padding:18px 22px;background:var(--blue-soft);border-radius:18px;font-size:12px;color:var(--ink-2);line-height:1.8}.source-original{margin-top:23px;border:1px solid var(--line);border-radius:18px;padding:14px 18px;font-size:13px;color:var(--ink-2)}.source-original summary{cursor:pointer;font-weight:750;color:var(--blue-strong)}.source-original pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:12px;line-height:1.8;max-height:500px;overflow:auto;margin:16px 0 0;padding:16px;background:var(--surface);border-radius:12px}.footer-bottom{display:flex;justify-content:space-between;gap:16px;align-items:center;font-size:11px;color:var(--muted);margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}.report-history{padding-top:25px;margin-top:27px;border-top:1px solid var(--line)}.history-head{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:16px}.history-head h2{font-size:24px}.history-head p{font-size:12px;color:var(--muted);margin-top:5px}.history-table-wrap{border:1px solid var(--line);border-radius:18px;overflow:auto}.history-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}.history-table th{font-size:11px;color:var(--muted);background:var(--surface)}.history-table th,.history-table td{padding:13px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.history-table tr:last-child td{border-bottom:0}.history-table th:nth-child(1){width:9%}.history-table th:nth-child(2){width:13%}.history-table th:nth-child(3){width:12%}.history-table th:nth-child(4){width:46%}.history-table th:nth-child(5){width:20%}.history-table td:first-child{color:var(--blue-strong);font-weight:850}.history-status{font-size:11px;color:var(--muted)}.print-only{display:none}
+@media(max-width:1040px){.nav-links{display:none}.hero{grid-template-columns:1fr;gap:28px}.hero h1{max-width:730px}.hero-lead{max-width:760px}.hero-panel{max-width:730px}.summary{padding-top:42px}.data-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.flow-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.source-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.report-table th,.report-table td{padding:15px 14px}.section-title{max-width:750px}}
+@media(max-width:720px){body{font-size:15px}.container{width:calc(100% - 32px)}.nav-wrap{padding:8px 10px 0}.nav{border-radius:18px;min-height:56px;gap:8px;padding:8px 10px 8px 12px}.brand{font-size:11px;gap:8px}.brand-mark{width:29px;height:29px;border-radius:9px;font-size:15px}.brand-sub{font-size:8px}.nav-actions .btn-ghost{display:none}.btn{font-size:12px;padding:9px 12px;min-height:40px}.summary{padding:35px 0}.summary-head{align-items:flex-start;gap:8px;margin-bottom:25px}.eyebrow{font-size:10px;letter-spacing:.035em}.issue-label{font-size:9px}.hero{gap:25px}.hero h1{font-size:38px;line-height:1.22}.hero-lead{font-size:18px}.hero-panel{padding:18px;border-radius:24px}.report-meta{font-size:10px;gap:7px}.thesis-card{grid-template-columns:1fr;gap:8px;padding:20px;margin-top:24px}.thesis-copy p{font-size:18px}.insight-grid,.feature-grid,.value-grid,.compare-grid,.media-grid,.rule-grid,.sop-grid,.role-grid,.verification-grid,.pilot-grid,.metric-grid,.transfer-cases,.source-grid{grid-template-columns:1fr}.insight-card{padding:21px}.insight-card h3{font-size:20px}.insight-card p{font-size:14px}.approval-strip{display:block;padding:18px;font-size:14px}.approval-strip strong{display:block;margin-bottom:7px}.summary-note{font-size:11px}.section-bottom{align-items:flex-start;font-size:11px}.section-bottom span:last-child{white-space:nowrap}.report-section{padding:74px 0}.section-top{align-items:flex-start;flex-wrap:wrap;margin-bottom:15px}.section-kicker{font-size:10px}.evidence-tag{font-size:10px}.section-title{font-size:32px;line-height:1.3;margin-bottom:17px}.section-desc{font-size:17px;margin-bottom:29px}.compare-card{padding:23px}.compare-card h3{font-size:22px}.media-grid{gap:22px}.video-poster{padding:18px;gap:9px}.video-poster strong{font-size:18px}.play-symbol{width:44px;height:32px;font-size:15px}.video-poster .small{font-size:10px}.chapter{padding:13px 17px}.data-grid{grid-template-columns:1fr}.data-card{display:grid;grid-template-columns:41px 1fr;column-gap:16px;padding:21px}.data-card .role-icon{grid-row:1/3;margin:0}.data-card h3{font-size:20px;margin:0 0 5px}.data-card p{font-size:14px}.collect-result{text-align:left;font-size:14px}.rule-card{padding:22px}.rule-card h3{font-size:22px}.rule-line{grid-template-columns:55px 1fr}.work-path{grid-template-columns:1fr}.work-path article{display:grid;grid-template-columns:28px 1fr;gap:4px 12px;padding:18px}.work-path .path-no{grid-row:1/3;margin:0}.work-path h3{font-size:19px;margin:0}.work-path p{font-size:13px}.window-body{padding:20px}.prompt-head{padding:13px 16px}.prompt-head strong{font-size:13px}.prompt-code{padding:20px;font-size:13px}.table-wrap{border:0;border-radius:0;background:transparent;overflow:visible}.report-table{display:block;table-layout:auto;width:100%}.report-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.report-table tbody{display:grid;gap:16px}.report-table tr{display:block;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:white}.report-table tbody th{display:block;width:100%;padding:18px 20px;background:var(--surface);border-bottom:1px solid var(--line);font-size:20px}.report-table td{display:block;padding:14px 20px;border-bottom:1px solid var(--line);font-size:14px}.report-table td::before{content:attr(data-label);display:block;font-size:11px;color:var(--muted);font-weight:800;margin-bottom:6px}.report-table td:last-child{border-bottom:0}.level-badge{display:inline-block;margin-right:8px}.cell-label{font-size:12px}.role-card{padding:23px}.flow-grid{grid-template-columns:1fr}.flow-step{display:grid;grid-template-columns:35px 1fr;gap:7px 15px;padding:23px}.flow-num{grid-row:1/4;margin:0}.flow-step h3{font-size:22px;margin:0}.flow-step p{font-size:14px}.flow-owner{grid-column:2;justify-self:start;margin-top:5px}.exception-band{font-size:14px;padding:20px}.operations-preview{padding:21px}.operations-top{flex-wrap:wrap}.operations-top h3{font-size:21px}.status-row{grid-template-columns:59px 1fr;gap:7px 10px;padding:16px 0;font-size:13px}.status-chip,.status-detail{grid-column:2;justify-self:start}.transfer-case h3{font-size:20px}.transfer-case p{font-size:14px}.evidence-table td{font-size:14px}.evidence-table td strong{font-size:16px}.verification-card{padding:23px}.verification-card p{font-size:14px}.pilot-card{padding:23px}.pilot-card h3{font-size:23px}.metric-card h3{font-size:21px}.metric-card p{font-size:14px}.decision-box{grid-template-columns:1fr;gap:9px;padding:22px}.decision-box p{font-size:15px}.sources{padding:65px 0 28px}.source-link h3{font-size:18px}.source-link p{font-size:13px}.method-note{font-size:12px}.footer-bottom{flex-direction:column;align-items:flex-start;gap:6px}.history-head{align-items:flex-start;flex-direction:column}.history-head h2{font-size:23px}.history-table-wrap{border:0;border-radius:0;overflow:visible}.history-table{display:block}.history-table thead{display:none}.history-table tbody{display:block}.history-table tr{display:block;border:1px solid var(--line);border-radius:17px;padding:8px 18px}.history-table td{display:block;padding:10px 0;width:100%;font-size:13px}.history-table td::before{content:attr(data-label);font-size:10px;color:var(--muted);font-weight:750;display:block;margin-bottom:4px}.floating-actions{right:10px;bottom:10px}.governance-note{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{
+ @page{size:A4;margin:12mm}
+ html{scroll-behavior:auto}body{font-size:10pt;line-height:1.6;color:#191F28;background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .screen-only,.nav-wrap,.progress,.floating-actions,.toast,.skip-link,.source-original,.copy-btn,.hero-actions,.video-shell,.chapter-note{display:none!important}.print-only{display:block}.container{width:100%;max-width:none}.summary{padding:3mm 0 0;background:white;break-after:page}.summary-head{margin-bottom:8mm}.eyebrow{font-size:8pt}.issue-label{font-size:7pt}.hero{grid-template-columns:1.06fr .94fr;gap:6mm;align-items:center}.hero h1{font-size:29pt;line-height:1.2;max-width:100%;margin-bottom:4mm}.hero-lead{font-size:12pt;line-height:1.7;margin-bottom:4mm}.hero-copy>.small{font-size:8pt}.report-meta{font-size:7pt;gap:4px 7px;margin-top:5mm}.hero-panel{border-radius:6mm;padding:5mm;box-shadow:none}.snapshot-top{font-size:7pt;margin-bottom:3mm}.snapshot-tag{font-size:6.5pt}.mini-stage{grid-template-columns:7mm 1fr;gap:2.5mm;padding:3mm;border-radius:4mm}.mini-stage b{width:7mm;height:7mm;font-size:7pt;border-radius:2mm}.mini-stage strong{font-size:12pt}.mini-stage p{font-size:7.2pt;line-height:1.6}.mini-levels{gap:3px;margin-top:4px}.mini-levels span{font-size:6.2pt;padding:2px 4px}.flow-join{height:4mm;line-height:4mm;font-size:11pt}.diagram-caption{font-size:7pt;margin-top:3mm}.thesis-card{grid-template-columns:18mm 1fr;gap:4mm;padding:5mm;margin-top:7mm;border-radius:4mm}.thesis-stamp{font-size:7pt}.thesis-copy p{font-size:12pt}.insight-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm;margin-top:4mm}.insight-card{padding:4mm;border-radius:4mm;box-shadow:none}.insight-card .card-index{font-size:6.5pt;margin-bottom:2mm}.insight-card h3{font-size:10.5pt;margin-bottom:2mm}.insight-card p{font-size:8.2pt}.approval-strip{padding:4mm 5mm;margin-top:4mm;gap:4mm;font-size:9.5pt;border-radius:4mm}.summary-note{font-size:7.5pt;line-height:1.8;margin-top:4mm}.summary .section-bottom{font-size:7pt;margin-top:5mm;padding-top:3mm}
+ .report-section{padding:3mm 0 0;break-before:page;break-inside:auto}.section-soft{background:white}.section-top{margin-bottom:3mm}.section-kicker{font-size:8pt;letter-spacing:.05em}.evidence-tag{font-size:6.8pt;padding:3px 7px}.section-title{font-size:22pt;line-height:1.33;max-width:100%;margin-bottom:4mm}.section-desc{font-size:10.5pt;line-height:1.75;margin-bottom:6mm}.section-bottom{font-size:7pt;margin-top:6mm;padding-top:3mm}.compare-grid{grid-template-columns:1fr 1fr;gap:4mm}.compare-card{padding:5mm;border-radius:5mm}.compare-label{font-size:7pt;margin-bottom:3mm}.compare-card h3{font-size:13pt;margin-bottom:3mm}.compare-card p{font-size:9pt}.comparison-points{font-size:8.5pt;gap:2mm;margin-top:4mm}.comparison-points div{padding-top:2mm}.comparison-points b{font-size:7pt}.media-grid{grid-template-columns:1fr 1fr;gap:5mm;margin-top:6mm}.video-print{padding:5mm;border-radius:4mm;background:var(--surface);border:1px solid var(--line);font-size:10pt;line-height:1.8}.video-print strong{display:block;font-size:13pt;margin:3mm 0}.video-caption{font-size:8pt;margin-top:3mm}.chapter-list{border-radius:4mm}.chapter{padding:2.7mm 3mm;grid-template-columns:14mm 1fr;gap:2mm;font-size:8pt}.chapter strong{font-size:8pt}.time-link{font-size:7.5pt}.terminology{font-size:8.5pt;margin-top:5mm;padding-top:3mm}
+ .data-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:2.5mm}.data-card{padding:4mm 3mm;border-radius:4mm}.role-icon{width:8mm;height:8mm;border-radius:2.5mm;font-size:8pt;margin-bottom:4mm}.data-card h3{font-size:10.5pt;margin-bottom:2mm}.data-card p{font-size:8pt}.collect-result{font-size:9pt;padding:3mm 4mm;margin:4mm 0 5mm;border-radius:4mm}.rule-grid{grid-template-columns:1fr 1fr;gap:4mm}.rule-card{padding:5mm;border-radius:5mm}.rule-card h3{font-size:13pt;margin:2mm 0 3mm}.rule-card p{font-size:8.5pt}.category-tags{gap:1.5mm;margin:3mm 0}.category-tags span{font-size:7.5pt;padding:1.5mm 2mm;border-radius:2mm}.rule-line{font-size:8.5pt;padding:2.5mm 0;grid-template-columns:13mm 1fr;gap:2mm}.sample-in{font-size:9pt;padding:3mm;margin:3mm 0}.sample-out{font-size:8.5pt;grid-template-columns:17mm 1fr;gap:2mm}.governance-note{font-size:8.5pt;line-height:1.8;padding:3.5mm 4mm;margin-top:4.5mm}.small{font-size:8pt}
+ .work-path{grid-template-columns:repeat(5,minmax(0,1fr));gap:2mm;margin-bottom:5mm}.work-path article{padding:4mm 3mm;border-radius:4mm}.work-path .path-no{font-size:8pt;margin-bottom:3mm}.work-path h3{font-size:10pt;margin-bottom:2mm}.work-path p{font-size:7.5pt}.sop-grid{grid-template-columns:1fr 1fr;gap:4mm}.demo-window,.sop-sheet{border-radius:5mm}.window-bar{font-size:7pt;padding:2.5mm 3mm}.window-body{padding:4mm}.screen-label{font-size:6pt;margin-bottom:3mm}.screen-mail{font-size:7pt;padding:2.5mm;margin-bottom:2mm}.screen-mail em{font-size:6.5pt}.speech{font-size:8.5pt;padding:3.5mm;margin-top:4mm;line-height:1.85}.sop-sheet{padding:4mm}.sop-sheet h3{font-size:12.5pt;margin:2mm 0 3mm}.sop-row{font-size:8pt;grid-template-columns:12mm 1fr;gap:2mm;padding:2mm 0}.prompt-card{margin-top:5mm;border-radius:4mm}.prompt-head{padding:3mm 4mm}.prompt-head strong{font-size:9pt}.prompt-code{padding:4mm 5mm;background:var(--surface)!important;color:var(--ink)!important;font-size:8.5pt;line-height:1.85}.prompt-foot{font-size:7.5pt;padding:3mm 4mm}
+ .table-wrap{overflow:visible;border-radius:4mm}.report-table{font-size:9pt}.report-table th{font-size:8pt}.report-table th,.report-table td{padding:4mm 3.5mm}.report-table tbody th{font-size:10pt}.level-badge{font-size:7pt;margin-bottom:2mm;padding:2px 6px}.cell-label{font-size:7.2pt;line-height:1.6;margin-top:2mm}.level-note{font-size:9pt;line-height:1.8;padding:3.5mm 4mm;margin-top:4mm;border-radius:4mm}.role-grid{grid-template-columns:1fr 1fr;gap:4mm;margin-top:5mm}.role-card{padding:4.5mm;border-radius:4mm}.role-card h3{font-size:13pt;margin-bottom:3mm}.role-card p{font-size:9pt}.role-title{font-size:7pt;margin-bottom:2mm}
+ .section-blue{background:white!important;color:var(--ink)!important}.section-blue .section-kicker{color:var(--blue-strong)}.section-blue .section-desc{color:var(--muted)}.section-blue .section-bottom{color:var(--muted);border-color:var(--line);background:white;padding:3mm 0 0;border-radius:0}.section-blue .cite{color:var(--blue-strong)}.flow-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:2.5mm}.flow-step{padding:4mm 3.5mm;border-radius:4mm;background:var(--blue-soft)!important;border:1px solid #c5ddfb}.flow-num{width:8mm;height:8mm;border-radius:2mm;font-size:8pt;margin-bottom:6mm}.flow-step h3{font-size:11pt;margin-bottom:3mm}.flow-step p{font-size:8pt;color:var(--ink-2)}.flow-owner{font-size:6.5pt;color:var(--blue-strong);border-color:#c5ddfb;margin-top:3mm}.exception-band{border:1px solid #c5ddfb;font-size:9pt;padding:3.5mm 4mm;margin-top:4.5mm;border-radius:4mm}.operations-preview{margin-top:6mm;padding:5mm;border-radius:5mm}.operations-top{margin-bottom:3mm}.operations-top h3{font-size:13pt}.status-row{grid-template-columns:14mm 1fr 24mm 1fr;font-size:8pt;gap:3mm;padding:3mm 0}.status-id,.status-chip,.status-detail{font-size:7pt}.status-chip{padding:1mm}.transfer-cases{grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm;margin-top:5mm}.transfer-case{border:1px solid var(--line);background:var(--surface);padding:4mm;border-radius:4mm}.transfer-case h3{font-size:10.5pt;margin:2mm 0}.transfer-case p{font-size:8.5pt;color:var(--ink-2)}.transfer-case .case-level{font-size:6.7pt;color:var(--blue-strong)}
+ .evidence-table td{font-size:8pt;line-height:1.8;padding:3mm}.evidence-table td strong{font-size:9pt;margin-bottom:1mm}.check-state{font-size:6.5pt;padding:2px 5px;margin-top:1mm}.verification-grid{grid-template-columns:1fr 1fr;gap:4mm;margin-top:5mm}.verification-card{padding:4mm;border-radius:4mm}.verification-card h3{font-size:12pt;margin:2mm 0}.verification-card p{font-size:8pt;line-height:1.9}.evidence-note{font-size:8pt;padding:3mm 4mm;margin-top:4mm}
+ .pilot-grid{grid-template-columns:1fr 1fr;gap:4mm}.pilot-card{padding:5mm;border-radius:5mm}.pilot-card h3{font-size:13.5pt;margin-bottom:4mm}.pilot-list{gap:4mm}.pilot-item{grid-template-columns:8mm 1fr;gap:2.5mm}.pilot-num{width:7.5mm;height:7.5mm;font-size:7pt;border-radius:2mm}.pilot-item strong{font-size:9.5pt;margin-bottom:1mm}.pilot-item p{font-size:8pt;line-height:1.75}.owner-line{font-size:6.5pt;margin-top:1mm}.guard-item{padding-top:3.5mm;margin-top:3.5mm}.guard-item h4{font-size:9.5pt;margin-bottom:1.5mm}.guard-item p{font-size:8.5pt}.metric-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm;margin-top:5mm}.metric-card{padding:4mm;border-radius:4mm}.metric-card .metric-label{font-size:7pt;margin-bottom:2mm}.metric-card h3{font-size:10.5pt;margin-bottom:2mm}.metric-card p{font-size:8pt}.formula-box{font-size:8.5pt;padding:3mm 4mm;margin-top:4mm;border-radius:3mm}.decision-box{grid-template-columns:23mm 1fr;gap:4mm;padding:4mm;margin-top:4mm;border-radius:4mm}.decision-box .decision-title{font-size:8pt}.decision-box p{font-size:9pt;line-height:1.8}.pilot-foot{font-size:7pt;margin-top:3mm}
+ .sources{padding:3mm 0 0;break-before:page;border-top:0}.source-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm}.source-link{padding:3.5mm 4mm;border-radius:4mm;break-inside:avoid;background:var(--surface)}.source-type{font-size:6.5pt;margin-bottom:2mm}.source-link h3{font-size:10pt;margin-bottom:2mm}.source-link p{font-size:7.5pt;line-height:1.75}.source-link a.text-link{display:none}.source-date{font-size:6.5pt;margin-top:2mm}.print-url{display:block;font-size:6.5pt;color:var(--muted);overflow-wrap:anywhere;word-break:break-all;margin-top:2mm}.method-note{font-size:7.5pt;padding:3mm 4mm;margin-top:4mm;line-height:1.75}.footer-bottom{font-size:7pt;margin-top:4mm;padding-top:3mm}.report-history{padding-top:4mm;margin-top:4mm;break-inside:avoid}.history-head{margin-bottom:3mm}.history-head h2{font-size:14pt}.history-head p{font-size:7pt}.history-table-wrap{overflow:visible;border-radius:3mm}.history-table{font-size:7pt}.history-table th{font-size:6.5pt}.history-table th,.history-table td{padding:2.5mm}.history-status{font-size:6.7pt}.version-badge{font-size:7pt}
+ article,figure,.thesis-card,.approval-strip,.prompt-card,.metric-card,.decision-box,.level-note,.governance-note,.formula-box{break-inside:avoid}tr{break-inside:avoid}h2,h3,h4{break-after:avoid}p{orphans:3;widows:3}body.print-summary .report-section,body.print-summary .sources{display:none!important}body.print-summary .summary{break-after:auto}
+}
+
+.prompt-code{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;letter-spacing:0;word-break:break-word}
+.prompt-head{align-items:flex-start}.prompt-head strong{min-width:0;line-height:1.45}.copy-btn{flex:0 0 auto}
+.frame-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.frame-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.frame-figure{margin:16px 0 0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff}.frame-figure img{display:block;width:100%;height:auto;background:#111}.frame-figure figcaption{padding:12px 16px 14px;font-size:12px;line-height:1.65;color:var(--muted)}
+.jump-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.jump-links a{border-radius:999px;padding:7px 12px;font-size:12px;font-weight:750;background:#fff;border:1px solid var(--line);color:var(--ink-2)}.jump-links a:hover{color:var(--blue-strong);border-color:#c6ddfb}
+.hero h1{max-width:680px}.quote-block{margin-top:16px;padding:16px 18px;border-radius:16px;background:var(--surface);font-size:14px;line-height:1.75;color:var(--ink-2)}.quote-block strong{color:var(--blue-strong)}
+.skill-list{display:grid;gap:8px;margin-top:14px;padding:0;list-style:none}.skill-list li{padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:14px}
+@media(max-width:1040px){.frame-grid.cols-3{grid-template-columns:1fr}}
+@media(max-width:720px){.frame-grid,.frame-grid.cols-3{grid-template-columns:1fr}.jump-links a{font-size:13px}.nav-links{display:none}}
+@media print{.frame-figure{break-inside:avoid}.frame-figure img{max-height:85mm;width:100%;object-fit:contain;object-position:top}}
+
+.hero h1{max-width:760px}
+.hero-panel.product-shot{padding:0;overflow:hidden}
+.hero-panel.product-shot img{display:block;width:100%;height:auto;background:#111}
+.hero-panel.product-shot figcaption{margin:0;padding:12px 16px 16px}
+.point-list,.claim-list{display:grid;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.point-list li,.claim-list li{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:14px;line-height:1.75}
+.point-list{counter-reset:point}
+.point-list li{position:relative;padding-left:46px}
+.point-list li::before{counter-increment:point;content:counter(point);position:absolute;left:12px;top:14px;width:24px;height:24px;border-radius:8px;background:var(--blue-soft);color:var(--blue-strong);font-size:11px;font-weight:850;display:grid;place-items:center}
+.subhead{font-size:clamp(22px,2.4vw,28px);font-weight:850;letter-spacing:-.04em;line-height:1.35;margin:28px 0 12px}
+.quote-en{display:block;margin:0 0 8px;color:var(--ink);font-weight:750}
+.quote-ko{display:block;margin:0}
+.marker{font-weight:850}
+.frame-figure a{display:block}
+.chapter-table th:nth-child(1){width:16%}
+.chapter-table th:nth-child(2){width:46%}
+.chapter-table th:nth-child(3){width:38%}
+.worry-table th:nth-child(1){width:16%}
+.worry-table th:nth-child(2){width:64%}
+.worry-table th:nth-child(3){width:20%}
+.unverified-table th:nth-child(1){width:28%}
+.unverified-table th:nth-child(2){width:22%}
+.unverified-table th:nth-child(3){width:50%}
+.report-table th,.report-table td{overflow-wrap:break-word;word-break:keep-all}
+.time-link{white-space:nowrap}
+@media(max-width:720px){
+  .hero-panel.product-shot{padding:0}
+  .subhead{font-size:24px}
+  .chapter-table th:nth-child(n),.worry-table th:nth-child(n),.unverified-table th:nth-child(n){width:auto;font-size:16px;line-height:1.45}
+  .point-list li,.claim-list li{font-size:14px}
+}
+@media print{
+  .hero-panel.product-shot img{max-height:70mm;object-fit:contain}
+  .point-list li,.claim-list li{break-inside:avoid}
+}
+
+.fact-table th:nth-child(1){width:8%}
+.fact-table th:nth-child(2){width:22%}
+.fact-table th:nth-child(3){width:32%}
+.fact-table th:nth-child(4){width:26%}
+.fact-table th:nth-child(5){width:12%}
+.events-table th:nth-child(1){width:12%}
+.events-table th:nth-child(2){width:20%}
+.events-table th:nth-child(3){width:48%}
+.events-table th:nth-child(4){width:20%}
+.conditions-table th:nth-child(1){width:34%}
+.conditions-table th:nth-child(2){width:66%}
+.memo{margin-top:14px}
+@media(max-width:720px){
+  .fact-table th:nth-child(n),.events-table th:nth-child(n),.conditions-table th:nth-child(n){width:auto}
+}
+
+.fact-table th:nth-child(1){width:7%}
+.fact-table th:nth-child(2){width:28%}
+.fact-table th:nth-child(3){width:53%}
+.fact-table th:nth-child(4){width:12%}
+.fact-table th:nth-child(5){width:auto}
+.subtopic-wrap{margin-top:22px}
+.hero h1{max-width:820px}
+.claim-list{margin-bottom:8px}
+.segment-table th:nth-child(1){width:12%}
+.segment-table th:nth-child(2){width:48%}
+.segment-table th:nth-child(3){width:16%}
+.segment-table th:nth-child(4){width:24%}
+.tasks-table th:nth-child(1){width:8%}
+.tasks-table th:nth-child(2){width:24%}
+.tasks-table th:nth-child(3){width:68%}
+.fact-table th:nth-child(1){width:9%}
+.fact-table th:nth-child(2){width:27%}
+.fact-table th:nth-child(3){width:16%}
+.fact-table th:nth-child(4){width:36%}
+.fact-table th:nth-child(5){width:12%}
+.frame-figure img{object-fit:contain;background:#111}
+@media(max-width:720px){
+  .segment-table th:nth-child(n),.tasks-table th:nth-child(n),.fact-table th:nth-child(n){width:auto}
+}
+
+.photo-note{margin-top:12px}
+
+.caption-card{margin-top:14px;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.caption-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:13px 20px;background:var(--surface)}
+.caption-head strong{font-size:14px;line-height:1.45}
+.caption-code{margin:0;background:var(--ink);color:#f2f4f6;padding:20px 23px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;letter-spacing:0;word-break:break-word;line-height:1.75;font-size:13px}
+.timeline-table th:nth-child(1){width:8%}
+.timeline-table th:nth-child(2){width:16%}
+.timeline-table th:nth-child(3){width:24%}
+.timeline-table th:nth-child(4){width:52%}
+.numbers-table th:nth-child(1){width:18%}
+.numbers-table th:nth-child(2){width:34%}
+.numbers-table th:nth-child(3){width:22%}
+.numbers-table th:nth-child(4){width:26%}
+.fact-table th:nth-child(1){width:6%}
+.fact-table th:nth-child(2){width:28%}
+.fact-table th:nth-child(3){width:14%}
+.fact-table th:nth-child(4){width:36%}
+.fact-table th:nth-child(5){width:16%}
+.unverified-table th:nth-child(1){width:28%}
+.unverified-table th:nth-child(2){width:22%}
+.unverified-table th:nth-child(3){width:50%}
+.infographic-figure img,.frame-figure img{object-fit:contain;background:#111}
+#infographic-figure img{background:#fff}
+@media(max-width:720px){
+  .time-link{white-space:normal}
+  .timeline-table th:nth-child(n),.numbers-table th:nth-child(n),.fact-table th:nth-child(n),.unverified-table th:nth-child(n){width:auto}
+  .caption-code{font-size:13px}
+}
+@media print{
+  .caption-card{break-inside:avoid}
+  .caption-code{background:var(--surface)!important;color:var(--ink)!important;font-size:8.5pt}
+}
+</style>
+<style>
+.tier-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.tier-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-sm);padding:20px;box-shadow:var(--shadow-sm)}
+.tier-badge{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.tier-1{background:#FEF3DC;color:#8A5E14}.tier-2{background:#FDECE6;color:#9E3B1E}.tier-3{background:#E3F1F4;color:#1A4B56}
+.tip-list{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:12px}
+.tip-list li{border-top:1px solid var(--line);padding-top:10px;font-size:14.5px;line-height:1.6}
+.tip-list li:first-child{border-top:0;padding-top:0}
+.tip-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.tip-num{font-weight:800;color:var(--ink)}
+.ts-link{font-size:12px;font-weight:700;color:var(--blue-strong);background:var(--blue-soft);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.ts-link:hover{background:#d4e8ff}
+.tag-verified{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#E6F7EE;color:#0F6B3E}
+.tag-partial{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#FFF4DB;color:#8F5B00}
+.tag-unverified{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#FDECEC;color:#B42318}
+.frame-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.frame-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;box-shadow:var(--shadow-sm)}
+.frame-card img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.frame-card figcaption{padding:14px 16px;font-size:13.5px;line-height:1.6;color:var(--ink-2)}
+.frame-cap-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.frame-cap-title{font-weight:700;color:var(--ink)}
+.video-box{margin-top:16px;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--line);background:#101418;aspect-ratio:16/9;position:relative}
+.video-box iframe{width:100%;height:100%;border:0}
+.video-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:#fff;background:linear-gradient(135deg,#163029,#255965)}
+.info-fig{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;text-align:center}
+.info-fig img{border-radius:10px;border:1px solid var(--line);width:100%;height:auto}
+.kpi-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.kpi-item{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpi-val{font-size:24px;font-weight:800;color:var(--ink);line-height:1.2}
+.kpi-lbl{font-size:13px;color:var(--muted);margin-top:4px}
+@media (max-width:960px){.tier-grid{grid-template-columns:1fr}.kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){.frame-grid{grid-template-columns:1fr}}
+
+/* First-page brief: 3-line summary + glance points */
+.first-page-brief{margin-top:22px;padding:22px 24px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:var(--shadow-sm);min-width:0;max-width:100%;overflow-wrap:anywhere}
+.first-page-brief-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:16px}
+.first-page-brief h2{margin:0;font-size:clamp(20px,2.4vw,26px);font-weight:850;letter-spacing:-.04em;line-height:1.3}
+.first-page-brief h3{margin:0 0 10px;font-size:14px;font-weight:850;color:var(--blue-strong);letter-spacing:-.02em}
+.three-line-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.three-line-list li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);min-width:0}
+.brief-num{display:grid;place-items:center;width:42px;min-height:28px;border-radius:9px;background:var(--blue-soft);color:var(--blue-strong);font-size:12px;font-weight:850;line-height:1}
+.three-line-list p{margin:0;font-size:15px;line-height:1.7;color:var(--ink-2);min-width:0}
+.glance-points{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);min-width:0}
+.glance-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.glance-list li{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:14px;line-height:1.65;color:var(--ink-2);min-width:0}
+.first-page-brief-note{margin:14px 0 0;font-size:12px;line-height:1.65;color:var(--muted)}
+@media (max-width:720px){
+  .first-page-brief{padding:18px 16px;border-radius:18px;margin-top:18px}
+  .three-line-list li{grid-template-columns:36px minmax(0,1fr);gap:10px;padding:12px}
+  .brief-num{width:36px}
+  .three-line-list p,.glance-list li{font-size:14px}
+  .glance-list{grid-template-columns:1fr}
+}
+@media print{
+  .first-page-brief{break-inside:avoid;box-shadow:none;padding:4mm;border-radius:4mm}
+  .first-page-brief h2{font-size:13pt}
+  .three-line-list p,.glance-list li{font-size:8.5pt}
+}
+</style>
+<style>
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 24px}
+@media (max-width:900px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.kpi-grid{grid-template-columns:1fr}}
+.kpi{background:#fff;border:1px solid #E5E8EB;border-radius:14px;padding:16px 18px;box-shadow:0 2px 10px rgba(15,23,42,.03)}
+.kpi-val{font-size:1.35rem;font-weight:800;color:#191F28;letter-spacing:-0.02em;margin-bottom:6px}
+.kpi-label{font-size:0.86rem;line-height:1.5;color:#4E5968}
+.video-load-btn{appearance:none;border:0;background:#3182F6;color:#fff;font-weight:700;font-size:0.92rem;padding:10px 20px;border-radius:10px;cursor:pointer;margin:10px 0}
+.video-load-btn:hover{background:#1B64DA}
+
+.prompt-card{background:#F8FAFC;border:1px solid #D9E2EC;border-radius:14px;padding:18px 20px;margin:16px 0}
+.prompt-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.prompt-card-title{font-weight:700;font-size:0.98rem;color:#111827}
+.copy-btn{appearance:none;border:1px solid #2563EB;background:#2563EB;color:#fff;font-weight:600;font-size:0.84rem;padding:7px 14px;border-radius:8px;cursor:pointer;transition:background .15s ease}
+.copy-btn:hover{background:#1D4ED8}
+.copy-btn.copied{background:#168A4E;border-color:#168A4E}
+.prompt-pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:"Pretendard","Noto Sans KR",ui-sans-serif,system-ui,sans-serif;font-size:0.93rem;line-height:1.65;color:#1F2937;background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:14px 16px}
+.ts-link{display:inline-flex;align-items:center;gap:4px;font-size:0.84rem;font-weight:600;color:#2563EB;text-decoration:none;background:#EFF6FF;border:1px solid #BFDBFE;padding:3px 9px;border-radius:999px}
+.ts-link:hover{background:#DBEAFE}
+.badge-verified{display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.78rem;font-weight:700;background:#DCFCE7;color:#166534}
+.badge-partial{display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.78rem;font-weight:700;background:#FEF3C7;color:#92400E}
+.badge-unverified{display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.78rem;font-weight:700;background:#FEE2E2;color:#991B1B}
+.cap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0}
+@media (max-width:768px){.cap-grid{grid-template-columns:1fr}}
+.cap-card{margin:0;background:#fff;border:1px solid #E5E7EB;border-radius:12px;overflow:hidden}
+.cap-card img{display:block;width:100%;height:auto}
+.cap-card figcaption{padding:11px 14px;font-size:0.86rem;line-height:1.5;color:#4B5563;border-top:1px solid #F3F4F6}
+.toast-msg{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:999px;font-size:0.88rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:9999}
+.toast-msg.show{opacity:1}
+</style>
+<script id="report-metadata" type="application/json">{
+  "schemaVersion": "1.0",
+  "reportId": "261226-voice-first-high-context-prompting-xqc-guide",
+  "title": "세계 최고의 프롬프팅 방식: xQc '화네스 엔지니어링'과 음성 고밀도 지시 총정리",
+  "subtitle": "현우쌤(@hyunwoossam) 7분 01초 분석 정리 — 예전 프롬프트 템플릿이 저무는 이유, SpaceX·OpenAI 엔지니어가 주목한 xQc 음성 프롬프팅 3원칙과 시각 시연, 실전 5대 사례, 화내기·스웜 실패 함정까지",
+  "version": "1.0.0",
+  "status": "Published",
+  "createdAt": "2026-12-26",
+  "updatedAt": "2026-12-26",
+  "language": "ko-KR",
+  "author": "Report Hub",
+  "generation": "AI-assisted",
+  "reviewStatus": "Human review recommended",
+  "sourceBasis": {
+    "primaryContent": "원영상 한국어 공식 자막(ko), 1080p 화면 프레임 13컷, Wharton GAIL·OpenAI·WSJ·원출처 12건 교차 검증",
+    "videoUrl": "https://www.youtube.com/watch?v=iByqWhCRfhc",
+    "videoTitle": "세계 최고의 프롬프팅 방식",
+    "channel": "현우쌤",
+    "channelHandle": "@hyunwoossam",
+    "duration": "07:01",
+    "publishedDate": "2026-12-26",
+    "publishedAtKst": "2026-12-26 00:08 KST"
+  },
+  "history": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-26",
+      "type": "신규 작성",
+      "summary": "현우쌤 「세계 최고의 프롬프팅 방식」(07:01) 3줄 요약, 빈티지 브로드캐스트 스튜디오 큐시트 인포그래픽, 1080p 화면 캡처 13컷, 원문·바로 쓰는 음성 프롬프팅 예시(복사 버튼), 사실 확인 10행, 자막·화면 대조 6건, 출처 12건 정리.",
+      "sections": [
+        "전체"
+      ],
+      "updatedBy": "AI-assisted",
+      "reviewStatus": "사람 검토 전"
+    }
+  ]
+}</script>
+</head>
+<body data-report-id="261226-voice-first-high-context-prompting-xqc-guide" data-report-cover="assets/youtube-thumbnail.jpg" data-report-cover-alt="현우쌤 유튜브 영상 원본 썸네일 — 프롬프트의 신 (xQc)" data-report-view="detail" data-report-layout="responsive">
+<main id="main-content">
+
+<section class="summary" id="summary" aria-labelledby="report-title"><div class="container">
+<div class="summary-head"><span class="eyebrow">AI 프롬프팅 분석 · 실전 워크플로우</span><span class="issue-label">AI 활용 · 프롬프팅 / 2026.12.26</span></div>
+<div class="hero"><div class="hero-copy"><h1 id="report-title">세계 최고의 프롬프팅 방식: xQc '화네스 엔지니어링'과 음성 고밀도 지시 총정리</h1>
+<p class="hero-lead">현우쌤(@hyunwoossam) 영상 「세계 최고의 프롬프팅 방식」(7분 01초, 2026-12-26 00:08 KST 공개)을 정리했습니다. SpaceX Grok 엔지니어와 OpenAI Codex 팀이 극찬한 게임 스트리머 <strong>xQc</strong>의 음성 기반 <strong>‘화네스 엔지니어링’</strong>이 왜 통하는지, 2023~2024년식 역할극 프롬프트 템플릿이 저무는 배경, 3가지 핵심 원칙과 시각 시연 보완, 비개발자까지 해낸 실전 5대 사례, 그리고 화내기·스웜 만능주의의 실패 함정까지 화면 캡처 13컷, 사실 확인 10행, 원출처 12건으로 교차 검증했습니다.</p>
+<p class="small">현우쌤 (@hyunwoossam) · 07:01 · 공개 2026-12-26 00:08 KST (UTC 2026-12-25 15:08) · 수집 기준(2026-12-26) 조회수 5,374회 · 좋아요 791개. <a class="cite" href="#source-1" aria-label="출처 1 확인">[1]</a></p>
+<div class="report-meta" aria-label="버전과 작성 상태"><span class="version-badge" id="reportVersion">v1.0.0</span><span id="reportUpdated">최종 업데이트 2026.12.26</span><span id="reportGeneration">AI 보조 작성 · 사람 검토 전</span></div></div>
+<figure class="hero-panel product-shot"><a href="assets/youtube-thumbnail.jpg"><img src="assets/youtube-thumbnail.jpg" width="1280" height="720" alt="현우쌤 유튜브 영상 원본 썸네일 — 프롬프트의 신"></a><figcaption class="diagram-caption">원본 유튜브 썸네일(「프롬프트의 신」 · 스트리머 xQc). 클릭하면 원본 크기로 열립니다. <a class="cite" href="#source-1">[1]</a></figcaption></figure></div>
+
+<div class="kpi-grid" aria-label="핵심 지표">
+  <div class="kpi"><div class="kpi-val">3원칙</div><div class="kpi-label">음성 입력 · 한 번에 긴 지시 · 정리 없이 전송 (+ 그림·영상 시연) <a class="cite" href="#source-1">[1]</a></div></div>
+  <div class="kpi"><div class="kpi-val">정보량</div><div class="kpi-label">말투가 거칠어서가 아니라 빠뜨리지 않은 조건 밀도가 결과를 가름 <a class="cite" href="#source-1">[1]</a><a class="cite" href="#source-3">[3]</a></div></div>
+  <div class="kpi"><div class="kpi-val">효과 없음</div><div class="kpi-label">전문가 역할극·협박 프롬프트 모두 정답률 개선 유의미 효과 없음 <a class="cite" href="#source-5">[5]</a><a class="cite" href="#source-6">[6]</a></div></div>
+  <div class="kpi"><div class="kpi-val">1~2개씩</div><div class="kpi-label">128개는 설정 상한, 53개 버벅임 끝 xQc도 12/22 소단위 실행 선회 <a class="cite" href="#source-1">[1]</a><a class="cite" href="#source-4">[4]</a></div></div>
+</div>
+
+<article class="first-page-brief" id="first-page-brief" aria-labelledby="first-page-brief-title">
+<div class="first-page-brief-head"><span class="eyebrow">FIRST PAGE BRIEF</span><h2 id="first-page-brief-title">첫 페이지 핵심 요약</h2></div>
+<section class="three-line-summary" aria-labelledby="three-line-summary-title">
+<h3 id="three-line-summary-title">3줄 요약</h3>
+<ol class="three-line-list">
+<li><span class="brief-num">01</span><p>역할극과 문구 포장에 의존하던 예전 프롬프트 템플릿은 모델 성능 향상과 함께 효과가 크게 줄었으며, 이제는 키보드 2~3줄 요약 대신 <strong>음성으로 분위기·구현 범위·제외 조건까지 한 번에 길게 쏟아내는 ‘정보량’</strong>이 결과물 품질을 가릅니다.</p></li>
+<li><span class="brief-num">02</span><p>xQc와 실전 사례 5건(Blender 자동차 추격, Grinmoon, WonderFold, 언리얼 거미 게임, 33초 방→3D 복제)이 보여 준 공통 해법은 <strong>정리 없이 말로 보내고, 말로 안 되는 위치·동작은 그림판·영상으로 보여 주며, 코드 대신 결과물을 직접 보며 고치는 피드백 루프</strong>입니다.</p></li>
+<li><span class="brief-num">03</span><p>다만 ‘화네스 엔지니어링’의 겉모습인 화내기·협박(Wharton 연구·OpenAI 공식 글 기준 효과 없음)이나 수십 개 에이전트 동시 실행(53개 버벅임, 하룻밤 1,000달러 소진 미검증 사례)은 실패 함정이므로, <strong>작은 단위부터 1~2개씩 눈으로 확인하며 수정</strong>해야 합니다.</p></li>
+</ol>
+</section>
+<section class="glance-points" aria-labelledby="glance-points-title">
+<h3 id="glance-points-title">핵심 내용 한눈에 보기</h3>
+<ul class="glance-list">
+<li><strong>현업 주목 배경</strong>: SpaceX Grok 엔지니어 Lauren Tan(@poteto)이 xQc를 “generational prompter”로 극찬(2026-12-11)했고, OpenAI Codex 책임자 Tibo Sottiaux(@thsottiaux)·엔지니어 Thariq이 직접 방송 코칭에 참여했습니다.</li>
+<li><strong>학계·공식 검증</strong>: WSJ(2025-04)는 2023년형 프롬프트 엔지니어 직무의 구식화를 짚었고, Wharton GAIL Prompting Science Report 3(2025-08)·4(2025-12)는 협박·팁과 전문가 페르소나가 전반적 사실 정답률을 높이지 못함을 보였습니다.</li>
+<li><strong>OpenAI 공식 원칙</strong>: OpenAI 「Harness engineering」 블로그(2026-02)는 작업 실패 시 해결책이 “‘더 열심히 해라(try harder)’인 적은 거의 없었다”며 누락된 역량과 명확한 기준 설계를 강조했습니다.</li>
+<li><strong>스웜의 현실</strong>: ‘128개 에이전트’는 설정 상한선일 뿐이며, 53개 동시 실행 시 PC 버벅임과 수정 충돌이 발생해 xQc 본인도 2026-12-22 “이제 AI에게 한 번에 1~2개씩만 시키겠다”고 밝혔습니다.</li>
+</ul>
+</section>
+<p class="first-page-brief-note">요약은 본문과 사실 확인 표에 있는 내용만 옮겼습니다.</p>
+</article>
+
+<div class="jump-links" aria-label="섹션 바로가기">
+  <a href="#infographic">인포그래픽</a>
+  <a href="#ch1">01 주목 배경</a>
+  <a href="#ch2">02 예전 방식의 종말</a>
+  <a href="#ch3">03 xQc 3원칙·시각 시연</a>
+  <a href="#ch4">04 실전 사례 5선</a>
+  <a href="#ch5">05 실패 함정 3가지</a>
+  <a href="#ch6">06 바로 쓰는 예시</a>
+  <a href="#fact-check">사실 확인</a>
+  <a href="#sources">출처</a>
+</div>
+
+</div></section>
+
+<section class="section" id="source-video" aria-labelledby="video-heading"><div class="container">
+<div class="section-head"><span class="eyebrow">원영상 · 사례 링크</span><h2 id="video-heading">유튜브 원영상 및 설명란 수록 사례</h2></div>
+<p>영상 설명란에는 xQc의 3가지 프롬프트 방식 요약, 대표 예시 프롬프트 3건, 그리고 본문에 소개된 <strong>성공 사례 5건과 실패·과부하 사례 2건의 원출처 링크 7개</strong>가 모두 공개되어 있습니다. <a class="cite" href="#source-1">[1]</a></p>
+<div class="video-box" id="video-shell">
+  <div class="video-placeholder">
+    <strong>현우쌤 — 세계 최고의 프롬프팅 방식 (07:01)</strong>
+    <button class="video-load-btn" id="load-video-btn" type="button">유튜브 영상 불러오기</button>
+    <p class="small">외부 임베드가 차단된 환경이면 <a href="https://youtu.be/iByqWhCRfhc" target="_blank" rel="noopener noreferrer">YouTube에서 바로 보기 ↗</a></p>
+  </div>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>링크 및 내용</th></tr></thead>
+<tbody>
+<tr><td>원영상</td><td><a href="https://youtu.be/iByqWhCRfhc" target="_blank" rel="noopener noreferrer">https://youtu.be/iByqWhCRfhc</a> (현우쌤 @hyunwoossam · 07:01 · 2026-12-26 00:08 KST)</td></tr>
+<tr><td>사례 1 · Blender</td><td><a href="https://www.reddit.com/r/ClaudeAI/comments/1yrgzi0/im_a_game_developer_i_built_this_car_chase_with/" target="_blank" rel="noopener noreferrer">r/ClaudeAI — 비 오는 밤 자동차 추격</a> (Claude가 짠 Blender Python 코드)</td></tr>
+<tr><td>사례 2 · 격투 게임</td><td><a href="https://www.youtube.com/watch?v=6X8fgDmwF68" target="_blank" rel="noopener noreferrer">YouTube — 격투 게임 Grinmoon</a> (멀티 에이전트 분업 + 별도 플레이 에이전트 검수)</td></tr>
+<tr><td>사례 3 · 팝업북 앱</td><td><a href="https://www.reddit.com/r/ClaudeAI/comments/1yndccq/im_a_creative_director_not_a_developer_and_i/" target="_blank" rel="noopener noreferrer">r/ClaudeAI — 3D 팝업북 앱 WonderFold</a> (비개발자 크리에이티브 디렉터 제작)</td></tr>
+<tr><td>사례 4 · 언리얼</td><td><a href="https://youtu.be/KyuN1W5Oo84" target="_blank" rel="noopener noreferrer">YouTube — 언리얼 엔진 첫 사용자의 거미 게임</a> (수백 번 말로 수정)</td></tr>
+<tr><td>사례 5 · 3D 방 복제</td><td><a href="https://www.reddit.com/r/ClaudeAI/comments/1ym9n2n/i_gave_claude_a_33_second_phone_video_of_my_room/" target="_blank" rel="noopener noreferrer">r/ClaudeAI — 33초 휴대폰 영상으로 복제한 실측 3D 방</a> (u/TiElixir · 6.07m × 4.85m)</td></tr>
+<tr><td>실패 사례 · $1,000</td><td><a href="https://x.com/PJaccetturo/status/2133321658165539088" target="_blank" rel="noopener noreferrer">X (@PJaccetturo) — 20분 음성 메모 남기고 잤다가 하룻밤 1,000달러 소진</a></td></tr>
+<tr><td>과부하 방송 · 53개</td><td><a href="https://www.youtube.com/watch?v=yLdvRbVcCLs&t=6870s" target="_blank" rel="noopener noreferrer">YouTube — 에이전트 53개 동시 실행으로 컴퓨터가 버벅인 xQc 방송</a></td></tr>
+</tbody>
+</table></div>
+</div></section>
+
+<section class="section" id="infographic" aria-labelledby="infographic-heading"><div class="container">
+<div class="section-head"><span class="eyebrow">한눈에 보는 인포그래픽</span><h2 id="infographic-heading">브로드캐스트 스튜디오 큐시트: 음성 고밀도 프롬프팅 총정리</h2></div>
+<p>영상 전체의 핵심 흐름(예전 템플릿 → 음성 고밀도 지시 패러다임 전환, xQc 3원칙 + 시각 시연 패치, 성공 사례 5선 vs 실패 함정 3가지, 실전 3단계 큐)을 <strong>아날로그 라디오 방송국 큐시트 × VU 미터</strong> 콘셉트의 신규 인포그래픽으로 정리했습니다. 클릭하면 원본 해상도(2400×3720 PNG)로 확대해 볼 수 있습니다.</p>
+<figure class="diagram-box" id="infographic-figure">
+  <a href="assets/infographic-broadcast-cue-sheet.png" target="_blank" rel="noopener noreferrer"><img src="assets/infographic-broadcast-cue-sheet.png" alt="세계 최고의 프롬프팅 방식: 음성 고밀도 지시 — 빈티지 브로드캐스트 스튜디오 큐시트 인포그래픽"></a>
+  <figcaption class="diagram-caption">주제 맞춤형 신규 인포그래픽 「Broadcast Studio Cue Sheet #261226」(Claude Design 제작). 모든 사실·인용·수치는 원영상과 공식 문헌을 대조 검증했습니다.</figcaption>
+</figure>
+</div></section>
+
+<section class="section" id="timeline" aria-labelledby="timeline-heading"><div class="container">
+<div class="section-head"><span class="eyebrow">목차 한눈에 보기</span><h2 id="timeline-heading">6개 챕터 타임스탬프 구조 (00:00 ~ 07:01)</h2></div>
+<div class="table-wrap"><table class="timeline-table">
+<thead><tr><th>#</th><th>구간</th><th>챕터 제목</th><th>핵심 요지</th></tr></thead>
+<tbody>
+<tr><td>01</td><td><a class="ts-link" href="https://youtu.be/iByqWhCRfhc?t=0" target="_blank" rel="noopener noreferrer">00:00~00:59</a></td><td>SpaceX 엔지니어가 극찬한 프롬프팅</td><td>Lauren Tan(@poteto)의 “generational prompter” 극찬, xQc의 ‘화네스 엔지니어링’, OpenAI Codex 책임자 Tibo Sottiaux의 반응과 실시간 코칭.</td></tr>
+<tr><td>02</td><td><a class="ts-link" href="https://youtu.be/iByqWhCRfhc?t=59" target="_blank" rel="noopener noreferrer">00:59~01:57</a></td><td>저물어 가는 예전 프롬프트 방식</td><td>역할극·“실수하지 마” 등 문구 포장 기법의 약화(Wharton 연구·WSJ 보도)와 ‘의도·조건 구체성’ 중심으로의 이동.</td></tr>
+<tr><td>03</td><td><a class="ts-link" href="https://youtu.be/iByqWhCRfhc?t=117" target="_blank" rel="noopener noreferrer">01:57~03:30</a></td><td>xQc 프롬프팅의 세 가지 특징</td><td>① 음성 입력 ② 한 번에 긴 지시 ③ 정리 없이 전송 + 그림판 맵 색칠·방바닥 구르기 영상·직접 플레이 피드백.</td></tr>
+<tr><td>04</td><td><a class="ts-link" href="https://youtu.be/iByqWhCRfhc?t=210" target="_blank" rel="noopener noreferrer">03:30~04:59</a></td><td>다른 사람들이 만든 결과물</td><td>Blender 자동차 추격, Grinmoon, WonderFold 3D 팝업북, 언리얼 거미 게임, 33초 방 영상→3D 공간 복제까지 5대 사례.</td></tr>
+<tr><td>05</td><td><a class="ts-link" href="https://youtu.be/iByqWhCRfhc?t=299" target="_blank" rel="noopener noreferrer">04:59~06:18</a></td><td>겉모습만 따라 하면 실패하는 이유</td><td>화내기·협박 효과 없음(Wharton·OpenAI), 128 스웜 상한 오해와 53개 버벅임, 하룻밤 $1,000 소진 사례, xQc의 1~2개 선회.</td></tr>
+<tr><td>06</td><td><a class="ts-link" href="https://youtu.be/iByqWhCRfhc?t=378" target="_blank" rel="noopener noreferrer">06:18~07:01</a></td><td>키보드 대신 말로 쏟아내기</td><td>마이크로 생각 전부 쏟아내기 → 어려우면 직접 보여주기 → 작은 단위부터 눈으로 보며 하나씩 수정하기.</td></tr>
+</tbody>
+</table></div>
+</div></section>
+
+<section class="section" id="ch1" aria-labelledby="ch1-heading"><div class="container">
+<div class="section-head"><span class="eyebrow">CHAPTER 01 · 00:00 ~ 00:59</span><h2 id="ch1-heading">SpaceX·OpenAI 엔지니어가 주목한 ‘화네스 엔지니어링’</h2></div>
+<p>영상은 해외 인기 게임 스트리머 <strong>xQc</strong>(Félix Lengyel)가 음성을 켜 둔 채 게임에 넣을 기능을 쉬지 않고 쏟아내는 장면으로 시작합니다. <a class="ts-link" href="https://youtu.be/iByqWhCRfhc?t=9" target="_blank" rel="noopener noreferrer">00:09 ↗</a> 영상에서 현우쌤은 SpaceX에서 Grok을 만드는 엔지니어 <strong>Lauren Tan(@poteto)</strong>이 이 장면을 공유하며 <strong>“generational prompter(한 세대에 한 번 나올 법한 프롬프터)”</strong>라고 극찬했다고 소개합니다. <a class="cite" href="#source-1">[1]</a><a class="cite" href="#source-2">[2]</a></p>
+<ul class="point-list">
+  <li><strong>‘화네스 엔지니어링’이라는 별명</strong>: 최근 화두인 ‘하네스 엔지니어링(Harness Engineering)’에 xQc 특유의 화내듯 몰아치는 음성 지시를 빗댄 표현입니다. 실제로 Claude Code와 Codex에 일을 시켜 로블록스부터 언리얼 엔진 5 게임까지 계속 만들어 내고 있습니다. <a class="ts-link" href="https://youtu.be/iByqWhCRfhc?t=22" target="_blank" rel="noopener noreferrer">00:22 ↗</a></li>
+  <li><strong>“파워셸이 뭐냐” 밈에서 실시간 코칭까지</strong>: xQc가 방송에서 “What's a PowerShell?”이라고 물은 장면이 화제가 되자, OpenAI Codex 책임자 <strong>Thibault ‘Tibo’ Sottiaux(@thsottiaux)</strong>가 “What's XQC”라고 답글을 남겼습니다(2026-12-12). 이후 xQc의 프롬프팅과 결과물을 보고 직접 DM을 요청했고, 곧 OpenAI와 SpaceX 엔지니어들이 방송에 참여해 실시간 코칭까지 진행했습니다. <a class="cite" href="#source-3">[3]</a><a class="cite" href="#source-4">[4]</a></li>
+</ul>
+<div class="cap-grid">
+  <figure class="cap-card"><a href="assets/01-lauren-tan-generational-prompter.png" target="_blank" rel="noopener noreferrer"><img src="assets/01-lauren-tan-generational-prompter.png" alt="Lauren Tan의 generational prompter X 게시물"></a><figcaption><strong>00:13</strong> · Lauren Tan(@poteto)의 2026-12-11 X 게시물(“generational prompter”, 화면 표기 좋아요 86.3K). <a class="cite" href="#source-2">[2]</a></figcaption></figure>
+  <figure class="cap-card"><a href="assets/02-hwaness-engineering-title.png" target="_blank" rel="noopener noreferrer"><img src="assets/02-hwaness-engineering-title.png" alt="프롬프트 엔지니어링, 하네스 엔지니어링, 화네스 엔지니어링 그래픽"></a><figcaption><strong>00:26</strong> · 프롬프트 엔지니어링 → 하네스 엔지니어링 → ‘화네스 엔지니어링’으로 이어지는 영상 핵심 키워드. <a class="cite" href="#source-1">[1]</a></figcaption></figure>
+</div>
+<figure class="frame-figure"><a href="assets/03-tibo-codex-powershell-meme.png" target="_blank" rel="noopener noreferrer"><img src="assets/03-tibo-codex-powershell-meme.png" alt="xQc What's a PowerShell 밈과 OpenAI Codex 책임자 Tibo Sottiaux의 What's XQC 트윗"></a><figcaption><strong>00:39</strong> · xQc의 “What's a PowerShell?” 밈과 OpenAI Codex 책임자 Tibo Sottiaux(@thsottiaux)의 “What's XQC” 반응(2026-12-12). <a class="cite" href="#source-3">[3]</a></figcaption></figure>
+</div></section>
+
+<section class="section" id="ch2" aria-labelledby="ch2-heading"><div class="container">
+<div class="section-head"><span class="eyebrow">CHAPTER 02 · 00:59 ~ 01:57</span><h2 id="ch2-heading">저물어 가는 예전 프롬프트 엔지니어링 방식</h2></div>
+<p>불과 1~2년 전만 해도 ‘프롬프트를 잘 쓴다’는 말은 <strong>“[역할] 너는 20년 차 시니어 개발자야”</strong>처럼 페르소나를 지정하고, 목표·절차·출력 형식을 칸에 맞춰 깔끔하게 다듬어 적거나 끝에 <strong>“절대 실수하지 마”</strong> 같은 문구를 붙이는 요령을 뜻했습니다. <a class="ts-link" href="https://youtu.be/iByqWhCRfhc?t=64" target="_blank" rel="noopener noreferrer">01:04 ↗</a></p>
+<div class="quote-block"><strong>핵심 변화</strong>: 프롬프트 엔지니어링의 본질은 ‘호출 한 번에 어떤 입력을 줄지 설계하는 것’입니다. 모델 성능이 빠르게 올라오면서 문구를 예쁘게 꾸미는 요령은 차이를 만들지 못하게 되었고, <strong>내 머릿속 의도와 조건을 한 번에 얼마나 구체적으로 전달하느냐</strong>가 결과물을 가르기 시작했습니다. <a class="ts-link" href="https://youtu.be/iByqWhCRfhc?t=101" target="_blank" rel="noopener noreferrer">01:41 ↗</a></div>
+<ul class="point-list">
+  <li><strong>전문가 역할극의 한계</strong>: 지식·사실 확인 문제에서 전문가 페르소나를 붙여도 정답률이 거의 달라지지 않는다는 연구가 잇달아 나왔습니다(arXiv:2311.10054 및 Wharton GAIL Prompting Science Report 4, 2025-12). <a class="cite" href="#source-5">[5]</a><a class="cite" href="#source-11">[11]</a></li>
+  <li><strong>외신 분석</strong>: 월스트리트저널(WSJ, 2025-04-25)도 “The Hottest AI Job of 2023 Is Already Obsolete(2023년 가장 뜨거웠던 AI 직업, 이미 구식이 됐다)” 기사를 통해 예전 의미의 프롬프트 문구 다듬기 직무가 저물고 있다고 보도했습니다. <a class="cite" href="#source-7">[7]</a></li>
+</ul>
+<figure class="frame-figure"><a href="assets/04-wsj-prompt-engineer-obsolete.png" target="_blank" rel="noopener noreferrer"><img src="assets/04-wsj-prompt-engineer-obsolete.png" alt="Wall Street Journal 2025.04 기사 — The Hottest AI Job of 2023 Is Already Obsolete"></a><figcaption><strong>01:34</strong> · Wall Street Journal(2025-04) 보도 인용 — “2023년 가장 뜨거웠던 AI 직업, 이미 구식이 됐다”. <a class="cite" href="#source-7">[7]</a></figcaption></figure>
+</div></section>
+
+<section class="section" id="ch3" aria-labelledby="ch3-heading"><div class="container">
+<div class="section-head"><span class="eyebrow">CHAPTER 03 · 01:57 ~ 03:30</span><h2 id="ch3-heading">xQc 프롬프팅의 세 가지 특징 + 시각 시연 보완</h2></div>
+<p>보통 키보드로 프롬프트를 입력하면 타이핑이 번거로워 머릿속 생각을 <strong>두세 줄로 줄여 적게 됩니다.</strong> 문제는 사람이 생략한 빈칸을 AI가 임의로 판단해 채워 버리기 때문에, 결과물이 의도와 어긋나고 밋밋하게 나온다는 점입니다. <a class="ts-link" href="https://youtu.be/iByqWhCRfhc?t=117" target="_blank" rel="noopener noreferrer">01:57 ↗</a> 방송에 참여한 OpenAI 엔지니어 <strong>Thariq</strong> 역시 xQc 방식이 통하는 핵심 이유를 <strong>‘정보량’</strong>으로 짚었습니다. <a class="ts-link" href="https://youtu.be/iByqWhCRfhc?t=159" target="_blank" rel="noopener noreferrer">02:39 ↗</a></p>
+<div class="table-wrap"><table>
+<thead><tr><th>단계</th><th>xQc의 방식</th><th>왜 결과물이 달라지는가</th></tr></thead>
+<tbody>
+<tr><td><strong>01 · 음성 프롬프트</strong></td><td>키보드 대신 마이크를 켜고 말로 지시</td><td>손으로 치는 속도가 아니라 <strong>생각하는 속도</strong>로 입력하므로 귀찮아서 빼먹는 설명이 급감.</td></tr>
+<tr><td><strong>02 · 한 번에 긴 지시</strong></td><td>참고할 게임 분위기, 이번에 만들 범위(예: 맵만), <strong>빼야 할 기능</strong>까지 연달아 전달</td><td>한 번의 호출에 높은 정보량(제약 조건 포함)이 들어가 AI의 임의 추측 여지가 줄어듦.</td></tr>
+<tr><td><strong>03 · 정리 없이 전송</strong></td><td>중간에 생각이 바뀌어도 앞 문장을 지우지 않고 <em>“아까 설계도 얘기한 건 잊고 이렇게 해”</em>로 이어 말한 뒤 바로 전송</td><td>타자를 고치며 생각의 흐름이 끊기는 것을 막고, 최신 모델이 알아서 최종 의도를 가려 듣도록 맡김.</td></tr>
+<tr><td><strong>+ 시각 시연 보완</strong></td><td>맵 배치는 <strong>그림판 색칠</strong>로 구역 지정, 캐릭터 구르기 동작은 <strong>방바닥에서 직접 굴러</strong> 영상 촬영 전송</td><td>글로 설명하기 까다로운 공간 배치와 물리 움직임을 눈으로 즉시 전달.</td></tr>
+<tr><td><strong>+ 플레이 기반 수정</strong></td><td>코드를 열어 보는 대신 <strong>직접 플레이</strong>하며 어색한 부분과 추가할 동작만 바로바로 말로 수정</td><td>비개발자도 ‘원하는 체감’을 기준으로 반복 피드백 루프를 빠르게 돌릴 수 있음.</td></tr>
+</tbody>
+</table></div>
+<figure class="frame-figure"><a href="assets/05-xqc-three-traits-voice.png" target="_blank" rel="noopener noreferrer"><img src="assets/05-xqc-three-traits-voice.png" alt="xQc 프롬프팅 3가지 특징: 01 음성 프롬프트, 02 한 번에 긴 지시, 03 정리 없이 전송"></a><figcaption><strong>02:15</strong> · 영상이 정리한 xQc 프롬프팅 3원칙 — 01 음성 프롬프트 · 02 한 번에 긴 지시 · 03 정리 없이 전송. <a class="cite" href="#source-1">[1]</a></figcaption></figure>
+<div class="cap-grid">
+  <figure class="cap-card"><a href="assets/06-visual-show-paint-map.png" target="_blank" rel="noopener noreferrer"><img src="assets/06-visual-show-paint-map.png" alt="그림판에 색을 칠해 맵 구역을 지정하는 xQc 장면"></a><figcaption><strong>03:08</strong> · 말로 설명하기 복잡한 맵 배치는 그림판에 색을 칠해 구역을 바로 찍어 전달. <a class="cite" href="#source-1">[1]</a></figcaption></figure>
+  <figure class="cap-card"><a href="assets/07-visual-show-floor-roll.png" target="_blank" rel="noopener noreferrer"><img src="assets/07-visual-show-floor-roll.png" alt="캐릭터 구르기 동작을 침실 바닥에서 직접 시연하는 xQc 장면"></a><figcaption><strong>03:13</strong> · 캐릭터 구르기 동작이 어색하자 침실 바닥에서 직접 구르는 영상을 찍어 게임 동작에 반영. <a class="cite" href="#source-1">[1]</a><a class="cite" href="#source-3">[3]</a></figcaption></figure>
+</div>
+</div></section>
+
+<section class="section" id="ch4" aria-labelledby="ch4-heading"><div class="container">
+<div class="section-head"><span class="eyebrow">CHAPTER 04 · 03:30 ~ 04:59</span><h2 id="ch4-heading">다른 사람들이 만든 실전 결과물 5선</h2></div>
+<p>이 방식은 xQc만의 특수한 사례가 아니라, 일반 개발자부터 <strong>코드나 3D 툴을 다뤄 본 적 없는 비개발자</strong>까지 똑같은 흐름으로 높은 완성도를 끌어내고 있습니다. 공통점은 “코드를 직접 짜는 기술 못지않게, <strong>결과물을 보고 명확한 피드백을 주고 명확한 완성본을 상상하는 능력</strong>이 중요해졌다”는 것입니다. <a class="ts-link" href="https://youtu.be/iByqWhCRfhc?t=289" target="_blank" rel="noopener noreferrer">04:49 ↗</a></p>
+<div class="table-wrap"><table>
+<thead><tr><th>사례</th><th>제작자 / 도구</th><th>핵심 작업 방식 및 피드백</th></tr></thead>
+<tbody>
+<tr><td><strong>1. 비 오는 밤 자동차 추격</strong></td><td>게임 개발자 · Claude Code + Blender Python</td><td>영상 생성 AI가 아닌 <strong>Blender 실행용 Python 코드</strong>를 Claude가 작성. 화면을 보며 <em>“운전자 팔꿈치가 이상해요”</em>, <em>“도시가 빨리 지나가서 안 보여요”</em>처럼 거슬리는 부분만 자연어로 수정. <a class="ts-link" href="https://youtu.be/iByqWhCRfhc?t=216" target="_blank" rel="noopener noreferrer">03:36 ↗</a> <a class="cite" href="#source-9">[9]</a></td></tr>
+<tr><td><strong>2. 격투 게임 Grinmoon</strong></td><td>멀티 에이전트 워크플로우</td><td>캐릭터·경기장·움직임을 여러 에이전트에 분업시키고, <strong>제작 과정을 모르는 별도 에이전트</strong>에게 직접 플레이를 시켜 어색한 곳을 찾아 완성도 향상. <a class="ts-link" href="https://youtu.be/iByqWhCRfhc?t=240" target="_blank" rel="noopener noreferrer">04:00 ↗</a> <a class="cite" href="#source-9">[9]</a></td></tr>
+<tr><td><strong>3. 3D 팝업북 앱 WonderFold</strong></td><td><strong>비개발자</strong> 크리에이티브 디렉터</td><td>그림·입체 모형·앱 구동 코드를 전부 AI에 맡기고, 본인은 실제 화면을 눌러 보며 페이지 넘어가는 느낌과 어색한 부분만 계속 말로 잡아 주어 완성. <a class="ts-link" href="https://youtu.be/iByqWhCRfhc?t=262" target="_blank" rel="noopener noreferrer">04:22 ↗</a> <a class="cite" href="#source-9">[9]</a></td></tr>
+<tr><td><strong>4. 언리얼 엔진 거미 게임</strong></td><td>언리얼 엔진을 <strong>처음 켜 본 사람</strong></td><td>전문 엔진 지식 없이 수백 번 말로 고쳐 가며 피아노 위를 기어가는 거미 게임 완성. <a class="ts-link" href="https://youtu.be/iByqWhCRfhc?t=280" target="_blank" rel="noopener noreferrer">04:40 ↗</a> <a class="cite" href="#source-9">[9]</a></td></tr>
+<tr><td><strong>5. 33초 방 영상 → 3D 공간 복제</strong></td><td>u/TiElixir · Claude + Blender</td><td>휴대폰으로 33초간 찍은 본인 방 영상을 넘겨 실제 치수(화면 표기 <code>6.07 m × 4.85 m</code>)까지 맞는 Blender 3D 공간으로 복제. <a class="ts-link" href="https://youtu.be/iByqWhCRfhc?t=284" target="_blank" rel="noopener noreferrer">04:44 ↗</a> <a class="cite" href="#source-9">[9]</a></td></tr>
+</tbody>
+</table></div>
+<figure class="frame-figure"><a href="assets/08-case-blender-car-chase.png" target="_blank" rel="noopener noreferrer"><img src="assets/08-case-blender-car-chase.png" alt="Claude Code와 Blender Python으로 만든 자동차 추격 장면과 운전자 팔꿈치가 이상해요 피드백"></a><figcaption><strong>03:54</strong> · Blender Python 자동차 추격 장면 — 복잡한 명령어 대신 “운전자 팔꿈치가 이상해요” 한마디로 디테일 보정. <a class="cite" href="#source-9">[9]</a></figcaption></figure>
+<div class="cap-grid">
+  <figure class="cap-card"><a href="assets/09-case-wonderfold-popup-book.png" target="_blank" rel="noopener noreferrer"><img src="assets/09-case-wonderfold-popup-book.png" alt="비개발자 크리에이티브 디렉터가 만든 3D 팝업북 앱 WonderFold"></a><figcaption><strong>04:25</strong> · 비개발자 크리에이티브 디렉터가 코드·3D를 AI에 맡기고 직접 눌러보며 완성한 3D 팝업북 앱 WonderFold. <a class="cite" href="#source-9">[9]</a></figcaption></figure>
+  <figure class="cap-card"><a href="assets/10-case-33s-phone-to-3d-room.png" target="_blank" rel="noopener noreferrer"><img src="assets/10-case-33s-phone-to-3d-room.png" alt="33초 휴대폰 방 촬영 영상과 Blender 실측 3D 공간 복제(6.07m x 4.85m)"></a><figcaption><strong>04:48</strong> · 휴대폰 33초 촬영 영상 → Blender 실측 3D 공간 복제(화면 표기 <code>6.07 m × 4.85 m</code>, u/TiElixir). <a class="cite" href="#source-9">[9]</a></figcaption></figure>
+</div>
+</div></section>
+
+<section class="section" id="ch5" aria-labelledby="ch5-heading"><div class="container">
+<div class="section-head"><span class="eyebrow">CHAPTER 05 · 04:59 ~ 06:18</span><h2 id="ch5-heading">겉모습만 따라 하면 실패하는 3가지 이유</h2></div>
+<p>‘화네스 엔지니어링’과 에이전트 스웜이 화제가 되자, <strong>자극적인 겉모습(화내기·무작정 많은 에이전트·긴 음성 던져놓고 잠들기)</strong>만 흉내 냈다가 시간과 비용만 날린 사례도 잇달았습니다. <a class="ts-link" href="https://youtu.be/iByqWhCRfhc?t=299" target="_blank" rel="noopener noreferrer">04:59 ↗</a></p>
+<ul class="point-list">
+  <li><strong>함정 1 · 화내기·협박은 성능을 올리지 않는다</strong>: Wharton GAIL 「Prompting Science Report 3」(2025-08)에 따르면 협박이나 감정적 압박, 팁 약속은 전반적 정답률을 유의미하게 높이지 못했습니다. <a class="cite" href="#source-6">[6]</a> OpenAI 역시 「Harness engineering」 블로그(2026-02)에서 <em>“When something failed, the fix was almost never ‘try harder.’(무언가 실패했을 때 ‘더 열심히 해라’라고 다그쳐 해결된 적은 거의 없었다)”</em>고 명시했습니다. <a class="cite" href="#source-8">[8]</a> xQc가 통했던 이유는 말투가 거칠어서가 아니라, 답답한 점을 쏟아내면서 <strong>원하는 것과 뺄 것이 구체적으로 길게 들어갔기 때문</strong>입니다.</li>
+  <li><strong>함정 2 · ‘128개 에이전트 스웜’의 실체와 수정 충돌</strong>: 128개를 돌렸다는 소문은 실제로는 Codex 설정 상한선(<code>allow 128 subagents</code>)만 열어 둔 것이었습니다. 실제 방송에서는 <strong>53개 서브에이전트</strong>가 동시에 돌자마자 고사양 컴퓨터가 심하게 버벅여 급히 중단해야 했습니다. 역할이 깔끔하게 분리되지 않으면 에이전트를 늘릴수록 서로 수정을 덮어쓰며 코드가 망가지기 쉽습니다. <a class="ts-link" href="https://youtu.be/iByqWhCRfhc?t=333" target="_blank" rel="noopener noreferrer">05:33 ↗</a></li>
+  <li><strong>함정 3 · 두서없이 한 번에 대작을 뽑으려는 욕심</strong>: 한 영상 제작자(@PJaccetturo)는 xQc처럼 하겠다며 <strong>20분짜리 두서없는 음성 메모</strong>(“Assassin's Creed”, “Pokémon”, “just swarm”, “make no mistakes”) 하나만 남기고 잠들었다가, 하룻밤 사이 <strong>1,000달러</strong>를 소진하고 쓸 수 없는 결과물을 받았다고 공유했습니다(개인 경험 보고, 실제 결제 내역 미검증). 결국 도시 전체 대신 <strong>거리 하나부터 눈으로 확인하며 고쳐 나가서야</strong> 원하는 장면을 완성했습니다. <a class="cite" href="#source-10">[10]</a> 스웜 열풍을 부른 xQc 본인도 2026-12-22 <em>“기계가 버티지 못해 이제 AI에게 한 번에 1~2개씩만 시키겠다(I'll have AI do 1-2 things at once only now)”</em>고 선언했습니다. <a class="ts-link" href="https://youtu.be/iByqWhCRfhc?t=368" target="_blank" rel="noopener noreferrer">06:08 ↗</a></li>
+</ul>
+<figure class="frame-figure"><a href="assets/11-openai-never-try-harder.png" target="_blank" rel="noopener noreferrer"><img src="assets/11-openai-never-try-harder.png" alt="OpenAI Harness Engineering 블로그 원문 인용 — When something failed, the fix was almost never try harder"></a><figcaption><strong>05:20</strong> · OpenAI 공식 블로그 「Harness engineering」 원문 인용 — 실패 시 해결책은 ‘더 열심히 해라’가 아니라 누락된 역량과 명확한 기준 보완. <a class="cite" href="#source-8">[8]</a></figcaption></figure>
+<div class="cap-grid">
+  <figure class="cap-card"><a href="assets/12-xqc-53-subagents-lag.png" target="_blank" rel="noopener noreferrer"><img src="assets/12-xqc-53-subagents-lag.png" alt="xQc 방송에서 53 subagents working으로 고사양 PC가 버벅이는 장면"></a><figcaption><strong>05:43</strong> · 128개는 설정 상한일 뿐, 실제 방송에서는 <code>53 subagents working</code> 단계에서 고사양 PC가 버벅여 중단. <a class="cite" href="#source-1">[1]</a></figcaption></figure>
+  <figure class="cap-card"><a href="assets/13-xqc-dec22-1-2-things-only.png" target="_blank" rel="noopener noreferrer"><img src="assets/13-xqc-dec22-1-2-things-only.png" alt="xQc 2026년 12월 22일 X 게시물 — I'll have AI do 1-2 things at once only now"></a><figcaption><strong>06:16</strong> · 2026-12-22 xQc의 X 게시물 — “기계가 버티지 못해 이제 AI에게 한 번에 1~2개씩만 시키겠다”(좋아요 27.4K). <a class="cite" href="#source-1">[1]</a></figcaption></figure>
+</div>
+</div></section>
+
+<section class="section" id="ch6" aria-labelledby="ch6-heading"><div class="container">
+<div class="section-head"><span class="eyebrow">CHAPTER 06 · 06:18 ~ 07:01</span><h2 id="ch6-heading">키보드 대신 말로 쏟아내기: 바로 쓰는 프롬프트 예시</h2></div>
+<p>영상의 결론은 단순합니다. 채팅창 앞에서 문장 몇 줄을 예쁘게 다듬느라 시간을 쓰기보다, <strong>① 음성을 켜고 머릿속 조건을 정리 없이 다 쏟아내고, ② 말로 어려운 부분은 그림·영상으로 직접 보여 주며, ③ 작은 단위부터 실행해 내 눈으로 어색한 곳을 하나씩 고치는 것</strong>이 최신 모델 시대의 가장 실전적인 프롬프팅입니다. <a class="ts-link" href="https://youtu.be/iByqWhCRfhc?t=378" target="_blank" rel="noopener noreferrer">06:18 ↗</a></p>
+
+<div class="prompt-card">
+  <div class="prompt-card-head">
+    <span class="prompt-card-title">① 영상 속 원문 프롬프트 3종 (중간 수정 · 시각 피드백)</span>
+    <button class="copy-btn" type="button" data-copy-target="prompt-1">복사하기</button>
+  </div>
+  <pre class="prompt-pre" id="prompt-1">"아까 설계도 얘기한 건 잊고 이렇게 해"
+"운전자 팔꿈치가 이상해요"
+"도시가 빨리 지나가서 안 보여요"</pre>
+  <p class="small" style="margin-top:8px">영상 설명란 및 본문(<a class="ts-link" href="https://youtu.be/iByqWhCRfhc?t=173" target="_blank" rel="noopener noreferrer">02:53</a> · <a class="ts-link" href="https://youtu.be/iByqWhCRfhc?t=233" target="_blank" rel="noopener noreferrer">03:53</a>) 원문 그대로. 앞 문장을 지우지 않고 의도를 덮어쓰거나, 결과물을 보며 거슬리는 지점만 자연어로 짚는 방식입니다.</p>
+</div>
+
+<div class="prompt-card">
+  <div class="prompt-card-head">
+    <span class="prompt-card-title">② 바로 쓰는 음성 고밀도 프롬프팅 뼈대 (마이크 켜고 말하기용 가이드)</span>
+    <button class="copy-btn" type="button" data-copy-target="prompt-2">복사하기</button>
+  </div>
+  <pre class="prompt-pre" id="prompt-2">[음성 입력 시작 — 정리하지 말고 아래 4가지를 이어서 말하기]
+1. 참고 분위기·목표: 내가 머릿속에 그리는 결과물은 [원하는 톤·참고 사례·사용자 느낌]이야.
+2. 이번에 만들 작은 범위: 전체를 한 번에 만들지 말고, 이번에는 [핵심 기능/화면 1~2개]만 먼저 동작하게 만들어 줘.
+3. 절대 빼야 할 것·제약: [불필요한 기능/복잡한 설정/광고/과한 효과]는 넣지 마.
+4. 중간 수정(생각 바뀌면 지우지 말고 이어 말하기): 아까 말한 [앞 조건]은 잊고, 대신 [최종 의도]로 바꿔서 바로 만들어 줘.</pre>
+</div>
+
+<div class="prompt-card">
+  <div class="prompt-card-head">
+    <span class="prompt-card-title">③ 결과물 확인 후 시각·체감 기반 수정 프롬프트 (소단위 반복용)</span>
+    <button class="copy-btn" type="button" data-copy-target="prompt-3">복사하기</button>
+  </div>
+  <pre class="prompt-pre" id="prompt-3">방금 실행해 봤는데 두 가지만 고쳐 줘.
+1. [첨부한 스크린샷/그림판 표시/짧은 촬영 영상]에서 [어색한 위치나 동작]이 부자연스러워. [원하는 구체적 느낌]처럼 바꿔 줘.
+2. 나머지 멀쩡한 부분은 건드리지 말고, 방금 말한 한두 가지 수정만 반영한 뒤 내가 다시 눈으로 확인할 수 있게 실행해 줘.</pre>
+</div>
+</div></section>
+
+<section class="section" id="fact-check" aria-labelledby="fact-heading"><div class="container">
+<div class="section-head"><span class="eyebrow">FACT CHECK</span><h2 id="fact-heading">주요 사실·수치·연구 교차 검증 표 (10행)</h2></div>
+<div class="table-wrap"><table class="fact-table">
+<thead><tr><th>#</th><th>영상 속 주장 / 인용</th><th>판정</th><th>교차 검증 결과</th><th>출처</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>SpaceX Grok 엔지니어 로렌 탄이 xQc를 “한 세대에 한 번 나올 법한 프롬프터”로 극찬</td><td><span class="badge-verified">사실 확인</span></td><td>Lauren Tan(@poteto, Grok Bot 프린시펄 엔지니어)이 2026-12-11 X에 xQc 클립과 함께 “generational prompter” 게시(화면 표기 좋아요 86.3K), 12-12 진심이었음을 재확인.</td><td><a class="cite" href="#source-2">[2]</a><a class="cite" href="#source-4">[4]</a></td></tr>
+<tr><td>2</td><td>OpenAI Codex 책임자가 “xQc가 뭐냐”고 반응 후 직접 연락·방송 코칭</td><td><span class="badge-verified">사실 확인</span></td><td>OpenAI Codex 책임자 Thibault ‘Tibo’ Sottiaux(@thsottiaux)가 2026-12-12 “What's XQC” 답글 후 12-13 DM 요청, 이어 OpenAI(Thariq 등)·Grok 엔지니어가 xQc 방송에 참여.</td><td><a class="cite" href="#source-3">[3]</a><a class="cite" href="#source-4">[4]</a></td></tr>
+<tr><td>3</td><td>전문가 역할을 붙여도 지식 문제 정답률이 거의 달라지지 않는다는 연구</td><td><span class="badge-verified">사실 확인</span></td><td>arXiv:2311.10054(2023-11) 및 Wharton GAIL 「Prompting Science Report 4: Playing Pretend」(2025-12, arXiv:2512.05858)에서 전문가 페르소나가 사실 정답률을 개선하지 못함을 확인.</td><td><a class="cite" href="#source-5">[5]</a><a class="cite" href="#source-11">[11]</a></td></tr>
+<tr><td>4</td><td>해외 매체에서 예전 프롬프트 엔지니어링이 저물고 있다는 분석</td><td><span class="badge-verified">사실 확인</span></td><td>Wall Street Journal(2025-04-25) 「Prompt Engineer, the Hottest AI Job of 2023, Is Already Obsolete」 기사 확인.</td><td><a class="cite" href="#source-7">[7]</a></td></tr>
+<tr><td>5</td><td>협박이나 감정적 압박이 전반적 정답률을 높이지 못했다는 연구</td><td><span class="badge-verified">사실 확인</span></td><td>Wharton GAIL 「Prompting Science Report 3: I'll pay you or I'll kill you — but will you care?」(2025-08-01, arXiv:2508.00614)에서 협박·팁 모두 유의미한 성능 향상 없음 확인.</td><td><a class="cite" href="#source-6">[6]</a></td></tr>
+<tr><td>6</td><td>OpenAI가 “실패했을 때 ‘더 열심히 해라’로 해결된 적은 거의 없다”고 밝힘</td><td><span class="badge-verified">사실 확인</span></td><td>OpenAI 공식 블로그 「Harness engineering: leveraging Codex in an agent-first world」(2026-02-11)에 “When something failed, the fix was almost never 'try harder.'” 원문 수록 확인.</td><td><a class="cite" href="#source-8">[8]</a></td></tr>
+<tr><td>7</td><td>128개 스웜은 설정 상한선일 뿐, 53개 동시 실행 시 컴퓨터가 버벅임</td><td><span class="badge-verified">사실 확인</span></td><td>Tibo의 2026-12-14 게시물은 <code>allow 128 subagents</code> 설정 상한 안내였으며, 영상 화면(05:43) 및 xQc 방송 기록에서 <code>53 subagents working</code> 시 PC 버벅임 확인.</td><td><a class="cite" href="#source-1">[1]</a><a class="cite" href="#source-3">[3]</a></td></tr>
+<tr><td>8</td><td>xQc가 약 2주 만에 “이제 AI에게 한 번에 1~2개씩만 시키겠다”고 게시</td><td><span class="badge-verified">사실 확인</span></td><td>화면(06:16) 2026-12-22 xQc X 게시물 원문 “I'll have AI do 1-2 things at once only now.”(좋아요 27.4K) 확인. 12/11 화제 시점 기준 정확히는 11일 만(“약 2주”).</td><td><a class="cite" href="#source-1">[1]</a></td></tr>
+<tr><td>9</td><td>외부 사용자 결과물 5선 (Blender·Grinmoon·WonderFold·언리얼·3D 방)</td><td><span class="badge-partial">사례 링크 확인</span></td><td>설명란에 수록된 Reddit(r/ClaudeAI) 3건·YouTube 2건 원출처 링크 존재 확인. 개별 제작자의 실제 프롬프트 횟수·세부 작업 시간은 게시자 주장 기준(미검증).</td><td><a class="cite" href="#source-9">[9]</a></td></tr>
+<tr><td>10</td><td>20분 음성 메모 남기고 잤다가 하룻밤 1,000달러 소진 사례</td><td><span class="badge-unverified">미검증 (개인 보고)</span></td><td>@PJaccetturo의 X 게시물 링크 확인. 실제 API 청구서·결제 내역은 외부에서 독립 검증할 수 없어 개인 경험 보고(미검증)로 표기.</td><td><a class="cite" href="#source-10">[10]</a></td></tr>
+</tbody>
+</table></div>
+</div></section>
+
+<section class="section" id="captions" aria-labelledby="captions-heading"><div class="container">
+<div class="section-head"><span class="eyebrow">CAPTION &amp; SCREEN AUDIT</span><h2 id="captions-heading">자막 및 화면 원문 대조 메모 (6건)</h2></div>
+<p>이 영상은 크리에이터가 직접 업로드한 <strong>한국어 공식 자막(<code>ko</code>)</strong>이 제공되어 자동 생성(ASR) 오탈자가 없었습니다. 대신 자막에 한글로만 언급된 고유명사와 영문 원문 인용 6건을 1080p 화면 캡처 및 원출처와 대조해 정확한 표기를 정리했습니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>시각</th><th>한국어 자막 표기</th><th>화면·원출처 대조 확인</th></tr></thead>
+<tbody>
+<tr><td>00:12</td><td>로렌 탄 · 한 세대에 한 번 나올 법한 프롬프터</td><td><strong>Lauren Tan (@poteto)</strong> · 원문 <code>generational prompter</code> (Dec 11, 2026)</td></tr>
+<tr><td>00:41</td><td>Codex 책임자 · “xQc가 뭐냐”</td><td><strong>Thibault ‘Tibo’ Sottiaux (@thsottiaux)</strong> · 원문 <code>What's XQC</code> (Dec 12, 2026)</td></tr>
+<tr><td>02:40</td><td>실제 방송에 들어왔던 OpenAI 엔지니어</td><td>화면 표기 <strong>Thariq</strong> (OpenAI, 전 Claude Code 엔지니어)</td></tr>
+<tr><td>04:45</td><td>Blender로 실제 치수까지 맞는 3D 공간</td><td>화면 표기 <code>6.07 m × 4.85 m</code> · 제작자 <code>u/TiElixir</code> (33초 휴대폰 촬영)</td></tr>
+<tr><td>05:19</td><td>‘더 열심히 해라’라고 다그쳐서 해결된 적은 거의 없다</td><td>OpenAI 원문 <code>When something failed, the fix was almost never "try harder."</code></td></tr>
+<tr><td>06:13</td><td>약 2주 만에 “이제는 AI에게 한 번에 한두 개씩만 시키겠다”</td><td>2026-12-22 xQc X 원문 <code>I'll have AI do 1-2 things at once only now.</code> (12/11 대비 11일 경과)</td></tr>
+</tbody>
+</table></div>
+</div></section>
+
+<section class="section" id="sources" aria-labelledby="sources-heading"><div class="container">
+<div class="section-head"><span class="eyebrow">SOURCES</span><h2 id="sources-heading">출처 및 참고 자료 (12건)</h2></div>
+<ol class="point-list">
+  <li id="source-1"><strong>현우쌤 (@hyunwoossam)</strong> — 「세계 최고의 프롬프팅 방식」(07:01, 2026-12-26 00:08 KST 공개): <a href="https://www.youtube.com/watch?v=iByqWhCRfhc" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=iByqWhCRfhc</a></li>
+  <li id="source-2"><strong>Lauren Tan (@poteto)</strong> — xQc “generational prompter” 관련 X 게시물 및 재확인(2026-12-11~12): <a href="https://www.nitter.cf/poteto/status/2131857166516547991" target="_blank" rel="noopener noreferrer">https://www.nitter.cf/poteto/status/2131857166516547991</a></li>
+  <li id="source-3"><strong>CryptoSlate</strong> — 「OpenAI’s Codex chief shows xQc how to put up to 128 AI agents to work on his game」(2026-12-14): <a href="https://cryptoslate.com/openais-codex-chief-shows-xqc-how-to-put-up-to-128-ai-agents-to-work-on-his-game/" target="_blank" rel="noopener noreferrer">https://cryptoslate.com/openais-codex-chief-shows-xqc-how-to-put-up-to-128-ai-agents-to-work-on-his-game/</a></li>
+  <li id="source-4"><strong>Gizmodo</strong> — 「Streamer xQc Is ‘Rage-Prompting’ a Video Game With OpenAI’s Help. He Should Probably Relax」(2026-12-14): <a href="https://gizmodo.com/streamer-xqc-is-rage-prompting-a-video-game-with-openais-help-he-should-probably-relax-2000852426" target="_blank" rel="noopener noreferrer">https://gizmodo.com/streamer-xqc-is-rage-prompting-a-video-game-with-openais-help-he-should-probably-relax-2000852426</a></li>
+  <li id="source-5"><strong>Wharton Generative AI Labs</strong> — 「Prompting Science Report 4: Playing Pretend: Expert Personas Don't Improve Factual Accuracy」(2025-12, arXiv:2512.05858 / SSRN 5869762): <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5869762" target="_blank" rel="noopener noreferrer">https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5869762</a></li>
+  <li id="source-6"><strong>Wharton Generative AI Labs</strong> — 「Prompting Science Report 3: I'll pay you or I'll kill you — but will you care?」(2025-08-01, arXiv:2508.00614): <a href="https://gail.wharton.upenn.edu/research-and-insights/techreport-threaten-or-tip/" target="_blank" rel="noopener noreferrer">https://gail.wharton.upenn.edu/research-and-insights/techreport-threaten-or-tip/</a></li>
+  <li id="source-7"><strong>The Wall Street Journal</strong> — 「Prompt Engineer, the Hottest AI Job of 2023, Is Already Obsolete」(2025-04-25): <a href="https://www.wsj.com/articles/the-hottest-ai-job-of-2023-is-already-obsolete-1961b054" target="_blank" rel="noopener noreferrer">https://www.wsj.com/articles/the-hottest-ai-job-of-2023-is-already-obsolete-1961b054</a></li>
+  <li id="source-8"><strong>OpenAI</strong> — 「Harness engineering: leveraging Codex in an agent-first world」(2026-02-11): <a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener noreferrer">https://openai.com/index/harness-engineering/</a></li>
+  <li id="source-9"><strong>영상 수록 외부 제작 사례 5건</strong> — <a href="https://www.reddit.com/r/ClaudeAI/comments/1yrgzi0/im_a_game_developer_i_built_this_car_chase_with/" target="_blank" rel="noopener noreferrer">Blender 자동차 추격(r/ClaudeAI)</a> · <a href="https://www.youtube.com/watch?v=6X8fgDmwF68" target="_blank" rel="noopener noreferrer">Grinmoon(YouTube)</a> · <a href="https://www.reddit.com/r/ClaudeAI/comments/1yndccq/im_a_creative_director_not_a_developer_and_i/" target="_blank" rel="noopener noreferrer">WonderFold(r/ClaudeAI)</a> · <a href="https://youtu.be/KyuN1W5Oo84" target="_blank" rel="noopener noreferrer">언리얼 거미 게임(YouTube)</a> · <a href="https://www.reddit.com/r/ClaudeAI/comments/1ym9n2n/i_gave_claude_a_33_second_phone_video_of_my_room/" target="_blank" rel="noopener noreferrer">33초 방→3D(r/ClaudeAI)</a></li>
+  <li id="source-10"><strong>@PJaccetturo (X)</strong> — 20분 음성 메모 후 하룻밤 1,000달러 소진 사례(개인 경험 보고): <a href="https://x.com/PJaccetturo/status/2133321658165539088" target="_blank" rel="noopener noreferrer">https://x.com/PJaccetturo/status/2133321658165539088</a></li>
+  <li id="source-11"><strong>arXiv:2311.10054</strong> — 「When "A Helpful Assistant" Is Not Really Helpful: Personas in System Prompts Do Not Improve Performances of Large Language Models」(2023-11-16): <a href="https://arxiv.org/abs/2311.10054" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2311.10054</a></li>
+  <li id="source-12"><strong>xQc 방송 기록 (YouTube)</strong> — 53개 에이전트 동시 실행 버벅임 구간(t=6870s): <a href="https://www.youtube.com/watch?v=yLdvRbVcCLs&t=6870s" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=yLdvRbVcCLs&t=6870s</a></li>
+</ol>
+</div></section>
+
+</main>
+<div class="toast-msg" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  const $ = (id) => document.getElementById(id);
+  const toast = $('toast');
+  let toastTimer = null;
+  function notify(msg){
+    if(!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+  const loadBtn = $('load-video-btn');
+  if(loadBtn){
+    loadBtn.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube.com/embed/iByqWhCRfhc?autoplay=1';
+      iframe.title = '현우쌤 — 세계 최고의 프롬프팅 방식';
+      iframe.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      $('video-shell').replaceChildren(iframe);
+      iframe.focus();
+      notify('영상이 열리지 않으면 아래 YouTube 원영상 링크를 이용해 주세요.');
+    });
+  }
+  document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const target = $(btn.getAttribute('data-copy-target'));
+      if(!target) return;
+      try {
+        await navigator.clipboard.writeText(target.textContent || '');
+        const prev = btn.textContent;
+        btn.textContent = '복사 완료 ✓';
+        btn.classList.add('copied');
+        notify('프롬프트를 클립보드에 복사했습니다.');
+        setTimeout(() => { btn.textContent = prev; btn.classList.remove('copied'); }, 1800);
+      } catch (e) {
+        notify('복사에 실패했습니다. 텍스트를 직접 선택해 복사해 주세요.');
+      }
+    });
+  });
+})();
+</script>
+  <script src="../../assets/report-hub-brand.js?v=20260812-report-hub-logo2"></script>
+  <script src="../../assets/report-page-layout.js?v=20260815-responsive-only1"></script>
+  <script src="../../assets/report-view-counter.js?v=20260810-counter-d1-1" data-report-id="261226-voice-first-high-context-prompting-xqc-guide"></script>
+  <script src="../../assets/report-comments.js?v=20260816-comments-width1" data-report-id="261226-voice-first-high-context-prompting-xqc-guide"></script>
+  <script src="../../assets/report-history.js?v=20260809-history2" data-report-id="261226-voice-first-high-context-prompting-xqc-guide"></script>
+  <script src="../../assets/report-entry-tracker.js?v=20260811-entry1" data-report-id="261226-voice-first-high-context-prompting-xqc-guide"></script>
+</body></html>
